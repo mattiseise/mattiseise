@@ -140,29 +140,29 @@ body {
 .agx-stage.is-poster .agx-narr { visibility: hidden; }
 
 /* ---------- robottien elekieli */
-.agx-float { animation: agxBob 3.2s ease-in-out infinite; }
+.agx-float { animation: agxBob calc(3.2s * var(--agx-sp, 1)) ease-in-out infinite; }
 /* Silmät räpsähtävät noin 0,15 s:ssa; hahmo saa tahdin (A–D, 3,2–6,7 s) ja vaiheen --agx-blink(-d)-muuttujista
    (core.js blinkVars), joten hahmot eivät räpyttele yhtä aikaa. Puhuva hahmo räpyttelee tiheämmin. */
 .agx-eyes { transform-box: fill-box; transform-origin: center; animation: var(--agx-blink, agxBlinkB 4.3s) var(--agx-blink-d, 0s) infinite; }
 .is-talk .agx-eyes { animation: agxBlinkA 3.2s var(--agx-blink-d, 0s) infinite; }
-.agx-look { animation: agxLook 3.4s ease-in-out infinite; }
+.agx-look { animation: agxLook calc(3.4s * var(--agx-sp, 1)) ease-in-out calc(var(--agx-ph, 0) * -3.4s) infinite; }
 .agx-led { animation: agxLed 1.6s steps(2, jump-none) infinite; }
 .agx-scan { animation: agxScan 1.8s ease-in-out infinite alternate; }
 .agx-dish { transform-box: fill-box; transform-origin: center bottom; animation: agxDish 2.6s ease-in-out infinite alternate; }
 .agx-glow { opacity: 0; animation: agxGlow 2.4s ease-in-out infinite; }
 .agx-mouth.is-talk { transform-box: fill-box; transform-origin: center; transform: scaleY(var(--mouth, 1)); }
-.is-talk .agx-headbob { transform-origin: 0px -190px; animation: agxNod 0.9s ease-in-out infinite alternate; }
-.agx-wave { animation: agxWave 0.7s ease-in-out infinite alternate; }
-.agx-gesture { animation: agxGesture 1.8s ease-in-out infinite alternate; }
+.is-talk .agx-headbob { transform-origin: 0px -190px; animation: agxNod calc(0.9s * var(--agx-sp, 1)) ease-in-out calc(var(--agx-ph, 0) * -0.9s) infinite alternate; }
+.agx-wave { animation: agxWave calc(0.7s * var(--agx-sp, 1)) ease-in-out calc(var(--agx-ph, 0) * -0.7s) infinite alternate; }
+.agx-gesture { animation: agxGesture calc(1.8s * var(--agx-sp, 1)) ease-in-out calc(var(--agx-ph, 0) * -1.8s) infinite alternate; }
 .agx-conduct { animation: agxConduct 0.55s ease-in-out infinite alternate; }
-.agx-hold { animation: agxHold 1.4s ease-in-out infinite alternate; }
+.agx-hold { animation: agxHold calc(1.4s * var(--agx-sp, 1)) ease-in-out calc(var(--agx-ph, 0) * -1.4s) infinite alternate; }
 .agx-ring { transform-box: fill-box; transform-origin: center; animation: agxRing 0.12s linear infinite alternate; }
 .agx-steam { animation: agxSteam 1.8s ease-in-out infinite; }
 .agx-flag { transform-box: fill-box; transform-origin: left center; animation: agxFlag 0.8s ease-in-out infinite alternate; }
 
 /* ---------- kohtausliikkeet (perustila = lopputila, jotta vähennetty liike näyttää valmiin kuvan) */
 .agx-scuttle { animation-name: agxScuttle; animation-duration: 0.9s; animation-timing-function: ease-out; }
-.agx-legs { animation: agxLegs 0.42s ease-in-out infinite alternate; }
+.agx-legs { animation: agxLegs calc(0.42s * var(--agx-sp, 1)) ease-in-out calc(var(--agx-ph, 0) * -0.42s) infinite alternate; }
 .agx-drop { animation-name: agxDrop; animation-duration: 0.75s; animation-timing-function: cubic-bezier(0.3, 1.4, 0.5, 1); }
 .agx-rise { animation-name: agxRise; animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1); }
 /* Elävä ikkuna herää: kädet ja jalat kasvavat kiinnityskohdastaan (transform-origin core.js:ssä). Perustila = valmis raaja. */
@@ -560,7 +560,15 @@ body {
 /* ---------------------------------------------------------------- keyframes */
 
 @keyframes agxPanelIn { from { opacity: 0; transform: translateX(6%) rotate(1.2deg) scale(0.97); clip-path: inset(0 0 0 35%); } to { opacity: 1; transform: none; clip-path: inset(0); } }
-@keyframes agxBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes agxBob { 0%, 100% { transform: translateY(0) rotate(calc(var(--agx-dir, 1) * -0.5deg)); } 50% { transform: translateY(-9px) rotate(calc(var(--agx-dir, 1) * 0.5deg)); } }
+/* Hahmojen oma tahti (core.js blinkVars): jokaisella hahmolla oma nopeus (--agx-sp), vaihe (--agx-ph) ja keinahdussuunta
+   (--agx-dir) tunnuksesta, joten ryhmä ei liiku yhtä aikaa. Kynsi näpsäyttää lepoasennossa: pitkä tauko, lyhyt kaksoisliike. */
+.agx-snip { animation: agxSnip calc(7.5s * var(--agx-sp, 1)) ease-in-out calc(var(--agx-ph, 0) * -7.5s) infinite; }
+.agx-snip-b { animation-delay: calc(var(--agx-ph, 0) * -7.5s - 3.1s); animation-duration: calc(9.3s * var(--agx-sp, 1)); }
+@keyframes agxSnip { 0%, 84%, 100% { transform: rotate(0); } 88% { transform: rotate(-9deg); } 92% { transform: rotate(4deg); } 96% { transform: rotate(-6deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .agx-float, .agx-look, .agx-legs, .agx-wave, .agx-gesture, .agx-hold, .agx-snip { animation: none !important; }
+}
 @keyframes agxBlinkA { 0%, 95.3%, 100% { transform: scaleY(1); } 97.7% { transform: scaleY(0.1); } }
 @keyframes agxBlinkB { 0%, 96.5%, 100% { transform: scaleY(1); } 98.3% { transform: scaleY(0.1); } }
 @keyframes agxBlinkC { 0%, 97.3%, 100% { transform: scaleY(1); } 98.6% { transform: scaleY(0.1); } }
@@ -683,7 +691,12 @@ body {
 
 /* Kapea näyttämö: pienet SVG-laput (alle 12 px näkyvää kokoa) piiloon; tieto näkyy dialogin alla. */
 @container agx (max-width: 620px) {
-  .agx-art .agx-lbl { display: none; }
+  /* Vain tekstit piiloon: kortit ja pillerit jäävät kuvaan muotoina, joten niiden ponnahdukset ja
+     rastit näkyvät myös mobiilissa. Tieto näkyy tekstinä dialogin alla (juurisyy mobiilibugiin 14.12.2026:
+     aiemmin koko .agx-lbl-ryhmä oli display: none, ja puolet kohtauksen animaatioista katosi). */
+  .agx-art text.agx-lbl, .agx-art .agx-lbl text { display: none; }
+  /* Hahmojen ja lavasteiden puhekuplat piiloon kokonaan: ilman tekstiä se näyttäisi tyhjältä. Sama repliikki on dialogissa kuvan alla. */
+  .agx-art .agx-say { display: none; }
 }
 .agx-dialog-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
 .agx-dialog-tags li {
@@ -699,7 +712,17 @@ body {
 .agp-dem .agx-demand { opacity: 1; font-weight: 600; }
 .agp-dem .agx-demand-mark, .agx-dialog-dem .agx-demand-mark { color: var(--agx-ink); }
 .agx-dialog-dem .agx-demand { opacity: 0.35; font-size: 0.95em; }
+/* Dialogin sisääntulo (vain kapea näyttämö, jossa dialogi on näkyvissä): ruutu vaihtuu → laatikko ponnahtaa, ruututeksti
+   tulee ylhäältä, laput ponnahtavat porrastetusti ja vaatimusrivi leimautuu. Vähennetty liike pysäyttää kaiken (alla). */
 .agx-dialog-dem .agx-demand.is-on { opacity: 1; animation: none; }
+.agx-dialog.is-anim { transform-origin: 15% 0; animation: agxDialogIn 0.42s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+.agx-dialog.is-anim .agx-dialog-cap { animation: agxInDown 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) 0.2s both; }
+.agx-dialog.is-anim .agx-dialog-tags li { animation: agxInPop 0.4s ease-out var(--tag-d, 0.3s) both; }
+.agx-dialog.is-anim .agx-dialog-dem .agx-demand.is-on { animation: agxDemandIn 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes agxDialogIn { 0% { opacity: 0; transform: translateY(10px) scale(0.94); } 65% { opacity: 1; transform: translateY(-1px) scale(1.01); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .agx-dialog, .agx-dialog *, .agx-dialog *::before { animation: none !important; transition: none !important; }
+}
 .agp-dem { padding: 8px 12px; background: var(--agx-surface-2); border-radius: 8px; }
 .agp-dem .agp-dem-title { color: var(--agx-soft) !important; }
 
@@ -1047,7 +1070,11 @@ function createSarjakuva(env) {
     let n = 7;
     for (let i = 0; i < id.length; i++) n = (n * 31 + id.charCodeAt(i)) % 100003;
     const [name, dur] = BLINKS[Math.floor(rand(n) * BLINKS.length)];
-    return { '--agx-blink': name + ' ' + dur + 's', '--agx-blink-d': (-rand(n + 1) * 0.85 * dur).toFixed(2) + 's' };
+    // Hahmokohtainen liike samasta tunnuksesta (deterministinen, ei Math.random): --agx-sp = nopeuskerroin 0,88–1,16
+    // (keinahdus, silmien katse, jalat, kädet), --agx-ph = vaihe 0–1 (viive = -vaihe × jakson pituus), --agx-dir = ±1
+    // (keinahduksen suunta). Muuttujat periytyvät hahmon sisäosille; ks. core.css "hahmojen oma tahti".
+    return { '--agx-blink': name + ' ' + dur + 's', '--agx-blink-d': (-rand(n + 1) * 0.85 * dur).toFixed(2) + 's',
+      '--agx-sp': (0.88 + rand(n + 2) * 0.28).toFixed(3), '--agx-ph': rand(n + 3).toFixed(3), '--agx-dir': rand(n + 4) < 0.5 ? -1 : 1 };
   }
   function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function fmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
@@ -1918,9 +1945,10 @@ function createSarjakuva(env) {
     const claw = (side, def, withProp) => {
       const [d, hp, rot] = def;
       const path = side > 0 ? d : d.replace(/(-?\d+),/g, (m, n) => (-n) + ',');
+      // Lepoasennossa kynsi näpsäyttää välillä (agx-snip, oma tahti hahmon tunnuksesta); oikea kynsi vaihtelee asentoaan, vasen ei.
       const cls = side > 0 ? { point: 'agx-conduct', wave: 'agx-wave', hold: 'agx-hold' }[pose] : null;
       const prop = withProp && PROPS[a.look.prop] ? PROPS[a.look.prop](c) : null;
-      return g({ key: 'claw' + side, className: cls || undefined, style: { transformOrigin: side * 150 + 'px -230px' } },
+      return g({ key: 'claw' + side, className: cls || (side > 0 ? 'agx-snip agx-snip-b' : 'agx-snip'), style: { transformOrigin: side * 150 + 'px -230px' } },
         Pth(path, ink(32, { fill: 'none' })),
         Pth(path, { stroke: c, strokeWidth: 19, fill: 'none', strokeLinecap: 'round' }),
         prop ? g({ transform: `translate(${side * hp[0]} ${hp[1] - 30})` }, prop) : null,
@@ -3406,7 +3434,7 @@ function createSarjakuva(env) {
       return g({ key: 'pm' },
         ...[pad, note, puzzle].map((ic, i) => g({ key: 'i' + i, transform: `translate(${BX} ${BY[i]})` },
           g(an('agx-pop', 0.3 + i * 0.15), C(0, 0, 46, ink(5, { fill: CREAM })), ic()))),
-        g({ transform: `translate(${BX + 10} 756)` }, g(an('agx-pop', 0.75), wish(1))),
+        g({ className: 'agx-say', transform: `translate(${BX + 10} 756)` }, g(an('agx-pop', 0.75), wish(1))),
         g({ transform: `translate(${BX} 330)` }, g(an('agx-pop', 0.3), pill('Kiinnostus', '#fbbf24', 26))),
         Pth('M884,515 C990,515 1000,520 1096,520', Object.assign({ stroke: CREAM, strokeWidth: 10, strokeLinecap: 'round', fill: 'none', pathLength: 1 }, an('agx-draw', tA))),
         Pth('M912,756 C1010,756 1016,632 1096,628', Object.assign({ stroke: CREAM, strokeWidth: 10, strokeLinecap: 'round', fill: 'none', pathLength: 1 }, an('agx-draw', tB))),
@@ -3485,7 +3513,7 @@ function createSarjakuva(env) {
         ...BB.map(([bx, by], i) => {
           // Häntä kuplan alareunasta opettajan suuhun (suu noin 240 * S pohjasta ylöspäin).
           const mx = T[i][0] - bx, my = T[i][1] - 238 * S - by - 14, W = 258, H = 58;
-          return g({ key: 'b' + i, transform: `translate(${bx} ${by})` },
+          return g({ key: 'b' + i, className: 'agx-say', transform: `translate(${bx} ${by})` },
             g(an('agx-pop', tFly(i)),
               Pth(`M-16,${H / 2 - 4} L${mx},${my} L16,${H / 2 - 4} Z`, ink(5, { fill: '#fff7ec' })),
               R(-W / 2, -H / 2, W, H, ink(5, { rx: 28, fill: '#fff7ec' })),
@@ -3811,7 +3839,7 @@ function createSarjakuva(env) {
           Tx(1150, TY - 30, 'HOKS', lbl(30, INK)),
           Ln(1056, TY - 10, 1244, TY - 10, { stroke: STEEL, strokeWidth: 3 })),
         g({ transform: `translate(1152 ${TY + 24}) rotate(-8) scale(0.5)` }, g(an('agx-stampmark', k), stampMark('Yhteinen päätös'))),
-        g({ key: 'bub', transform: `translate(${BX} ${BBY})` }, g(an('agx-pop', 0.7),
+        g({ key: 'bub', className: 'agx-say', transform: `translate(${BX} ${BBY})` }, g(an('agx-pop', 0.7),
           Pth(`M-16,${H / 2 - 4} L${mx},${my} L16,${H / 2 - 4} Z`, ink(5, { fill: '#fff7ec' })),
           R(-W / 2, -H / 2, W, H, ink(5, { rx: 30, fill: '#fff7ec' })),
           R(-13, H / 2 - 5, 26, 9, { fill: '#fff7ec' }),
@@ -3954,7 +3982,7 @@ function createSarjakuva(env) {
         g({ transform: `translate(${CX[0] + 40} ${CY0 + 80})` }, chain(penMoves, pen)),
         S ? bot(S, { key: 'sl', x: CX[0] + 84, y: CY0 + CH - 14, s: 0.36, pose: 'hold', mood: 'happy', prop: false }) : null,
         robot(CX[0] + 270, CY0 + 440),
-        g({ transform: `translate(${CX[0] + 214} ${CY0 + 318})` }, g(an('agx-pop', Math.max(0.6, k - 0.6)),
+        g({ className: 'agx-say', transform: `translate(${CX[0] + 214} ${CY0 + 318})` }, g(an('agx-pop', Math.max(0.6, k - 0.6)),
           Pth('M40,22 L62,62 L14,24 Z', ink(4, { fill: '#e0f2fe' })),
           R(-96, -26, 192, 52, ink(5, { rx: 24, fill: '#e0f2fe' })),
           R(14, 18, 30, 8, { fill: '#e0f2fe' }),
@@ -4236,7 +4264,7 @@ function createSarjakuva(env) {
     }
     return out;
   }
-  // Hahmon oma puhekupla (SVG) pään yläpuolella, häntä päähän. Kapealla näyttämöllä piilossa (agx-lbl); sama teksti
+  // Hahmon oma puhekupla (SVG) pään yläpuolella, häntä päähän. Kapealla näyttämöllä piilossa (agx-say); sama teksti
   // näkyy dialogin alla puhujan nimellä (SCENE_TAGS.stage), käsikirjoituksessa ja ruudunlukijalle.
   function stageBubble(i, text, hx, headY, t) {
     const lines = wrapWords(text.trim(), 22), fs = 28, lh = 34;
@@ -6063,12 +6091,15 @@ function createSarjakuva(env) {
 
       renderEnd ? renderEnd(endDefault, { mode }) : endDefault,
 
-      h('div', { className: 'agx-dialog', 'aria-hidden': true },
+      // Kapealla näyttämöllä kuplat, ruututeksti ja vaatimuslappu ovat dialogissa kuvan alla. Dialogi saa saman sisääntulon
+      // (ponnahdus, otsikko ylhäältä, lappujen porrastus) kuin leveän näyttämön kuplat; key käynnistää sen joka ruudulla.
+      // Vähennetty liike: ei is-anim-luokkaa (CSS pysäyttää myös muuten).
+      h('div', { key: 'dlg' + a.id + ':' + showPi, className: 'agx-dialog' + (poster || reduce ? '' : ' is-anim'), 'aria-hidden': true },
         h('span', { className: 'agx-dialog-who' }, speakerName(a, cur, byId)),
         h('span', null, revealText(cur.line, mode === 'idle' ? cur.line.length : showReveal, reduce)),
         cur.caption ? h('span', { className: 'agx-dialog-cap' }, cur.caption) : null,
         cur.demands ? h(DemandList, { d: cur.demands, line: cur.line, reveal: mode === 'idle' || reduce ? null : showReveal, cls: 'agx-dialog-dem' }) : null,
-        tags.length ? h('ul', { className: 'agx-dialog-tags' }, tags.map(t => h('li', { key: t }, t))) : null),
+        tags.length ? h('ul', { className: 'agx-dialog-tags' }, tags.map((t, k) => h('li', { key: t, style: { '--tag-d': (0.3 + k * 0.08).toFixed(2) + 's' } }, t))) : null),
       // Ruudunlukija saa koko repliikin kerralla, ei sana kerrallaan.
       h('p', { className: 'agp-sr', 'aria-live': mode === 'playing' ? 'polite' : 'off' }, speakerName(a, cur, byId) + ': ' + cur.line
         + (cur.demands ? ' ' + cur.demands.title + ': ' + cur.demands.items.map(it => (it.ok ? 'kunnossa ' : 'puute ') + it.text).join(', ') + '.' : '')
