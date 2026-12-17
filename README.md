@@ -69,7 +69,7 @@ Examples include:
 - progress tracking and data-processing tools
 - small Python utilities for repetitive administrative tasks
 
-One example is [Opiskelusuunnitelmoittaja](https://github.com/mattiseise/Opiskelusuunnitelmoittaja), which automates filling study-plan forms from structured Excel data.
+One example is [Opiskelusuunnitelmoittaja](https://github.com/Business-College-Digihubi/Opiskelusuunnitelmoittaja), which automates filling study-plan forms from structured Excel data.
 
 ## 🧭 How I think about AI
 

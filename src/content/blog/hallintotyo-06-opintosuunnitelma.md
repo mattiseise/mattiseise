@@ -6,33 +6,33 @@ totalParts: 7
 series: "Tekoäly opettajan hallintotyössä"
 seriesSlug: "tekoaly-opettajan-hallintotyossa"
 topic: "automation"
-description: "Opintosuunnitelman muokkaaja lukee Excelin ja nykyisen suunnitelman esikatseluun. Asennus, täyttötavat ja tarkistus ennen tallennusta."
+description: "Opintosuunnitelman täyttäjä lukee Excelin ja nykyisen suunnitelman esikatseluun. Asennus, täyttötavat ja tarkistus ennen tallennusta."
 keyword: "Wilma- ja itslearning-automaatiot"
 date: "2026-10-10T00:00:00+03:00"
-cover: "/images/blog/kausi-1-opettajan-hallintotyo/11-opintosuunnitelman-muokkaaja.jpg"
-coverAlt: "Opintosuunnitelman muokkaajan pääikkuna keksityllä esimerkkidatalla."
+cover: "/images/blog/kausi-1-opettajan-hallintotyo/11-opintosuunnitelman-tayttaja.jpg"
+coverAlt: "Opintosuunnitelman täyttäjän pääikkuna keksityllä esimerkkidatalla."
 ---
 
 Opintosuunnitelman sisältö on päätetty. Tiedot ovat Excelissä. Silti ne pitää viedä Wilmaan kenttä kerrallaan.
 
 Yksi rivi menee nopeasti. Useampi rivi ja sama työ uudelleen seuraavalle opiskelijalle alkavat jo tuntua. Halusin käyttää aikani suunnitelman tarkistamiseen, en saman rakenteen naputteluun.
 
-Tästä syntyi **Opintosuunnitelman muokkaaja**. Projektin nimi GitHubissa on Opiskelusuunnitelmoittaja. Sovellus tuo rivit esikatseluun, antaa muokata niitä ja täyttää avoimen Wilma-lomakkeen. Minä avaan oikean opiskelijan ja tallennan lopuksi itse.
+Tästä syntyi **Opintosuunnitelman täyttäjä**. Sen aiempi nimi oli Opintosuunnitelman muokkaaja, ja projektin nimi GitHubissa on Opiskelusuunnitelmoittaja. Sovellus tuo rivit esikatseluun, antaa muokata niitä ja täyttää avoimen Wilma-lomakkeen. Minä avaan oikean opiskelijan ja tallennan lopuksi itse.
 
-![Opintosuunnitelman muokkaajan pääikkuna keksityllä esimerkkidatalla](/images/blog/kausi-1-opettajan-hallintotyo/11-opintosuunnitelman-muokkaaja.jpg)
+![Opintosuunnitelman täyttäjän pääikkuna keksityllä esimerkkidatalla](/images/blog/kausi-1-opettajan-hallintotyo/11-opintosuunnitelman-tayttaja.jpg)
 
-*Kuva on projektin dokumentaatiosta ja käyttää keksittyä esimerkkidataa. Kuvan käyttöliittymä on versiosta 2.4.0; lataussivulla on uudempi versio.*
+*Kuva on projektin dokumentaatiosta ja käyttää keksittyä esimerkkidataa. Kuva on versiosta 2.7.0.*
 
 ## Asennus Macille tai Windowsille
 
-Avaa [sovelluksen lataussivu](https://github.com/mattiseise/Opiskelusuunnitelmoittaja/releases/latest). Avaa uusimman julkaisun **Assets**-lista ja valitse oman koneesi paketti.
+Avaa [sovelluksen lataussivu](https://github.com/Business-College-Digihubi/Opiskelusuunnitelmoittaja/releases/latest). Avaa uusimman julkaisun **Assets**-lista ja valitse oman koneesi paketti.
 
 - **Apple Silicon -Mac:** lataa `macos-arm64.dmg`, avaa se ja vedä sovellus Ohjelmat-kansioon.
 - **Windows 10/11:** lataa `windows-x64.zip`, pura se pysyvään kansioon ja käynnistä `OpintosuunnitelmanTayttaja.exe` sieltä.
 
 Koneella pitää olla Google Chrome. Pythonia ei tarvitse asentaa erikseen. **Source code** -paketit ovat kehittäjille.
 
-Sovellus ei ole Applen notarisoima eikä Windows-paketti koodiallekirjoitettu, joten ensimmäinen avaus voi vaatia erillisen sallimisen. Tarkat alustakohtaiset ohjeet ovat [projektin asennusohjeessa](https://github.com/mattiseise/Opiskelusuunnitelmoittaja#asennus). Hallinnoidun työkoneen asennus sovitaan oman IT:n kanssa.
+Sovellus ei ole Applen notarisoima eikä Windows-paketti koodiallekirjoitettu, joten ensimmäinen avaus voi vaatia erillisen sallimisen. Tarkat alustakohtaiset ohjeet ovat [projektin asennusohjeessa](https://github.com/Business-College-Digihubi/Opiskelusuunnitelmoittaja#asenna). Hallinnoidun työkoneen asennus sovitaan oman IT:n kanssa.
 
 ## Valmistele Excel ja lomakkeen asetukset
 
@@ -40,7 +40,7 @@ Sovelluksen mukana tulee Excel-pohja. Yksi välilehti vastaa yhtä suunnitelmapo
 
 Muokkaa pohja omia opintoja vastaavaksi. Tallenna Excel ja paina sovelluksesta **Lataa uudelleen**, jotta muutokset näkyvät esikatselussa.
 
-Wilman lomakkeet vaihtelevat. Oman lomakkeen kenttien ja rivinlisäyspainikkeen valitsimet määritetään sovelluksen **Asetukset**-ikkunassa. Jos mukana tuleva kenttäkartoitus ei vastaa omaa lomaketta, se pitää sovittaa ennen käyttöä. Tarkemmat ohjeet ja vianetsintä ovat [projektin dokumentaatiossa](https://github.com/mattiseise/Opiskelusuunnitelmoittaja#vianetsintä).
+Wilman lomakkeet vaihtelevat. Oman lomakkeen kenttien ja rivinlisäyspainikkeen valitsimet määritetään sovelluksen **Asetukset**-ikkunassa. Jos mukana tuleva kenttäkartoitus ei vastaa omaa lomaketta, se pitää sovittaa ennen käyttöä. Tarkemmat ohjeet ja vianetsintä ovat [projektin dokumentaatiossa](https://github.com/Business-College-Digihubi/Opiskelusuunnitelmoittaja/blob/main/docs/tarkemmat-ohjeet.md#vianetsintä).
 
 ## Täyttö vaihe vaiheelta
 
@@ -52,7 +52,7 @@ Wilman lomakkeet vaihtelevat. Oman lomakkeen kenttien ja rivinlisäyspainikkeen 
 6. Seuraa täytön lokia. **Keskeytä** pysäyttää työn rivin jälkeen.
 7. Tarkista lopputulos Wilman lomakkeella. Tarkista myös mahdollinen päivämäärä- ja päivittäjärivi. Paina vasta tämän jälkeen **Tallenna tiedot** Wilmassa.
 
-![Esikatselu, jossa suunnitelman rivejä on muokattu](/images/blog/kausi-1-opettajan-hallintotyo/12-opintosuunnitelman-esikatselu.jpg)
+![Esikatselu, jossa suunnitelman rivejä on muokattu](/images/blog/kausi-1-opettajan-hallintotyo/12-opintosuunnitelman-esikatselu-koko-ruutu.jpg)
 
 *Keksitty esimerkkidata. Esikatselu näyttää lomakkeelle vietävät rivit ennen täyttöä.*
 

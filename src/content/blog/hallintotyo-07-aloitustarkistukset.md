@@ -41,6 +41,6 @@ Kun näkymä muuttuu, katson vielä, että korostus osuu oikeaan merkintään ja
 
 Sama koskee lomakkeen täyttöä. Jos kenttäkartoitus ei vastaa nykyistä lomaketta, en jatka täyttöä ennen korjausta.
 
-Sarjan kirjoitukset on koottu [yhteiselle case-sivulle](/caset/wilma-itslearning-automaatiot). Sieltä löydät erikseen korostukset, saraketyökalun, Tampermonkey-ohjeen ja opintosuunnitelman muokkaajan.
+Sarjan kirjoitukset on koottu [yhteiselle case-sivulle](/caset/wilma-itslearning-automaatiot). Sieltä löydät erikseen korostukset, saraketyökalun, Tampermonkey-ohjeen ja Opintosuunnitelman täyttäjän.
 
 Näissä ratkaisuissa minua kiinnostaa sama asia: jääkö mekaanista työtä vähemmän ja löydänkö oikean kohdan nopeammin? Jos vastaus on kyllä, pieni työkalu on tehnyt tehtävänsä.

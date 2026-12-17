@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title, description, url: `https://seise.org/caset/${slug}`, type: "article", siteName: "Matti Seise", locale: "fi_FI",
-    images: [{ url: "/images/blog/og/kausi-1-opettajan-hallintotyo/11-opintosuunnitelman-muokkaaja.jpg", width: 1200, height: 630, type: "image/jpeg", alt: "Opintosuunnitelman muokkaaja esimerkkidatalla" }],
+    images: [{ url: "/images/blog/og/kausi-1-opettajan-hallintotyo/11-opintosuunnitelman-tayttaja.jpg", width: 1200, height: 630, type: "image/jpeg", alt: "Opintosuunnitelman täyttäjä esimerkkidatalla" }],
   },
 };
 
@@ -56,11 +56,11 @@ export default function Page() {
           "Wilma: keskeneräiset suoritukset korostuvat vaaleanpunaisella. Alkuperäinen merkintä säilyy näkyvissä.",
           "itslearning: tiedostokuvakkeen ja puuttuvan arvioinnin yhdistelmä korostuu keltaisella. Minä avaan ja arvioin työn.",
           "Wilman tuntimerkinnät: valitsen Sarakkeet-paneelista näkyvät sarakkeet. Valinnat tallentuvat omaan selaimeen.",
-          "Opintosuunnitelman muokkaaja: valitsen ja muokkaan rivit esikatselussa, sovellus täyttää avoimen lomakkeen ja minä tarkistan sekä tallennan Wilmassa.",
+          "Opintosuunnitelman täyttäjä: valitsen ja muokkaan rivit esikatselussa, sovellus täyttää avoimen lomakkeen ja minä tarkistan sekä tallennan Wilmassa.",
         ]} /> },
-        { heading: "Lataa Opintosuunnitelman muokkaaja", body: <>
+        { heading: "Lataa Opintosuunnitelman täyttäjä", body: <>
           <p>Valmis paketti on saatavilla Apple Silicon -Macille ja Windows 10/11:lle. Koneella tarvitaan Google Chrome. Wilman lomakkeen kenttäkartoitus pitää sovittaa omaan ympäristöön.</p>
-          <p><a href="https://github.com/mattiseise/Opiskelusuunnitelmoittaja/releases/latest" className={linkStyle} target="_blank" rel="noopener noreferrer">Avaa sovelluksen lataussivu GitHubissa →</a></p>
+          <p><a href="https://github.com/Business-College-Digihubi/Opiskelusuunnitelmoittaja/releases/latest" className={linkStyle} target="_blank" rel="noopener noreferrer">Avaa sovelluksen lataussivu GitHubissa →</a></p>
           <p><Link href="/blog/opintosuunnitelma-excelista-wilmaan" className={linkStyle}>Asennus ja käyttö vaihe vaiheelta →</Link></p>
         </> },
         { heading: "Tekoälyn rooli ja oma tarkistus", body: <>
