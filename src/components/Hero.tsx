@@ -111,17 +111,21 @@ export default function Hero({ locale = "fi" }: { locale?: Locale }) {
             </p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/hahmot/opettaja-wave.svg"
+              src="/hahmot/matti-vilkutus.webp"
               alt={t.teacherAlt}
-              className="hahmo-sisaan viive-6 absolute bottom-0 left-[2%] w-[56%]"
+              width={371}
+              height={658}
+              className="hahmo-sisaan viive-6 absolute bottom-[3%] left-[4%] h-[68%] max-h-[520px] w-auto"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/hahmot/claus-wave.svg"
+              src="/hahmot/claus-vilkutus.webp"
               alt={t.clausAlt}
-              className="hahmo-sisaan viive-8 absolute bottom-[6%] right-[-6%] w-[58%]"
+              width={491}
+              height={392}
+              className="hahmo-sisaan viive-8 absolute bottom-[5%] right-[1%] h-auto w-[52%] max-w-[270px]"
             />
-            <p className="kupla kupla-oikea kupla-pop viive-10 absolute right-[5%] top-[22%] max-w-[64%] text-[14px] md:text-[15px]">
+            <p className="kupla kupla-oikea kupla-pop viive-10 absolute right-[5%] top-[22%] max-w-[64%] text-[14px] md:text-[15px] md:max-lg:text-[12px]">
               {t.liveMsg}
             </p>
           </div>

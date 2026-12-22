@@ -87,10 +87,12 @@ export default function Page() {
             </p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/hahmot/claus-point.svg"
+              src="/hahmot/claus.webp"
               alt=""
               aria-hidden
-              className="hahmo-sisaan viive-6 ml-auto mt-16 w-[260px]"
+              width={536}
+              height={394}
+              className="hahmo-sisaan viive-6 ml-auto mt-16 h-auto w-[260px]"
             />
           </div>
         </div>
@@ -166,7 +168,7 @@ export default function Page() {
           <div className="mt-8 grid gap-[22px] md:grid-cols-2">
             <div className="card relative" style={{ ["--c" as string]: "#fbbf24" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/hahmot/es-korostin.svg" alt="" aria-hidden width={56} height={56} className="absolute -top-5 right-5 h-14 w-14 rounded-full border-[2.5px] border-muste bg-yo-700" />
+              <img src="/hahmot/gunnar-pieni.webp" alt="" aria-hidden width={56} height={56} className="absolute -top-5 right-5 h-14 w-14 rounded-full border-[2.5px] border-muste bg-yo-700 object-contain p-0.5" />
               <h3 className="h3 pr-14 text-teksti-50">Tekoälyllä tehty työkalu ei aina itse käytä tekoälyä.</h3>
               <p className="mt-3 text-[15.5px] leading-[1.7] text-teksti-300">
                 Wilman ja itslearningin apuvälineet toimivat sovituilla säännöillä. Ne korostavat ja järjestävät tietoa,
@@ -175,7 +177,7 @@ export default function Page() {
             </div>
             <div className="card relative" style={{ ["--c" as string]: "#2dd4bf" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/hahmot/opettaja.svg" alt="" aria-hidden width={56} height={56} className="absolute -top-5 right-5 h-14 w-14 rounded-full border-[2.5px] border-muste bg-yo-700" />
+              <img src="/hahmot/matti-kasvot-pieni.webp" alt="" aria-hidden width={56} height={56} className="absolute -top-5 right-5 h-14 w-14 rounded-full border-[2.5px] border-muste bg-yo-700 object-cover" />
               <h3 className="h3 pr-14 text-teksti-50">Minä päätän.</h3>
               <p className="mt-3 text-[15.5px] leading-[1.7] text-teksti-300">
                 Kurssin korjausehdotukset menevät hyväksyntäjonoon, julkaisusta päätän itse, eikä avustaja peru

@@ -41,10 +41,12 @@ export default function Contact({ locale = "fi" }: { locale?: Locale }) {
         <div className="flex flex-col gap-3.5 md:col-span-5 md:pt-[76px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/hahmot/opettaja-wave.svg"
+            src="/hahmot/matti-vilkutus.webp"
             alt=""
             aria-hidden
-            className="mb-1 hidden w-[150px] self-center md:block"
+            width={371}
+            height={658}
+            className="mb-1 hidden h-auto w-[130px] self-center md:block"
           />
           <a
             href="mailto:seise@seise.org"

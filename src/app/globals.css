@@ -170,7 +170,7 @@ a { @apply transition-colors duration-200; }
 /* Footerin rapuleikki: pallo kaartaa ravulta toiselle rivin päähän ja takaisin (12 s jakso, josta
    heittoja 4.8 s, loput taukoa). Pallon vaaka- ja pystyliike ovat eri elementeissä, jotta
    kaari syntyy kahdesta yksinkertaisesta animaatiosta. Ravut hypähtävät kopin kohdalla.
-   Rapujen väli on 60px (56px kuva + 4px gap); muuta PITCH-arvoja yhdessä, jos rivin mitat muuttuvat. */
+   Rapujen väli on 60px (56px leveä kuvaruutu + 4px gap); muuta PITCH-arvoja yhdessä, jos rivin mitat muuttuvat. */
 .rapuleikki { display: block; transform-origin: 50% 100%; }
 .rapupallo {
   position: absolute; left: 22px; top: 4px; width: 12px; height: 12px;

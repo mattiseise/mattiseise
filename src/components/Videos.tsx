@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Locale } from "@/lib/blog";
+import { hahmoKuva } from "@/lib/hahmot";
 import { SLIDES, VIDEOS, type Video } from "@/lib/esitykset";
 
 const strings = {
@@ -70,11 +71,11 @@ export function VideoCard({
             // eslint-disable-next-line @next/next/no-img-element
             <img
               key={id}
-              src={`/hahmot/${id}.svg`}
+              src={hahmoKuva(id)}
               alt=""
               width={52}
               height={52}
-              className="h-[52px] w-[52px] rounded-full border-[2.5px] border-muste bg-yo-700"
+              className="h-[52px] w-[52px] rounded-full border-[2.5px] border-muste bg-yo-700 object-contain p-px"
               style={{ marginLeft: i ? -12 : 0 }}
             />
           ))}
@@ -113,10 +114,12 @@ export default function Videos({ locale = "fi" }: { locale?: Locale }) {
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/hahmot/claus-point.svg"
+            src="/hahmot/claus.webp"
             alt=""
             aria-hidden
-            className="hidden w-[190px] md:block"
+            width={536}
+            height={394}
+            className="hidden h-auto w-[190px] md:block"
           />
         </div>
 

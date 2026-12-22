@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "@/lib/blog";
+import { hahmoKuva } from "@/lib/hahmot";
 
 const strings = {
   fi: {
@@ -60,7 +61,7 @@ const strings = {
 /** Osaamiskorttien hahmot ja värit (samat ravut kuin videoissa). */
 const PILLARS = [
   { hahmo: "claus", color: "#ff7a5c" },
-  { hahmo: "es-korostin", color: "#fbbf24" },
+  { hahmo: "gunnar", color: "#fbbf24" },
   { hahmo: "linnea", color: "#2dd4bf" },
 ] as const;
 
@@ -114,12 +115,12 @@ export default function About({ locale = "fi" }: { locale?: Locale }) {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={`/hahmot/${PILLARS[i].hahmo}.svg`}
+              src={hahmoKuva(PILLARS[i].hahmo)}
               alt=""
               aria-hidden
               width={56}
               height={56}
-              className="absolute -top-5 right-5 h-14 w-14 rounded-full border-[2.5px] border-muste bg-yo-700"
+              className="absolute -top-5 right-5 h-14 w-14 rounded-full border-[2.5px] border-muste bg-yo-700 object-contain p-0.5"
             />
             <p className="eyebrow-sm pr-14" style={{ color: PILLARS[i].color }}>{c.e}</p>
             <p className="mt-2.5 font-sans text-[21px] font-bold text-teksti-50">

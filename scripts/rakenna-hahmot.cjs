@@ -3,7 +3,7 @@
  * Piirtää sarjakuvaesitysten hahmot seise.orgin kuviksi (public/hahmot/*.svg).
  *
  * Hahmot tulevat suoraan sarjakuvamoottorista (mattiseise/sarjakuvaesitys, engine/core.js), joten sivuston
- * ravut ja opettaja ovat samat kuin esityksissä. Aja uudelleen, kun hahmojen ulkonäkö muuttuu moottorissa:
+ * opettajan apurit ovat samat kuin esityksissä. Aja uudelleen, kun hahmojen ulkonäkö muuttuu moottorissa:
  *
  *   node scripts/rakenna-hahmot.cjs ~/Projektit/web/sarjakuvaesitys
  *
@@ -64,9 +64,9 @@ const finish = (svg) => svg
   .replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')
   .replace(/^(<svg[^>]*>)/, `$1${STYLE}`);
 
-// Pääkuvat (avatarit): moottorin oma rajaus.
-const AVATARS = ['claus', 'opettaja', 'sune', 'rasmus', 'viggo', 'oskar', 'ingrid', 'linnea', 'wilhelm', 'alfred', 'borje',
-  'eriyttaja', 'nopeuttaja', 'viikkopolku', 'nayttoprojekti', 'es-korostin', 'sarakevalitsin', 'muokkaaja'];
+// Pääkuvat (avatarit): moottorin oma rajaus. Vain opettajan apurit: ravut ja Matti ovat erikseen
+// piirrettyjä webp-kuvia (public/hahmot/*.webp), joita tämä skripti ei tuota.
+const AVATARS = ['eriyttaja', 'nopeuttaja', 'viikkopolku', 'nayttoprojekti', 'es-korostin', 'sarakevalitsin', 'muokkaaja'];
 for (const id of AVATARS) {
   const c = cast[id];
   if (!c) { console.warn('puuttuu:', id); continue; }
@@ -75,21 +75,4 @@ for (const id of AVATARS) {
   fs.writeFileSync(path.join(out, `${id}.svg`), finish(svg));
 }
 
-// Kokovartalot heroon ja osioihin. Rajaus on mitattu selaimessa (getBBox) + väljyys heiluvalle kädelle.
-const FULL = [
-  ['claus', 'wave', '-380 -520 760 540'],
-  ['claus', 'point', '-380 -520 780 540'],
-  ['opettaja', 'wave', '-200 -440 430 440'],
-  ['opettaja', 'rest', '-200 -440 400 440'],
-  ['sune', 'wave', '-380 -530 760 550'],
-  ['linnea', 'rest', '-380 -660 760 680'],
-  ['wilhelm', 'rest', '-380 -540 760 560'],
-  ['borje', 'wave', '-380 -520 760 540'],
-];
-for (const [id, pose, box] of FULL) {
-  const a = cast[id].a;
-  const svg = renderToStaticMarkup(h('svg', { viewBox: box, style: { '--c': a.color } },
-    core.bot(a, { x: 0, y: 0, s: 1, mood: 'happy', pose })));
-  fs.writeFileSync(path.join(out, `${id}-${pose}.svg`), finish(svg));
-}
 console.log('valmis:', fs.readdirSync(out).length, 'kuvaa →', path.relative(process.cwd(), out));

@@ -60,11 +60,11 @@ export default function Nav({
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/hahmot/claus.svg"
+            src="/hahmot/claus-pieni.webp"
             alt=""
             width={36}
             height={36}
-            className="h-9 w-9 rounded-full border-2 border-muste bg-yo-700 transition-transform duration-200 group-hover:-rotate-6"
+            className="h-9 w-9 rounded-full border-2 border-muste bg-yo-700 object-contain p-px transition-transform duration-200 group-hover:-rotate-6"
           />
           Matti Seise
         </Link>

@@ -11,7 +11,7 @@ export type Video = {
   href: string;
   minutes: number;
   chapters: number;
-  /** Hahmot kortin kulmaan (public/hahmot/<id>.svg). */
+  /** Hahmot kortin kulmaan (kuva: hahmoKuva, lib/hahmot.ts). */
   cast: readonly string[];
   color: string;
   fi: { title: string; tagline: string; blurb: string };

@@ -35,9 +35,11 @@ export default function NotFound() {
             </p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/hahmot/claus-wave.svg"
-              alt="Claus-rapu"
-              className="hahmo-sisaan mx-auto mt-20 w-[min(100%,380px)]"
+              src="/hahmot/claus-vilkutus.webp"
+              alt="Claus-rapu vilkuttaa"
+              width={491}
+              height={392}
+              className="hahmo-sisaan mx-auto mt-24 h-auto w-[min(100%,270px)]"
             />
           </div>
         </div>
