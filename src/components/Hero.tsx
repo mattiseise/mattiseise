@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/blog";
 import { aiperusteetUrl } from "@/lib/links";
+import HeroKeskustelu, { type Repliikki } from "@/components/HeroKeskustelu";
 
 const strings = {
   fi: {
@@ -16,7 +17,16 @@ const strings = {
       "Pedagoginen suunnittelu",
     ],
     liveTitle: "Hermes-agentti · tuotannossa",
-    liveMsg: "Aamubriiffit, varaukset ja muut rutiinit ✓",
+    keskustelu: [
+      { kuka: "claus", kenelle: "sinä", teksti: "Hei! Olen Claus, Matin tekoälyapuri." },
+      { kuka: "claus", kenelle: "sinä", teksti: "Matti hoitaa puheen. Minä hoidan rutiinit." },
+      { kuka: "claus", kenelle: "sinä", teksti: "Kokoan aamulla Matin päivän asiat." },
+      { kuka: "claus", kenelle: "sinä", teksti: "Vahdin matkavarauksia, kun Matti nukkuu." },
+      { kuka: "matti", kenelle: "toinen", teksti: "Kuulin kyllä." },
+      { kuka: "claus", kenelle: "sinä", teksti: "Mikä rutiini vie sinulta eniten aikaa?" },
+      { kuka: "matti", kenelle: "sinä", teksti: "Kerro meille. Siitä on hyvä aloittaa.", linkki: "Kerro meille." },
+    ] as readonly Repliikki[],
+    clausNext: "Seuraava repliikki",
     teacherAlt: "Piirretty opettajahahmo vilkuttaa",
     clausAlt: "Claus-rapu, Matin tekoälyavustaja",
     stats: [
@@ -35,7 +45,16 @@ const strings = {
     cta2: "See what I've built",
     tags: ["AI training", "AI agents", "Browser automation", "Pedagogical design"],
     liveTitle: "Hermes agent · in production",
-    liveMsg: "Morning briefs, bookings and other routines ✓",
+    keskustelu: [
+      { kuka: "claus", kenelle: "sinä", teksti: "Hi! I'm Claus, Matti's AI assistant." },
+      { kuka: "claus", kenelle: "sinä", teksti: "Matti does the talking. I do the routine work." },
+      { kuka: "claus", kenelle: "sinä", teksti: "I sort out Matti's day every morning." },
+      { kuka: "claus", kenelle: "sinä", teksti: "I watch travel bookings while Matti sleeps." },
+      { kuka: "matti", kenelle: "toinen", teksti: "I heard that." },
+      { kuka: "claus", kenelle: "sinä", teksti: "Which routine task takes most of your time?" },
+      { kuka: "matti", kenelle: "sinä", teksti: "Tell us. That's a good place to start.", linkki: "Tell us." },
+    ] as readonly Repliikki[],
+    clausNext: "Next line",
     teacherAlt: "Cartoon teacher waving",
     clausAlt: "Claus the crab, Matti's AI assistant",
     stats: [
@@ -59,9 +78,9 @@ export default function Hero({ locale = "fi" }: { locale?: Locale }) {
         className="pisteet pointer-events-none absolute inset-0 [mask-image:radial-gradient(70%_80%_at_30%_20%,#000,transparent_75%)]"
       />
       <div className="container-narrow relative grid items-center gap-10 md:grid-cols-11 md:gap-14">
-        <div className="md:col-span-6">
+        <div className="min-w-0 md:col-span-6">
           <p className="eyebrow fade-up fade-up-1">{t.eyebrow}</p>
-          <h1 className="fade-up fade-up-2 mt-[22px] font-display text-[clamp(34px,4.2vw,58px)] leading-[1.12] tracking-[0.01em]">
+          <h1 className="fade-up fade-up-2 mt-[22px] font-display text-[clamp(34px,4.2vw,58px)] max-[359px]:text-[30px] leading-[1.12] tracking-[0.01em]">
             {t.title}
             <br />
             <span className="inline-block h-[1.15em] overflow-hidden align-bottom">
@@ -96,42 +115,28 @@ export default function Hero({ locale = "fi" }: { locale?: Locale }) {
           </div>
         </div>
 
-        <div className="fade-up fade-up-3 relative md:col-span-5">
+        <div className="fade-up fade-up-3 relative min-w-0 md:col-span-5">
           {/* Sarjakuvaruutu: opettaja (Matin karikatyyri) ja Claus-rapu samoista hahmoista kuin esityksissä. */}
-          <div className="ruutu relative mx-auto aspect-[4/4.3] w-full max-w-[460px] overflow-hidden bg-yo-800 md:max-w-none">
+          <div className="hero-ruutu ruutu relative mx-auto aspect-[4/4.3] w-full max-w-[460px] overflow-hidden bg-yo-800 md:max-w-none">
             <div aria-hidden className="sateet absolute inset-0" />
             <div aria-hidden className="pisteet absolute inset-0" />
             <div aria-hidden className="absolute inset-x-0 bottom-0 h-[17%] border-t-[3px] border-muste bg-yo-700" />
-            <p className="absolute left-4 top-4 flex -rotate-1 items-center gap-[7px] border-[2.5px] border-muste bg-ruutu px-2.5 py-1 text-[12px] font-extrabold uppercase tracking-[0.1em] text-muste shadow-[3px_3px_0_0_#22d3ee]">
+            <p className="absolute left-4 top-4 flex -rotate-1 items-center gap-[7px] border-[2.5px] border-muste bg-ruutu whitespace-nowrap px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-[0.08em] min-[375px]:text-[12px] min-[375px]:tracking-[0.1em] md:max-lg:text-[10.5px] md:max-lg:tracking-[0.08em] text-muste shadow-[3px_3px_0_0_#22d3ee]">
               <span
                 aria-hidden
                 className="inline-block h-[7px] w-[7px] animate-blink-dot rounded-full bg-rapu"
               />
               {t.liveTitle}
             </p>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/hahmot/matti-vilkutus.webp"
-              alt={t.teacherAlt}
-              width={371}
-              height={658}
-              className="hahmo-sisaan viive-6 absolute bottom-[3%] left-[4%] h-[68%] max-h-[520px] w-auto"
+            <HeroKeskustelu
+              t={{
+                lines: t.keskustelu,
+                next: t.clausNext,
+                teacherAlt: t.teacherAlt,
+                clausAlt: t.clausAlt,
+                contact: `${prefix}/#yhteys`,
+              }}
             />
-            {/* Kupla ja Claus samassa sarakkeessa: kupla pysyy Clausin yläpuolella, ja sarake alkaa
-                Matin vilkuttavan käden oikealta puolelta kaikilla leveyksillä. */}
-            <div className="absolute bottom-[5%] right-[1%] flex w-[52%] max-w-[270px] flex-col items-end">
-              <p className="kupla kupla-oikea kupla-pop viive-10 mb-3 mr-[4%] !px-3 text-[12px] min-[440px]:!px-4 min-[440px]:text-[14px] md:max-lg:!px-3 md:max-lg:text-[12px] lg:text-[15px]">
-                {t.liveMsg}
-              </p>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/hahmot/claus-vilkutus.webp"
-                alt={t.clausAlt}
-                width={491}
-                height={392}
-                className="hahmo-sisaan viive-8 h-auto w-full"
-              />
-            </div>
           </div>
         </div>
       </div>

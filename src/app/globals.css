@@ -100,16 +100,46 @@ a { @apply transition-colors duration-200; }
   content: "";
   position: absolute;
   left: 26px;
-  bottom: -15px;
-  width: 22px;
-  height: 18px;
-  background: #fff7ec;
-  border-right: 3px solid #0a0a12;
-  border-bottom: 3px solid #0a0a12;
-  transform: skewX(-35deg) rotate(8deg);
-  border-bottom-right-radius: 6px;
+  top: calc(100% - 1px);
+  width: 28px;
+  height: 22px;
+  /* Häntä yhtenä kuviona: täyttö peittää kuplan alareunan viivan, ja musteviiva kulkee vain sivuilla. */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cpath d='M3 0C5 9 4 15 1.5 20C13 17 22 10 25 0Z' fill='%23fff7ec'/%3E%3Cpath d='M3 0C5 9 4 15 1.5 20C13 17 22 10 25 0' fill='none' stroke='%230a0a12' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat;
 }
-.kupla-oikea::after { left: auto; right: 26px; transform: skewX(35deg) rotate(-8deg) scaleX(-1); }
+.kupla-oikea::after { left: auto; right: 26px; transform: scaleX(-1); }
+/* Heron kupla: häntä osoittaa Clausin silmien väliin. */
+.kupla-claus::after { left: 52%; }
+/* Matti puhuu: sama häntä vasemmasta reunasta kohti Matin suuta. */
+.kupla-matti::after { left: -24px; top: calc(50% - 8px); transform: rotate(90deg) scaleX(-1); }
+
+/* Etusivun keskustelu (HeroKeskustelu.tsx). Katse ja puhe toimivat kuten sarjakuvaesitysmoottorissa:
+   pupilli siirtyy muuttujilla --lx ja --ly (-1…1), ja suu avautuu pystysuunnassa ylähuulesta. */
+.hk-katse { transform: translate(calc(var(--lx, 0) * var(--kx)), calc(var(--ly, 0) * var(--ky))); transition: transform 0.22s ease-out; }
+.hk-hengitys { animation: hkHengitys 3.4s ease-in-out infinite; }
+.hk-hidas { animation: hkHengitysM 4.2s ease-in-out infinite; }
+@keyframes hkHengitys { 50% { transform: scale(1.006, 0.985); } }
+@keyframes hkHengitysM { 50% { transform: scale(1.002, 0.995); } }
+.hk-luomi-asento { transform: translateY(-9px); transition: transform 0.25s ease-out; }
+.hk-epailee .hk-luomi-asento { transform: translateY(-1px) rotate(var(--vino)); }
+.hk-luomi { animation: hkLuomi 4.7s linear 2s infinite; }
+@keyframes hkLuomi { 0%, 93%, 100% { transform: none; } 95%, 96.4% { transform: translateY(34px); } }
+.hk-luomi-m { transform: translateY(-34px); animation: hkLuomiM 5.3s linear 1.2s infinite; }
+@keyframes hkLuomiM { 0%, 94%, 100% { transform: translateY(-34px); } 95.6%, 97% { transform: none; } }
+.hk-rapaytys { opacity: 0; animation: hkRapaytys 3.1s steps(1) infinite; }
+@keyframes hkRapaytys { 0%, 100% { opacity: 1; } 4% { opacity: 0; } 58% { opacity: 1; } 62% { opacity: 0; } }
+.hk-puhuu { animation: hkPuhe 0.94s ease-in-out infinite; }
+@keyframes hkPuhe { 0%, 100% { transform: scaleY(0.45); } 14% { transform: scaleY(1); } 27% { transform: scaleY(0.32); } 41% { transform: scaleY(0.85); } 55% { transform: scaleY(0.4); } 70% { transform: scaleY(1.08); } 85% { transform: scaleY(0.3); } }
+.hk-piilossa, .hk-vakaa, .hk-oho { opacity: 0; }
+.hk-vakaa { animation: hkVakaa 0.62s steps(1) infinite; }
+.hk-oho { animation: hkOho 0.62s steps(1) infinite; }
+@keyframes hkVakaa { 0% { opacity: 1; } 24% { opacity: 0; } 76% { opacity: 1; } }
+@keyframes hkOho { 0% { opacity: 0; } 24% { opacity: 1; } 50% { opacity: 0; } }
+.hk-kaantyy { animation: hkKaantyy 0.26s ease-out; }
+@keyframes hkKaantyy { 0% { transform: rotate(-3deg) scale(0.9, 1.01); } 60% { transform: rotate(1deg) scale(1.02, 1); } 100% { transform: none; } }
+.hk-vilkuttaa { animation: hkVilkutus 2.4s ease-in-out 1s 2; }
+@keyframes hkVilkutus { 0%, 100% { transform: rotate(0); } 15%, 48%, 80% { transform: rotate(6.5deg); } 31%, 64% { transform: rotate(-5deg); } }
+.hk-viuhtoo { animation: hkViuhtoo 1.5s ease-in-out infinite; }
+@keyframes hkViuhtoo { 0%, 100% { transform: rotate(0); } 35% { transform: rotate(4.5deg); } 70% { transform: rotate(-3deg); } }
 
 /* Napit: pilleri, mustereuna ja kova varjo kuten esitysten Aloita-nappi. */
 .btn-primary, .btn-primary-sm {
@@ -282,6 +312,7 @@ a { @apply transition-colors duration-200; }
 
 @media (prefers-reduced-motion: reduce) {
   .fade-up, .hahmo-sisaan, .kupla-pop { animation: none; }
+  .hero-ruutu * { animation: none !important; transition: none !important; }
   .animate-word-cycle { animation: none; }
   .animate-pulse-glow { animation: none; }
   .animate-blink-dot { animation: none; }

@@ -114,10 +114,10 @@ export default function Videos({ locale = "fi" }: { locale?: Locale }) {
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/hahmot/claus.webp"
+            src="/hahmot/claus.svg"
             alt=""
             aria-hidden
-            width={536}
+            width={552}
             height={394}
             loading="lazy"
             className="hidden h-auto w-[190px] md:block"

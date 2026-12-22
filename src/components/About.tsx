@@ -61,7 +61,7 @@ const strings = {
 /** Osaamiskorttien hahmot ja värit. */
 const PILLARS = [
   { hahmo: "claus", color: "#ff7a5c" },
-  { hahmo: "gunnar", color: "#fbbf24" },
+  { hahmo: "es-korostin", color: "#fbbf24" },
   { hahmo: "linnea", color: "#2dd4bf" },
 ] as const;
 

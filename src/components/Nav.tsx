@@ -60,7 +60,7 @@ export default function Nav({
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/hahmot/claus-pieni.webp"
+            src="/hahmot/claus-pieni.svg"
             alt=""
             width={36}
             height={36}

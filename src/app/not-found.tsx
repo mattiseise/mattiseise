@@ -35,9 +35,9 @@ export default function NotFound() {
             </p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/hahmot/claus-vilkutus.webp"
+              src="/hahmot/claus-vilkutus.svg"
               alt="Claus-rapu vilkuttaa"
-              width={491}
+              width={507}
               height={392}
               className="hahmo-sisaan mx-auto mt-24 h-auto w-[min(100%,270px)]"
             />

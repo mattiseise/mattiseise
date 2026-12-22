@@ -1,4 +1,6 @@
-/** Pienet hahmokuvat (alatunniste, kortit). Uudet piirrokset ovat webp-kuvia; opettajan apureilla on vielä svg. */
-const UUDET = new Set(["claus", "gunnar", "sune", "rasmus", "linnea", "borje"]);
-
-export const hahmoKuva = (id: string) => (UUDET.has(id) ? `/hahmot/${id}-pieni.webp` : `/hahmot/${id}.svg`);
+/**
+ * Pienet liikkuvat hahmokuvat (alatunniste, kortit): kuusi agenttia ja seitsemän opettajan apuria.
+ * SVG:n sisällä on maalatut osat ja oma animaatio, joka pysähtyy, jos käyttäjä on vähentänyt liikettä.
+ * Kuvat tekee scripts/rakenna-hahmot.py.
+ */
+export const hahmoKuva = (id: string) => `/hahmot/${id}-pieni.svg`;

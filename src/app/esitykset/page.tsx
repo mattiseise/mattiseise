@@ -87,10 +87,10 @@ export default function Page() {
             </p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/hahmot/claus.webp"
+              src="/hahmot/claus.svg"
               alt=""
               aria-hidden
-              width={536}
+              width={552}
               height={394}
               loading="lazy"
               className="hahmo-sisaan viive-6 ml-auto mt-16 h-auto w-[260px]"
@@ -169,7 +169,7 @@ export default function Page() {
           <div className="mt-8 grid gap-[22px] md:grid-cols-2">
             <div className="card relative" style={{ ["--c" as string]: "#fbbf24" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/hahmot/gunnar-pieni.webp" alt="" aria-hidden width={56} height={56} className="absolute -top-5 right-5 h-14 w-14 rounded-full border-[2.5px] border-muste bg-yo-700 object-contain p-0.5" />
+              <img src="/hahmot/es-korostin-pieni.svg" alt="" aria-hidden width={56} height={56} className="absolute -top-5 right-5 h-14 w-14 rounded-full border-[2.5px] border-muste bg-yo-700 object-contain p-0.5" />
               <h3 className="h3 pr-14 text-teksti-50">Tekoälyllä tehty työkalu ei aina itse käytä tekoälyä.</h3>
               <p className="mt-3 text-[15.5px] leading-[1.7] text-teksti-300">
                 Wilman ja itslearningin apuvälineet toimivat sovituilla säännöillä. Ne korostavat ja järjestävät tietoa,
