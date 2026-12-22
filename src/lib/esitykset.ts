@@ -1,8 +1,9 @@
 /**
  * Esitykset ja videot: yksi lähde etusivun osiolle (components/Videos.tsx) ja /esitykset-sivulle.
  *
- * Videot ovat sarjakuvaesitysmoottorilla tehtyjä piirrettyjä videoita (puhe, tekstitys ja luvut),
- * julkaisu: scripts/julkaise-sarjakuva.py. Diaesitys: scripts/rakenna-esitys.py.
+ * Agenttiputki on animaatiomoottorin video, julkaisu: scripts/julkaise-video.py, sivu app/esitykset/agenttiputki.
+ * Kaksi muuta on tehty vanhemmalla sarjakuvaesitysmoottorilla, julkaisu: scripts/julkaise-sarjakuva.py.
+ * Kaikissa on puhe, tekstitys ja luvut. Diaesitys: scripts/rakenna-esitys.py.
  * Kestot on pyöristetty minuuteiksi, jotta ne eivät vanhene pienistä repliikkimuutoksista.
  */
 
@@ -21,9 +22,9 @@ export type Video = {
 export const VIDEOS: readonly Video[] = [
   {
     slug: "agenttiputki",
-    href: "/esitykset/agenttiputki/",
-    minutes: 8,
-    chapters: 13,
+    href: "/esitykset/agenttiputki",
+    minutes: 11,
+    chapters: 17,
     cast: ["sune", "rasmus", "linnea"],
     color: "#60a5fa",
     fi: {

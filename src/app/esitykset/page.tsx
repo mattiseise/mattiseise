@@ -7,7 +7,7 @@ import { aiperusteetUrl } from "@/lib/links";
 import { SLIDES, VIDEOS } from "@/lib/esitykset";
 import { BASE, breadcrumbLd } from "@/lib/schema";
 
-/** Videot (scripts/julkaise-sarjakuva.py) ja diaesitys (scripts/rakenna-esitys.py), data: lib/esitykset.ts. */
+/** Videot (scripts/julkaise-video.py ja scripts/julkaise-sarjakuva.py) ja diaesitys (scripts/rakenna-esitys.py), data: lib/esitykset.ts. */
 const title = "Videot ja esitykset";
 const description =
   "Piirrettyjä videoita ja diaesitys tekoälyllä rakennetuista työkaluista: agenttiputki, joka tekee oppimateriaalia, opettajan apurit Wilmaan ja itslearningiin sekä erityisen tuen työkalut.";
@@ -104,7 +104,7 @@ export default function Page() {
         <div className="container-narrow">
           <h2 className="h2 text-teksti-50">Videot</h2>
           <p className="mt-3 max-w-[44em] text-[16px] leading-[1.65] text-teksti-300">
-            Piirrettyjä videoita, joissa hahmot puhuvat. Ääni käynnistyy Aloita-painikkeesta. Videoissa on tekstitys, joten
+            Piirrettyjä videoita, joissa hahmot puhuvat. Ääni käynnistyy, kun käynnistät videon. Videoissa on tekstitys, joten
             ne toimivat myös ilman ääntä. Luvut voi katsoa yksitellen tai lukea käsikirjoituksena.
           </p>
           <div className="mt-10 grid gap-x-[22px] gap-y-10 md:grid-cols-3">

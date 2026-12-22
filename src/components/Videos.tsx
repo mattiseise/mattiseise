@@ -28,7 +28,7 @@ const strings = {
   },
 } as const;
 
-/** Videokortti: kansikuva (kansi.jpg = og.jpg:stä rajattu näyttämö) sarjakuvaruudussa, kestolappu, toistonappi ja videon hahmot kulmassa. */
+/** Videokortti: kansikuva (public/esitykset/<slug>/kansi.jpg) sarjakuvaruudussa, kestolappu, toistonappi ja videon hahmot kulmassa. */
 export function VideoCard({
   v,
   locale = "fi",
@@ -50,9 +50,9 @@ export function VideoCard({
       <div className="relative border-b-[2.5px] border-ruutu/80">
         {/* eslint-disable-next-line @next/next/no-img-element -- staattinen jakokuva public-kansiosta */}
         <img
-          src={`${v.href}kansi.jpg`}
-          width={585}
-          height={326}
+          src={`/esitykset/${v.slug}/kansi.jpg`}
+          width={960}
+          height={540}
           alt=""
           loading="lazy"
           className="block aspect-video h-auto w-full object-cover"

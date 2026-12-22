@@ -1,0 +1,256 @@
+{
+  "kesto": 672,
+  "luvut": [
+    {
+      "id": "avaus",
+      "nimi": "Miksi yksi tekoäly ei riitä?",
+      "alku": 0.0,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Tekoäly kirjoittaa opetusmateriaalia sekunneissa. Ongelma on, että teksti näyttää valmiilta silloinkin, kun se ei opeta."
+        },
+        {
+          "puhuja": "Claus",
+          "teksti": "Yksi agentti voisi tehdä kaiken. Se myös hyväksyisi kaiken. Siksi työ on jaettu tekoälyagenteille, joilla kullakin on yksi rajattu tehtävä. Tekijä ei tarkista omaa työtään. Kolme tarkastajaa lukee materiaalin, ja kaksi porttia, Linnea ja Wilhelm, päättävät. Portit eivät korjaa, vaan työ palaa Rasmukselle. Viimeinen päätös on opettajan. Minä vain pidän putken liikkeessä. Opettaja kertoo aiheen, kohderyhmän, ajan ja sen, mitä pitää osata. Tiedot lähtevät ensin Sunelle."
+        }
+      ]
+    },
+    {
+      "id": "sune",
+      "nimi": "Sune, suunnittelija",
+      "alku": 52.9,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Pedagogisen agenttiputken aloittaa Sune, opetuksen ja projektien suunnittelija."
+        },
+        {
+          "puhuja": "Sune",
+          "teksti": "Opettaja antaa aiheen, kohderyhmän, ajan ja osaamistavoitteen. Minä suunnittelen, mitä oppija tekee ja mistä osaamisen näkee. Suunnittelen tehtävät tekemisen kautta. Bloomin taksonomiassa on kuusi tasoa: muistaa, ymmärtää, soveltaa, analysoi, arvioi ja luo. Arvioitava tehtävä ei saa ratketa pelkällä kielimallilla. Valmista materiaalia en kirjoita itse. Annan suunnitelman Rasmukselle."
+        }
+      ]
+    },
+    {
+      "id": "rasmus",
+      "nimi": "Rasmus, materiaalinrakentaja",
+      "alku": 107.1,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Rakennusvuorossa on Rasmus, materiaalinrakentaja."
+        },
+        {
+          "puhuja": "Rasmus",
+          "teksti": "Rakennan lukitusta suunnitelmasta koko materiaalin: itseopiskelun, tehtävät, sanaston ja opettajan aineiston. Kirjoitan konkreettista proosaa. Ei geneeristä tekoälysössöä eikä listoja selityksen korvikkeena. En hyväksy omaa työtäni. Siksi oppitunti menee seuraavaksi tarkastajille."
+        }
+      ]
+    },
+    {
+      "id": "tarkastus",
+      "nimi": "Tarkastushuone",
+      "alku": 148.7,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Ennen tarkastusta oppitunti saa versiomerkinnän. Tarkastaja lukee juuri tämän version, ei vanhaa luonnosta."
+        },
+        {
+          "puhuja": "Claus",
+          "teksti": "Tarkastajilla on oma huone. Minun ja opettajan keskustelu jää oven ulkopuolelle. Tarkastaja saa oppitunnin ja tarvitsemansa taustatiedot, mutta ei keskusteluamme. Opettaja antaa luvan aloittaa. Jokaisella tarkastuskierroksella huone on uusi, eikä siellä ole vielä puhuttu mitään. Jos tarkastusta ei saada tehtyä, minä en tee sitä tarkastajan puolesta. Kohta jää auki, ja opettaja näkee sen. Kolme tarkastajaa menee sisään."
+        }
+      ]
+    },
+    {
+      "id": "viggo",
+      "nimi": "Viggo, oikopolkujen testaaja",
+      "alku": 191.6,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Ennen pedagogista porttia tehtävät testataan. Viggo esittää opiskelijaa, joka yrittää selvitä arvioitavista tehtävistä pelkällä kielimallilla."
+        },
+        {
+          "puhuja": "Viggo",
+          "teksti": "Käytän vain sitä, minkä opiskelijakin näkee: tehtävänannon ja opiskelijan materiaalin. Opettajan materiaalia ja arviointikriteerejä en lue etukäteen. Kopioin tehtävän kielimalliin ja palautan sen vastauksen. Jos se menisi arvioinnissa läpi sellaisenaan, tekoäly osaa tehtävän ilman opiskelijaa. Silloin tehtävä kaatui. Jokainen tehtävä saa tuomion: kaatui, osittain tai kesti. Jos tekoäly selvisi tehtävästä yksin, ehdotan pienimmän muutoksen, joka sitoo sen opiskelijan omaan työhön."
+        }
+      ]
+    },
+    {
+      "id": "oskar",
+      "nimi": "Oskar, tutkinnon perusteet",
+      "alku": 247.5,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Samaan aikaan materiaalia lukee Oskar. Hän tarkistaa, vastaako se tutkinnon perusteita."
+        },
+        {
+          "puhuja": "Oskar",
+          "teksti": "Vertaan materiaalia sovellettavan tutkinnon perusteen ammattitaitovaatimuksiin. Kun tarkistamme tutkinnon vaatimuksia, tarvitsen oikean perusteen ja version. Pelkkä otsikko tai verkko-osoite ei riitä. Jos virallinen peruste puuttuu, pyydän lähteet enkä arvaile. Kolmas tarkastaja, Ingrid, katsoo materiaalia erityisopettajan näkökulmasta."
+        }
+      ]
+    },
+    {
+      "id": "ingrid",
+      "nimi": "Ingrid, oppimisen tuki",
+      "alku": 288.7,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Ingrid etsii materiaalista tarpeettomat oppimisen esteet."
+        },
+        {
+          "puhuja": "Ingrid",
+          "teksti": "Arvioin materiaalia, en opiskelijaa. Katson, miten aloittaminen, eteneminen ja virheestä palautuminen sujuvat. Ehdotan aloitusohjetta, tarkistuspistettä tai porrastettua vihjettä. Tavoitetta en madalla. En diagnosoi enkä käsittele tunnistettavia opiskelijatietoja. Ennen tarkastusta opettaja vahvistaa, ettei kurssin tiedoissa ole henkilötietoja. Raporttini menee Linnealle."
+        }
+      ]
+    },
+    {
+      "id": "linnea",
+      "nimi": "Linnea, pedagoginen portti",
+      "alku": 334.5,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Portilla vartioi Linnea, pedagoginen portinvartija."
+        },
+        {
+          "puhuja": "Linnea",
+          "teksti": "Tarkistan, onko materiaali pedagogisesti järkevää. Peilaan tehtävät Bloomin taksonomiaan: vastaavatko ne tavoitteen tasoa? Koristevaahto ei mene läpi. Katson, mitä tästä versiosta on tarkistettu. Jos näyttö puuttuu, kerron sen opettajalle. Korjattava työ palaa Rasmukselle. Arvioitavan tehtävän pitää vaatia omaa kontekstia, lähteitä tai näyttöä. Hyväksytty työ jatkaa toiselle portille, Wilhelmille."
+        }
+      ]
+    },
+    {
+      "id": "wilhelm",
+      "nimi": "Wilhelm, auditoija",
+      "alku": 381.8,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Ja sitten… Wilhelm. Viimeinen armoton portti ennen viimeistelyä."
+        },
+        {
+          "puhuja": "Wilhelm",
+          "teksti": "Tarkistan hyväksymiskriteerit, puuttuvat osat ja katteettomat väitteet. Korjaukset tekevät muut. Päätös on joko hyväksytty tai hylätty. Melkein valmis ei ole valmis. Hylätty työ palaa Rasmukselle, hyväksytty menee Alfredille. Minulta saa korjausohjeet, ei sääliä."
+        }
+      ]
+    },
+    {
+      "id": "korjauskierros",
+      "nimi": "Korjauskierros",
+      "alku": 425.2,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Portti palautti oppitunnin korjattavaksi. Rasmus saa listan, jossa on vain pakolliset korjaukset. Muut huomiot menevät opettajalle."
+        },
+        {
+          "puhuja": "Claus",
+          "teksti": "Korjattu oppitunti on uusi versio. Vanha tarkastus ei enää kelpaa. Tarkastajat ja portit käyvät oppitunnin läpi uudelleen. Samaa oppituntia ei korjata loputtomiin. Kun raja tulee vastaan, opettaja päättää, miten jatketaan. Kun Linnea ja Wilhelm ovat hyväksyneet saman version, se menee Alfredille. Minä pidän kirjaa kierroksista. Rasmus ei halua tietää."
+        }
+      ]
+    },
+    {
+      "id": "alfred",
+      "nimi": "Alfred, viimeistelijä",
+      "alku": 469.7,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Hyväksytyn työn paketoi Alfred, tiimin viimeistelijä."
+        },
+        {
+          "puhuja": "Alfred",
+          "teksti": "Teen hyväksytystä työstä toimituskelpoisen paketin: rakenteen, tiedostonimet, linkit ja käyttöohjeet. Opiskelijan ja opettajan paketit erikseen. Valmis sisältö on turha, jos kukaan ei osaa sitä käyttää. En muuta sisältöä. Teen opettajalle tarkistuslistan, ja kielen viimeistelee Börje."
+        }
+      ]
+    },
+    {
+      "id": "borje",
+      "nimi": "Börje, kielenhuoltaja",
+      "alku": 506.9,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Lopuksi kielen ja sävyn hioo Börje, kielenhuoltaja."
+        },
+        {
+          "puhuja": "Börje",
+          "teksti": "Korjaan kieliopin, yhdyssanat ja pilkut. Tekstin pitää kuulostaa luontevalta ja täsmälliseltä suomelta. Poistan tekoälyn maneerit: pöhinän, ylipalvelevan sävyn, toiston ja tarpeettoman metapuheen. Merkitys ei muutu. Muokattu versio tarkistetaan vielä kerran, ja sitten opettaja saa esikatselun."
+        }
+      ]
+    },
+    {
+      "id": "esikatselu",
+      "nimi": "Lopputarkistus",
+      "alku": 545.1,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Kielenhuolto voi vahingossa muuttaa jonkin luvun tai ohjeen. Siksi viimeistä versiota verrataan tarkastettuun versioon. Jos sisältö on muuttunut, materiaali pysähtyy tähän."
+        },
+        {
+          "puhuja": "Claus",
+          "teksti": "Opettaja näkee saman sivun kuin opiskelija ja lisäksi omat ohjeensa. Päivityksestä näytetään, mikä muuttui. Hyväksyntä koskee tätä versiota. Jos oppitunnin sisältö muuttuu, koko oppitunti tarkastetaan uudelleen. Vienti oppimisalustalle on oma päätöksensä."
+        }
+      ]
+    },
+    {
+      "id": "tulokset",
+      "nimi": "Käyttöönotto",
+      "alku": 584.4,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Kun opettaja hyväksyy version, sen voi ottaa käyttöön. Putkella voi tehdä yhden oppitunnin tai kokonaisen kurssin."
+        }
+      ]
+    },
+    {
+      "id": "korjaus",
+      "nimi": "Vanhan kurssin korjaus",
+      "alku": 597.8,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Samat agentit auttavat myös vanhan kurssin korjaamisessa."
+        },
+        {
+          "puhuja": "Claus",
+          "teksti": "Koska toista tiimiä ei ole."
+        },
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Kurssi arvioidaan, ja opettaja hyväksyy tai hylkää korjausehdotukset. Puuttuva sisältö kulkee samojen porttien läpi kuin uusi."
+        },
+        {
+          "puhuja": "Claus",
+          "teksti": "Tekoäly ei muuta kurssia ilman opettajan päätöstä. Ei edes Börjen pilkkua."
+        }
+      ]
+    },
+    {
+      "id": "miksi",
+      "nimi": "Miksi tämä kaikki?",
+      "alku": 629.8,
+      "puhe": [
+        {
+          "puhuja": "Claus",
+          "teksti": "Suurin hyöty ei ole nopeus. Kun materiaalien valmisteluun kuluu vähemmän, opettajalle jää enemmän aikaa kohdata opiskelijoita. Kukaan ei hyväksy omaa työtään. Opettaja hyväksyy kaiken julkaistavan. Luottamukselliset tiedot, esimerkiksi Wilmasta, eivät päädy kielimalleille. Putki tekee materiaalin, opettaja päättää ja opettaa. Minä pidän putken liikkeessä. Sivuttain mutta varmasti."
+        }
+      ]
+    },
+    {
+      "id": "loppu",
+      "nimi": "Loppu",
+      "alku": 662.0,
+      "puhe": [
+        {
+          "puhuja": "Claus",
+          "teksti": "Tämänkin esityksen teki agenttitiimi. Opettaja hyväksyi sen. Lopulta."
+        }
+      ]
+    }
+  ]
+}

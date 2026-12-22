@@ -1,7 +1,25 @@
 {
   "slug": "agenttiputki",
   "title": "Pedagoginen agenttiputki",
-  "description": "Video siitä, miten tekoälyagentit suunnittelevat, rakentavat ja tarkastavat opetusmateriaalia ja miksi opettaja hyväksyy jokaisen julkaistavan sisällön.",
-  "source": "sarjakuvaesitys-repo (mattiseise/sarjakuvaesitys): python3 tools/build.py --esitys agenttiputki → dist/agenttiputki/standalone.html",
-  "build": "python3 -I scripts/julkaise-sarjakuva.py ~/Projektit/web/sarjakuvaesitys/dist/agenttiputki/standalone.html scripts/esitykset/agenttiputki.json"
+  "source": "sarjakuvaesitys-repo (mattiseise/sarjakuvaesitys), kansio studio/: tyokalut/kokoa.py dist/agenttiputki.mp4 ja kansikuva kohtaukset/kansi.js → dist/kansi.png",
+  "build": "python3 scripts/julkaise-video.py <sarjakuvaesitys>/studio scripts/esitykset/agenttiputki.json",
+  "luvut": [
+    { "id": "avaus", "nimi": "Miksi yksi tekoäly ei riitä?", "kertoja": ["sekunneissa", "valmiilta", "ei-opeta"] },
+    { "id": "sune", "nimi": "Sune, suunnittelija", "puhuja": "Sune", "kertoja": ["1"] },
+    { "id": "rasmus", "nimi": "Rasmus, materiaalinrakentaja", "puhuja": "Rasmus", "kertoja": ["1"] },
+    { "id": "tarkastus", "nimi": "Tarkastushuone", "kertoja": ["1"] },
+    { "id": "viggo", "nimi": "Viggo, oikopolkujen testaaja", "puhuja": "Viggo", "kertoja": ["1"] },
+    { "id": "oskar", "nimi": "Oskar, tutkinnon perusteet", "puhuja": "Oskar", "kertoja": ["1"] },
+    { "id": "ingrid", "nimi": "Ingrid, oppimisen tuki", "puhuja": "Ingrid", "kertoja": ["1"] },
+    { "id": "linnea", "nimi": "Linnea, pedagoginen portti", "puhuja": "Linnea", "kertoja": ["1"] },
+    { "id": "wilhelm", "nimi": "Wilhelm, auditoija", "puhuja": "Wilhelm", "kertoja": ["1"] },
+    { "id": "korjauskierros", "nimi": "Korjauskierros", "kertoja": ["1"] },
+    { "id": "alfred", "nimi": "Alfred, viimeistelijä", "puhuja": "Alfred", "kertoja": ["1"] },
+    { "id": "borje", "nimi": "Börje, kielenhuoltaja", "puhuja": "Börje", "kertoja": ["1"] },
+    { "id": "esikatselu", "nimi": "Lopputarkistus", "kertoja": ["1"] },
+    { "id": "tulokset", "nimi": "Käyttöönotto", "kertoja": ["1"] },
+    { "id": "korjaus", "nimi": "Vanhan kurssin korjaus", "kertoja": ["1"], "valissa": { "1b": ["1", 2] } },
+    { "id": "miksi", "nimi": "Miksi tämä kaikki?" },
+    { "id": "loppu", "nimi": "Loppu" }
+  ]
 }
