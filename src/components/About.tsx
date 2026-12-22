@@ -58,7 +58,7 @@ const strings = {
   },
 } as const;
 
-/** Osaamiskorttien hahmot ja värit (samat ravut kuin videoissa). */
+/** Osaamiskorttien hahmot ja värit. */
 const PILLARS = [
   { hahmo: "claus", color: "#ff7a5c" },
   { hahmo: "gunnar", color: "#fbbf24" },

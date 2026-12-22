@@ -92,6 +92,7 @@ export default function Page() {
               aria-hidden
               width={536}
               height={394}
+              loading="lazy"
               className="hahmo-sisaan viive-6 ml-auto mt-16 h-auto w-[260px]"
             />
           </div>

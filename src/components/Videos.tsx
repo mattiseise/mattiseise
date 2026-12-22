@@ -119,6 +119,7 @@ export default function Videos({ locale = "fi" }: { locale?: Locale }) {
             aria-hidden
             width={536}
             height={394}
+            loading="lazy"
             className="hidden h-auto w-[190px] md:block"
           />
         </div>

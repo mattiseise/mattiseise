@@ -98,7 +98,7 @@ export default function Hero({ locale = "fi" }: { locale?: Locale }) {
 
         <div className="fade-up fade-up-3 relative md:col-span-5">
           {/* Sarjakuvaruutu: opettaja (Matin karikatyyri) ja Claus-rapu samoista hahmoista kuin esityksissä. */}
-          <div className="ruutu relative aspect-[4/4.3] w-full overflow-hidden bg-yo-800">
+          <div className="ruutu relative mx-auto aspect-[4/4.3] w-full max-w-[460px] overflow-hidden bg-yo-800 md:max-w-none">
             <div aria-hidden className="sateet absolute inset-0" />
             <div aria-hidden className="pisteet absolute inset-0" />
             <div aria-hidden className="absolute inset-x-0 bottom-0 h-[17%] border-t-[3px] border-muste bg-yo-700" />
@@ -117,17 +117,21 @@ export default function Hero({ locale = "fi" }: { locale?: Locale }) {
               height={658}
               className="hahmo-sisaan viive-6 absolute bottom-[3%] left-[4%] h-[68%] max-h-[520px] w-auto"
             />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/hahmot/claus-vilkutus.webp"
-              alt={t.clausAlt}
-              width={491}
-              height={392}
-              className="hahmo-sisaan viive-8 absolute bottom-[5%] right-[1%] h-auto w-[52%] max-w-[270px]"
-            />
-            <p className="kupla kupla-oikea kupla-pop viive-10 absolute right-[5%] top-[22%] max-w-[64%] text-[14px] md:text-[15px] md:max-lg:text-[12px]">
-              {t.liveMsg}
-            </p>
+            {/* Kupla ja Claus samassa sarakkeessa: kupla pysyy Clausin yläpuolella, ja sarake alkaa
+                Matin vilkuttavan käden oikealta puolelta kaikilla leveyksillä. */}
+            <div className="absolute bottom-[5%] right-[1%] flex w-[52%] max-w-[270px] flex-col items-end">
+              <p className="kupla kupla-oikea kupla-pop viive-10 mb-3 mr-[4%] !px-3 text-[12px] min-[440px]:!px-4 min-[440px]:text-[14px] md:max-lg:!px-3 md:max-lg:text-[12px] lg:text-[15px]">
+                {t.liveMsg}
+              </p>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/hahmot/claus-vilkutus.webp"
+                alt={t.clausAlt}
+                width={491}
+                height={392}
+                className="hahmo-sisaan viive-8 h-auto w-full"
+              />
+            </div>
           </div>
         </div>
       </div>

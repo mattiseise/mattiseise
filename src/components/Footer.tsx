@@ -37,7 +37,7 @@ export default function Footer({ locale = "fi" }: { locale?: Locale }) {
   ];
   return (
     <footer className="relative border-t-2 border-ruutu/15 px-5 pb-10 pt-12 md:px-10">
-      {/* Rapurivi alatunnisteen yläreunalla: samat hahmot kuin videoissa. Ravut heittävät palloa rivin
+      {/* Rapurivi alatunnisteen yläreunalla: Ravut heittävät palloa rivin
           päästä päähän ja takaisin, ja jokainen hypähtää kopin kohdalla (globals.css: rapuleikki). */}
       <div aria-hidden className="pointer-events-none absolute -top-[22px] right-5 flex gap-1 md:right-10">
         {FOOTER_CAST.map((id, i) => (
