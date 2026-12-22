@@ -53,21 +53,9 @@ const config: Config = {
           "0%, 100%": { opacity: "0.45" },
           "50%": { opacity: "0.9" },
         },
-        wordCycle: {
-          "0%, 26%": { transform: "translateY(0)" },
-          "33%, 59%": { transform: "translateY(-25%)" },
-          "66%, 92%": { transform: "translateY(-50%)" },
-          "100%": { transform: "translateY(-75%)" },
-        },
-        blinkDot: {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.25" },
-        },
       },
       animation: {
         "pulse-glow": "pulseGlow 7s ease-in-out infinite",
-        "word-cycle": "wordCycle 9s steps(1) infinite",
-        "blink-dot": "blinkDot 2.2s ease-in-out infinite",
       },
     },
   },

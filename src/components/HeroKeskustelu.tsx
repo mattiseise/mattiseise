@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 export type Repliikki = {
   kuka: "claus" | "matti";
@@ -11,13 +11,95 @@ export type Repliikki = {
   linkki?: string;
 };
 
+/** Kohtaus: otsikon vaihtuva rivi ja repliikit, joissa puhutaan siitä. */
+export type Kohtaus = { otsikko: string; repliikit: readonly Repliikki[] };
+
 type Teksti = {
-  lines: readonly Repliikki[];
   next: string;
   teacherAlt: string;
   clausAlt: string;
   contact: string;
 };
+
+/** Kohtauksen vaihto: kupla häipyy, otsikko vaihtuu ja vasta sitten uusi kupla ilmestyy (ms vaihdon alusta). */
+const KUPLA_POIS = 300;
+const OTSIKKO_VAIHTUU = 700;
+/** Aika, jonka kupla on esillä: vähintään 3,5 s ja pidempi pidemmälle tekstille. */
+const lukuaika = (teksti: string) => Math.max(3500, 1700 + teksti.length * 70);
+/** Ensimmäinen kupla tulee vasta sivun sisääntulon jälkeen (.hk-kupla-alku). */
+const ALKUVIIVE = 1600;
+
+const vahennettyLiike = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+type Rivi = Repliikki & { kohtaus: number };
+type Tila = {
+  kohtaukset: readonly Kohtaus[];
+  rivit: readonly Rivi[];
+  i: number;
+  /** Otsikossa näkyvä kohtaus. Vaihtuu ennen uutta kuplaa. */
+  kohtaus: number;
+  kuplaAuki: boolean;
+  klikattu: boolean;
+  seuraava: () => void;
+};
+const HeroTila = createContext<Tila | null>(null);
+const useHeroTila = () => {
+  const tila = useContext(HeroTila);
+  if (!tila) throw new Error("HeroOtsikko ja HeroKeskustelu tarvitsevat HeroKohtaukset-kehyksen.");
+  return tila;
+};
+
+/**
+ * Heron yhteinen kello: otsikon rivi ja keskustelu kulkevat samasta tilasta. Kohtaukset menevät kerran läpi
+ * ja jäävät viimeiseen repliikkiin. Vähennetty liike: vain klikkaamalla, ilman välivaiheita.
+ */
+export function HeroKohtaukset({ kohtaukset, children }: { kohtaukset: readonly Kohtaus[]; children: ReactNode }) {
+  const rivit = useMemo(() => kohtaukset.flatMap((k, n) => k.repliikit.map((r) => ({ ...r, kohtaus: n }))), [kohtaukset]);
+  const [{ i, kohtaus, kuplaAuki }, setTila] = useState({ i: 0, kohtaus: 0, kuplaAuki: true });
+  const [klikattu, setKlikattu] = useState(false);
+  const ajastimet = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  const siirry = useCallback(
+    (n: number) => {
+      const uusi = rivit[n].kohtaus;
+      const valmis = () => setTila({ i: n, kohtaus: uusi, kuplaAuki: true });
+      if (vahennettyLiike()) return valmis();
+      setTila((t) => ({ ...t, kuplaAuki: false }));
+      const vaihtuu = uusi !== rivit[i].kohtaus;
+      ajastimet.current = [setTimeout(valmis, KUPLA_POIS + (vaihtuu ? OTSIKKO_VAIHTUU : 0))];
+      if (vaihtuu) ajastimet.current.push(setTimeout(() => setTila((t) => ({ ...t, kohtaus: uusi })), KUPLA_POIS));
+    },
+    [i, rivit],
+  );
+  useEffect(() => () => ajastimet.current.forEach(clearTimeout), []);
+
+  useEffect(() => {
+    if (klikattu || !kuplaAuki || i >= rivit.length - 1 || vahennettyLiike()) return;
+    const a = setTimeout(() => siirry(i + 1), (i === 0 ? ALKUVIIVE : 0) + lukuaika(rivit[i].teksti));
+    return () => clearTimeout(a);
+  }, [i, klikattu, kuplaAuki, rivit, siirry]);
+
+  const seuraava = () => {
+    if (!kuplaAuki) return;
+    setKlikattu(true);
+    siirry((i + 1) % rivit.length);
+  };
+  return <HeroTila.Provider value={{ kohtaukset, rivit, i, kohtaus, kuplaAuki, klikattu, seuraava }}>{children}</HeroTila.Provider>;
+}
+
+/** Otsikon vaihtuva rivi. Kaikki rivit ovat päällekkäin samassa ruudussa, joten vaihto ei liikuta asettelua. */
+export function HeroOtsikko() {
+  const { kohtaukset, kohtaus } = useHeroTila();
+  return (
+    <span className="grid text-syaani-400">
+      {kohtaukset.map((k, n) => (
+        <span key={k.otsikko} className={`hero-sana col-start-1 row-start-1 whitespace-nowrap ${n === kohtaus ? "hero-sana-esilla" : ""}`}>
+          {k.otsikko}
+        </span>
+      ))}
+    </span>
+  );
+}
 
 const H = "/hahmot/hero/";
 /** Katseen suunta (-1…1), kun hahmo katsoo toista hahmoa. */
@@ -51,7 +133,7 @@ function Silma({ id, cx, cy, rx, ry, r, kx, ky, children }: {
   );
 }
 
-function Claus({ alt, puhuu, tervehtii, viuhtoo }: { alt: string; puhuu: boolean; tervehtii: boolean; viuhtoo: boolean }) {
+function Claus({ alt, puhuu, tervehtii }: { alt: string; puhuu: boolean; tervehtii: boolean }) {
   return (
     <svg viewBox="0 0 507 392" role="img" aria-label={alt} className="block h-auto w-full overflow-visible">
       <defs>
@@ -78,7 +160,7 @@ function Claus({ alt, puhuu, tervehtii, viuhtoo }: { alt: string; puhuu: boolean
         <g className={puhuu ? "hk-suu hk-puhuu" : "hk-suu"} style={{ transformOrigin: "272px 197px" }}>
           <Kuva n="claus-suu" x={227} y={191} w={91} h={48} />
         </g>
-        <g className={tervehtii ? "hk-vilkuttaa" : viuhtoo ? "hk-viuhtoo" : undefined} style={{ transformOrigin: "398px 244px" }}>
+        <g className={tervehtii ? "hk-vilkuttaa" : undefined} style={{ transformOrigin: "398px 244px" }}>
           <Kuva n="claus-saksi" x={356} y={122} w={125} h={128} />
         </g>
       </g>
@@ -132,38 +214,34 @@ function Matti({ alt, puhuu, sivulle, vilkuttaa }: { alt: string; puhuu: boolean
 }
 
 /**
- * Etusivun keskustelu: Claus puhuttelee kävijää ja Matti vastaa. Puhuja liikuttaa suutaan, ja katse seuraa
- * osoitinta, kun hahmo puhuu kävijälle. Keskustelu menee kerran läpi ja jää viimeiseen repliikkiin.
- * Kuplan klikkaus vie seuraavaan. Vähennetty liike: vain klikkaamalla.
+ * Etusivun keskustelu: Claus puhuttelee kävijää ja Matti vastaa. Kummallakin on oma kuplan paikkansa, ja näkyvissä
+ * on yksi kupla kerrallaan. Vain puhuja liikkuu: suu käy, ja katse seuraa osoitinta, kun hahmo puhuu kävijälle.
+ * Kuplan klikkaus vie seuraavaan repliikkiin.
  */
 export default function HeroKeskustelu({ t }: { t: Teksti }) {
-  const [i, setI] = useState(0);
-  const [auto, setAuto] = useState(true);
+  const { rivit, i, kuplaAuki, klikattu, seuraava } = useHeroTila();
   const [puhuu, setPuhuu] = useState(false);
   const clausRef = useRef<HTMLDivElement>(null);
   const mattiRef = useRef<HTMLDivElement>(null);
-  const r = t.lines[i];
+  const r = rivit[i];
   const mattiSivulle = r.kuka === "matti" && r.kenelle === "toinen";
   // Matti vilkaisee Clausia, kun Claus puhuu Matista; muuten hän katsoo kävijää.
   const mattiVilkaisee = r.kuka === "claus" && i > 0 && r.teksti.includes("Matti");
 
   // Suu liikkuu suunnilleen niin kauan kuin repliikin sanominen kestäisi.
   useEffect(() => {
-    const alku = setTimeout(() => setPuhuu(true), i === 0 ? 1100 : 200);
-    const loppu = setTimeout(() => setPuhuu(false), (i === 0 ? 1100 : 200) + 350 + r.teksti.length * 52);
+    if (!kuplaAuki) return;
+    const viive = i === 0 && !klikattu ? ALKUVIIVE : 250;
+    const alku = setTimeout(() => setPuhuu(true), viive);
+    const loppu = setTimeout(() => setPuhuu(false), viive + 350 + r.teksti.length * 52);
     return () => {
       clearTimeout(alku);
       clearTimeout(loppu);
       setPuhuu(false);
     };
-  }, [i, r.teksti]);
-
-  useEffect(() => {
-    if (!auto || i >= t.lines.length - 1) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const a = setTimeout(() => setI(i + 1), (i === 0 ? 2400 : 1500) + r.teksti.length * 58);
-    return () => clearTimeout(a);
-  }, [i, auto, r.teksti, t.lines.length]);
+    // klikattu ei saa aloittaa puhetta alusta, joten se luetaan vain repliikin vaihtuessa.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [i, kuplaAuki, r.teksti]);
 
   // Katse: toiseen hahmoon tai kävijään. Hiirellä katse seuraa osoitinta, kosketuslaitteella se on suoraan eteenpäin.
   useEffect(() => {
@@ -200,51 +278,41 @@ export default function HeroKeskustelu({ t }: { t: Teksti }) {
     };
   }, [r.kuka, mattiSivulle, mattiVilkaisee]);
 
-  const viimeinen = i === t.lines.length - 1;
+  const viimeinen = i === rivit.length - 1;
+  const clausPuhuu = r.kuka === "claus";
   return (
-    <div>
-      <div ref={mattiRef} className="hahmo-sisaan viive-6 absolute bottom-[3%] left-[4%] h-[68%] max-h-[520px]">
-        <Matti alt={t.teacherAlt} puhuu={puhuu && r.kuka === "matti"} sivulle={mattiSivulle} vilkuttaa={i === 0 || (viimeinen && puhuu)} />
+    <div className="hk-lava absolute inset-0">
+      <div ref={mattiRef} className="hk-matti hahmo-sisaan viive-6 absolute bottom-[2%] left-[3%]">
+        <Matti alt={t.teacherAlt} puhuu={puhuu && !clausPuhuu} sivulle={mattiSivulle} vilkuttaa={viimeinen} />
       </div>
-      {/* Kupla ja Claus samassa sarakkeessa: kupla pysyy Clausin yläpuolella, ja sarake alkaa
-          Matin vilkuttavan käden oikealta puolelta kaikilla leveyksillä. */}
-      <div className="absolute bottom-[5%] right-[1%] flex w-[52%] max-w-[270px] flex-col items-end">
-        <div
-          className={`kupla ${r.kuka === "claus" ? "kupla-claus" : "kupla-matti"} kupla-pop viive-10 mb-4 grid text-left !px-3 text-[12.5px] min-[440px]:!px-4 min-[440px]:text-[14px] md:max-lg:!px-3 md:max-lg:text-[12.5px] lg:text-[15px]`}
+      <div ref={clausRef} className={`hahmo-sisaan viive-8 absolute bottom-[4%] right-[1%] w-[50%] ${clausPuhuu ? "" : "hk-epailee"}`}>
+        <Claus alt={t.clausAlt} puhuu={puhuu && clausPuhuu} tervehtii={i === 0} />
+      </div>
+      {/* Sama elementti vaihtaa paikkaa piilossa ollessaan, jotta näppäimistön kohdistus pysyy napissa.
+          Ruudunlukijalle uusi repliikki kerrotaan vain, kun kävijä on itse pyytänyt sen. */}
+      <div
+        className={`kupla hk-kupla ${clausPuhuu ? "kupla-claus" : "kupla-matti"} ${kuplaAuki ? "" : "hk-kupla-pois"} ${i === 0 && !klikattu ? "hk-kupla-alku" : ""} !absolute text-left !px-3 text-[12.5px] min-[440px]:!px-4 min-[440px]:text-[14px] md:max-lg:!px-3 md:max-lg:text-[12.5px] lg:text-[15px]`}
+      >
+        <p className="text-balance" aria-live={klikattu ? "polite" : "off"}>
+          <span className="sr-only">{clausPuhuu ? "Claus: " : "Matti: "}</span>
+          {r.linkki ? (
+            <>
+              <a href={t.contact} className="relative z-10 underline decoration-2 underline-offset-[3px] hover:text-[#0e7490]">
+                {r.linkki}
+              </a>
+              {r.teksti.slice(r.linkki.length)}
+            </>
+          ) : (
+            r.teksti
+          )}
+        </p>
+        <button
+          type="button"
+          onClick={seuraava}
+          className="absolute inset-0 cursor-pointer rounded-[15px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[5px] focus-visible:outline-syaani-400"
         >
-          {t.lines.map((l, n) => (
-            <p
-              key={l.teksti}
-              aria-hidden={n !== i}
-              className={`col-start-1 row-start-1 self-center transition-opacity duration-200 ${n === i ? "opacity-100 delay-100" : "invisible opacity-0"}`}
-            >
-              <span className="sr-only">{l.kuka === "claus" ? "Claus: " : "Matti: "}</span>
-              {l.linkki ? (
-                <>
-                  <a href={t.contact} className="relative z-10 underline decoration-2 underline-offset-[3px] hover:text-[#0e7490]">
-                    {l.linkki}
-                  </a>
-                  {l.teksti.slice(l.linkki.length)}
-                </>
-              ) : (
-                l.teksti
-              )}
-            </p>
-          ))}
-          <button
-            type="button"
-            onClick={() => {
-              setAuto(false);
-              setI((n) => (n + 1) % t.lines.length);
-            }}
-            className="absolute inset-0 cursor-pointer rounded-[15px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[5px] focus-visible:outline-syaani-400"
-          >
-            <span className="sr-only">{t.next}</span>
-          </button>
-        </div>
-        <div ref={clausRef} className={`hahmo-sisaan viive-8 w-full ${r.kuka === "matti" ? "hk-epailee" : ""}`}>
-          <Claus alt={t.clausAlt} puhuu={puhuu && r.kuka === "claus"} tervehtii={i === 0} viuhtoo={puhuu && r.kuka === "claus" && i > 0} />
-        </div>
+          <span className="sr-only">{t.next}</span>
+        </button>
       </div>
     </div>
   );

@@ -1,12 +1,12 @@
 import type { Locale } from "@/lib/blog";
 import { aiperusteetUrl } from "@/lib/links";
-import HeroKeskustelu, { type Repliikki } from "@/components/HeroKeskustelu";
+import HeroKeskustelu, { HeroKohtaukset, HeroOtsikko, type Kohtaus } from "@/components/HeroKeskustelu";
 
 const strings = {
   fi: {
     eyebrow: "Helsinki · opetus · tekoäly · automaatio",
     title: "Rakennan tekoälystä",
-    words: ["oikeita työkaluja.", "parempaa opetusta.", "vähemmän klikkailua."],
+    titleKaikki: "Rakennan tekoälystä oikeita työkaluja, parempaa opetusta ja vähemmän klikkailua.",
     lead: "Olen erityisopettaja ja koodari. Käytän tekoälyä töissä joka päivä: kurssien rakentamiseen, arvioinnin suunnitteluun, Wilma- ja itslearning-rutiineihin sekä omiin agentteihin, jotka tekevät oikeaa työtä taustalla.",
     cta1: "Kysy koulutuksesta",
     cta2: "Katso, mitä olen tehnyt",
@@ -17,15 +17,31 @@ const strings = {
       "Pedagoginen suunnittelu",
     ],
     liveTitle: "Hermes-agentti · tuotannossa",
-    keskustelu: [
-      { kuka: "claus", kenelle: "sinä", teksti: "Hei! Olen Claus, Matin tekoälyapuri." },
-      { kuka: "claus", kenelle: "sinä", teksti: "Matti hoitaa puheen. Minä hoidan rutiinit." },
-      { kuka: "claus", kenelle: "sinä", teksti: "Kokoan aamulla Matin päivän asiat." },
-      { kuka: "claus", kenelle: "sinä", teksti: "Vahdin matkavarauksia, kun Matti nukkuu." },
-      { kuka: "matti", kenelle: "toinen", teksti: "Kuulin kyllä." },
-      { kuka: "claus", kenelle: "sinä", teksti: "Mikä rutiini vie sinulta eniten aikaa?" },
-      { kuka: "matti", kenelle: "sinä", teksti: "Kerro meille. Siitä on hyvä aloittaa.", linkki: "Kerro meille." },
-    ] as readonly Repliikki[],
+    kohtaukset: [
+      {
+        otsikko: "oikeita työkaluja.",
+        repliikit: [
+          { kuka: "claus", kenelle: "sinä", teksti: "Hei! Olen Claus, Matin tekoälyapuri." },
+          { kuka: "claus", kenelle: "sinä", teksti: "Vahdin matkavarauksia, kun\u00a0Matti nukkuu." },
+          { kuka: "matti", kenelle: "toinen", teksti: "Kuulin kyllä." },
+        ],
+      },
+      {
+        otsikko: "parempaa opetusta.",
+        repliikit: [
+          { kuka: "matti", kenelle: "sinä", teksti: "Rakennan kursseja tekoälyn avulla. Opetan itse." },
+          { kuka: "claus", kenelle: "sinä", teksti: "Matti hoitaa puheen. Minä hoidan rutiinit." },
+        ],
+      },
+      {
+        otsikko: "vähemmän klikkailua.",
+        repliikit: [
+          { kuka: "claus", kenelle: "sinä", teksti: "Kokoan aamulla Matin päivän asiat valmiiksi." },
+          { kuka: "claus", kenelle: "sinä", teksti: "Mikä rutiini vie sinulta eniten aikaa?" },
+          { kuka: "matti", kenelle: "sinä", teksti: "Kerro meille. Siitä\u00a0on\u00a0hyvä aloittaa.", linkki: "Kerro meille." },
+        ],
+      },
+    ] as readonly Kohtaus[],
     clausNext: "Seuraava repliikki",
     teacherAlt: "Piirretty opettajahahmo vilkuttaa",
     clausAlt: "Claus-rapu, Matin tekoälyavustaja",
@@ -39,21 +55,37 @@ const strings = {
   en: {
     eyebrow: "Helsinki · teaching · AI · automation",
     title: "I turn AI into",
-    words: ["real tools.", "better teaching.", "less clicking."],
+    titleKaikki: "I turn AI into real tools, better teaching and less clicking.",
     lead: "I'm a special education teacher who codes. I use AI every day for course production, assessment design, Wilma and itslearning routines, and personal agents that do actual background work.",
     cta1: "Ask about training",
     cta2: "See what I've built",
     tags: ["AI training", "AI agents", "Browser automation", "Pedagogical design"],
     liveTitle: "Hermes agent · in production",
-    keskustelu: [
-      { kuka: "claus", kenelle: "sinä", teksti: "Hi! I'm Claus, Matti's AI assistant." },
-      { kuka: "claus", kenelle: "sinä", teksti: "Matti does the talking. I do the routine work." },
-      { kuka: "claus", kenelle: "sinä", teksti: "I sort out Matti's day every morning." },
-      { kuka: "claus", kenelle: "sinä", teksti: "I watch travel bookings while Matti sleeps." },
-      { kuka: "matti", kenelle: "toinen", teksti: "I heard that." },
-      { kuka: "claus", kenelle: "sinä", teksti: "Which routine task takes most of your time?" },
-      { kuka: "matti", kenelle: "sinä", teksti: "Tell us. That's a good place to start.", linkki: "Tell us." },
-    ] as readonly Repliikki[],
+    kohtaukset: [
+      {
+        otsikko: "real tools.",
+        repliikit: [
+          { kuka: "claus", kenelle: "sinä", teksti: "Hi! I'm Claus, Matti's AI assistant." },
+          { kuka: "claus", kenelle: "sinä", teksti: "I watch travel bookings while Matti sleeps." },
+          { kuka: "matti", kenelle: "toinen", teksti: "I heard that." },
+        ],
+      },
+      {
+        otsikko: "better teaching.",
+        repliikit: [
+          { kuka: "matti", kenelle: "sinä", teksti: "I build courses with AI. I\u00a0do the teaching myself." },
+          { kuka: "claus", kenelle: "sinä", teksti: "Matti does the talking. I do the routine work." },
+        ],
+      },
+      {
+        otsikko: "less clicking.",
+        repliikit: [
+          { kuka: "claus", kenelle: "sinä", teksti: "I get Matti's day sorted every morning." },
+          { kuka: "claus", kenelle: "sinä", teksti: "Which routine task takes most of your time?" },
+          { kuka: "matti", kenelle: "sinä", teksti: "Tell us. That's a good place to start.", linkki: "Tell us." },
+        ],
+      },
+    ] as readonly Kohtaus[],
     clausNext: "Next line",
     teacherAlt: "Cartoon teacher waving",
     clausAlt: "Claus the crab, Matti's AI assistant",
@@ -77,69 +109,61 @@ export default function Hero({ locale = "fi" }: { locale?: Locale }) {
         aria-hidden
         className="pisteet pointer-events-none absolute inset-0 [mask-image:radial-gradient(70%_80%_at_30%_20%,#000,transparent_75%)]"
       />
-      <div className="container-narrow relative grid items-center gap-10 md:grid-cols-11 md:gap-14">
-        <div className="min-w-0 md:col-span-6">
-          <p className="eyebrow fade-up fade-up-1">{t.eyebrow}</p>
-          <h1 className="fade-up fade-up-2 mt-[22px] font-display text-[clamp(34px,4.2vw,58px)] max-[359px]:text-[30px] leading-[1.12] tracking-[0.01em]">
-            {t.title}
-            <br />
-            <span className="inline-block h-[1.15em] overflow-hidden align-bottom">
-              <span className="block animate-word-cycle text-syaani-400">
-                {[...t.words, t.words[0]].map((w, i) => (
-                  <span
-                    key={i}
-                    aria-hidden={i > 0}
-                    className="block h-[1.15em] whitespace-nowrap"
-                  >
-                    {w}
-                  </span>
-                ))}
+      <HeroKohtaukset kohtaukset={t.kohtaukset}>
+        <div className="container-narrow relative grid items-center gap-10 md:grid-cols-11 md:gap-14">
+          <div className="min-w-0 md:col-span-6">
+            <p className="eyebrow fade-up fade-up-1">{t.eyebrow}</p>
+            <h1 className="fade-up fade-up-2 mt-[22px] font-display text-[clamp(34px,4.2vw,58px)] max-[359px]:text-[30px] leading-[1.12] tracking-[0.01em]">
+              {/* Ruudunlukija saa koko lauseen kerralla; vaihtuva rivi on vain näkeville. */}
+              <span className="sr-only">{t.titleKaikki}</span>
+              <span aria-hidden>
+                {t.title}
+                <HeroOtsikko />
               </span>
-            </span>
-          </h1>
-          <p className="fade-up fade-up-3 mt-[26px] max-w-[32em] text-lg leading-[1.7] text-teksti-200">
-            {t.lead}
-          </p>
-          <div className="fade-up fade-up-4 mt-9 flex flex-wrap gap-3.5">
-            <a href={`${prefix}/#koulutukset`} className="btn-primary">
-              {t.cta1}
-            </a>
-            <a href={`${prefix}/#projektit`} className="btn-outline">
-              {t.cta2}
-            </a>
-          </div>
-          <div className="fade-up fade-up-5 mt-11 flex flex-wrap gap-x-[22px] gap-y-2 text-sm text-teksti-400">
-            {t.tags.map((tag) => (
-              <span key={tag}>· {tag}</span>
-            ))}
-          </div>
-        </div>
-
-        <div className="fade-up fade-up-3 relative min-w-0 md:col-span-5">
-          {/* Sarjakuvaruutu: opettaja (Matin karikatyyri) ja Claus-rapu samoista hahmoista kuin esityksissä. */}
-          <div className="hero-ruutu ruutu relative mx-auto aspect-[4/4.3] w-full max-w-[460px] overflow-hidden bg-yo-800 md:max-w-none">
-            <div aria-hidden className="sateet absolute inset-0" />
-            <div aria-hidden className="pisteet absolute inset-0" />
-            <div aria-hidden className="absolute inset-x-0 bottom-0 h-[17%] border-t-[3px] border-muste bg-yo-700" />
-            <p className="absolute left-4 top-4 flex -rotate-1 items-center gap-[7px] border-[2.5px] border-muste bg-ruutu whitespace-nowrap px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-[0.08em] min-[375px]:text-[12px] min-[375px]:tracking-[0.1em] md:max-lg:text-[10.5px] md:max-lg:tracking-[0.08em] text-muste shadow-[3px_3px_0_0_#22d3ee]">
-              <span
-                aria-hidden
-                className="inline-block h-[7px] w-[7px] animate-blink-dot rounded-full bg-rapu"
-              />
-              {t.liveTitle}
+            </h1>
+            <p className="fade-up fade-up-3 mt-[26px] max-w-[32em] text-lg leading-[1.7] text-teksti-200">
+              {t.lead}
             </p>
-            <HeroKeskustelu
-              t={{
-                lines: t.keskustelu,
-                next: t.clausNext,
-                teacherAlt: t.teacherAlt,
-                clausAlt: t.clausAlt,
-                contact: `${prefix}/#yhteys`,
-              }}
-            />
+            <div className="fade-up fade-up-4 mt-9 flex flex-wrap gap-3.5">
+              <a href={`${prefix}/#koulutukset`} className="btn-primary">
+                {t.cta1}
+              </a>
+              <a href={`${prefix}/#projektit`} className="btn-outline">
+                {t.cta2}
+              </a>
+            </div>
+            <div className="fade-up fade-up-5 mt-11 flex flex-wrap gap-x-[22px] gap-y-2 text-sm text-teksti-400">
+              {t.tags.map((tag) => (
+                <span key={tag}>· {tag}</span>
+              ))}
+            </div>
+          </div>
+
+          <div className="fade-up fade-up-3 relative min-w-0 md:col-span-5">
+            {/* Sarjakuvaruutu: opettaja (Matin karikatyyri) ja Claus-rapu samoista hahmoista kuin esityksissä. */}
+            <div className="hero-ruutu ruutu relative mx-auto aspect-[4/4.3] w-full max-w-[460px] overflow-hidden bg-yo-800 md:max-w-none">
+              <div aria-hidden className="sateet absolute inset-0" />
+              <div aria-hidden className="pisteet absolute inset-0" />
+              <div aria-hidden className="absolute inset-x-0 bottom-0 h-[17%] border-t-[3px] border-muste bg-yo-700" />
+              <p className="absolute left-4 top-4 flex -rotate-1 items-center gap-[7px] border-[2.5px] border-muste bg-ruutu whitespace-nowrap px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-[0.08em] min-[375px]:text-[12px] min-[375px]:tracking-[0.1em] md:max-lg:text-[10.5px] md:max-lg:tracking-[0.08em] text-muste shadow-[3px_3px_0_0_#22d3ee]">
+                <span
+                  aria-hidden
+                  className="inline-block h-[7px] w-[7px] rounded-full bg-rapu"
+                />
+                {t.liveTitle}
+              </p>
+              <HeroKeskustelu
+                t={{
+                  next: t.clausNext,
+                  teacherAlt: t.teacherAlt,
+                  clausAlt: t.clausAlt,
+                  contact: `${prefix}/#yhteys`,
+                }}
+              />
+            </div>
           </div>
         </div>
-      </div>
+      </HeroKohtaukset>
 
       <div className="container-narrow relative mt-16">
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">

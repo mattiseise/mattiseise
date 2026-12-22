@@ -107,10 +107,32 @@ a { @apply transition-colors duration-200; }
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cpath d='M3 0C5 9 4 15 1.5 20C13 17 22 10 25 0Z' fill='%23fff7ec'/%3E%3Cpath d='M3 0C5 9 4 15 1.5 20C13 17 22 10 25 0' fill='none' stroke='%230a0a12' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat;
 }
 .kupla-oikea::after { left: auto; right: 26px; transform: scaleX(-1); }
-/* Heron kupla: häntä osoittaa Clausin silmien väliin. */
-.kupla-claus::after { left: 52%; }
-/* Matti puhuu: sama häntä vasemmasta reunasta kohti Matin suuta. */
-.kupla-matti::after { left: -24px; top: calc(50% - 8px); transform: rotate(90deg) scaleX(-1); }
+/* Heron kuplat (HeroKeskustelu.tsx): Clausin kupla on Clausin yläpuolella ja häntä osoittaa silmien väliin,
+   Matin kupla on ylempänä Matin pään oikealla puolella ja häntä osoittaa kasvoihin. Paikat ovat prosentteja
+   ruudusta kuten hahmotkin. Mittaa 320–1440 px, jos muutat: kupla ei saa peittää kasvoja, kättä eikä lappua. */
+.kupla-claus { right: 2%; bottom: calc(41% + 20px); width: 54%; }
+.kupla-claus::after { left: 46%; }
+.kupla-matti { left: 34%; bottom: calc(56% + 14px); max-width: 64%; }
+.kupla-matti::after { left: 12px; }
+.hk-lava { container-type: inline-size; }
+.hk-matti { height: 62%; }
+/* Pieni ruutu: Matti on matalampi, jotta kolmen rivin kupla mahtuu lapun alle. */
+@container (max-width: 310px) {
+  .hk-matti { height: 57%; }
+  .kupla-matti { bottom: calc(51% + 14px); }
+}
+@container (min-width: 400px) {
+  .kupla-claus { width: 50%; }
+  .hk-matti { height: 67%; }
+  .kupla-matti { left: 36%; bottom: calc(61% + 14px); max-width: 60%; }
+}
+.hk-kupla { transition: opacity 0.35s ease-out, transform 0.35s ease-out; }
+.hk-kupla-pois { opacity: 0; transform: translateY(5px); transition-duration: 0.25s; }
+.hk-kupla-alku { animation: hkKuplaAlku 0.35s ease-out 1.25s backwards; }
+@keyframes hkKuplaAlku { from { opacity: 0; transform: translateY(5px); } }
+/* Otsikon rivi: vanha häipyy ensin, uusi tulee sen jälkeen. */
+.hero-sana { opacity: 0; transition: opacity 0.22s ease-in; }
+.hero-sana-esilla { opacity: 1; transition: opacity 0.38s ease-out 0.22s; }
 
 /* Etusivun keskustelu (HeroKeskustelu.tsx). Katse ja puhe toimivat kuten sarjakuvaesitysmoottorissa:
    pupilli siirtyy muuttujilla --lx ja --ly (-1…1), ja suu avautuu pystysuunnassa ylähuulesta. */
@@ -138,8 +160,6 @@ a { @apply transition-colors duration-200; }
 @keyframes hkKaantyy { 0% { transform: rotate(-3deg) scale(0.9, 1.01); } 60% { transform: rotate(1deg) scale(1.02, 1); } 100% { transform: none; } }
 .hk-vilkuttaa { animation: hkVilkutus 2.4s ease-in-out 1s 2; }
 @keyframes hkVilkutus { 0%, 100% { transform: rotate(0); } 15%, 48%, 80% { transform: rotate(6.5deg); } 31%, 64% { transform: rotate(-5deg); } }
-.hk-viuhtoo { animation: hkViuhtoo 1.5s ease-in-out infinite; }
-@keyframes hkViuhtoo { 0%, 100% { transform: rotate(0); } 35% { transform: rotate(4.5deg); } 70% { transform: rotate(-3deg); } }
 
 /* Napit: pilleri, mustereuna ja kova varjo kuten esitysten Aloita-nappi. */
 .btn-primary, .btn-primary-sm {
@@ -313,9 +333,8 @@ a { @apply transition-colors duration-200; }
 @media (prefers-reduced-motion: reduce) {
   .fade-up, .hahmo-sisaan, .kupla-pop { animation: none; }
   .hero-ruutu * { animation: none !important; transition: none !important; }
-  .animate-word-cycle { animation: none; }
+  .hero-sana { transition: none; }
   .animate-pulse-glow { animation: none; }
-  .animate-blink-dot { animation: none; }
   .card-hover-lift:hover, .btn-primary:hover, .btn-primary-sm:hover, .btn-outline:hover,
   .btn-outline-sm:hover, .btn-outline-amber:hover { transform: none; }
 }
