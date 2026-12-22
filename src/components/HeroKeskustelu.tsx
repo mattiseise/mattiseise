@@ -133,7 +133,7 @@ function Silma({ id, cx, cy, rx, ry, r, kx, ky, children }: {
   );
 }
 
-function Claus({ alt, puhuu, tervehtii }: { alt: string; puhuu: boolean; tervehtii: boolean }) {
+function Claus({ alt, puhuu, tervehtii, lepo }: { alt: string; puhuu: boolean; tervehtii: boolean; lepo: boolean }) {
   return (
     <svg viewBox="0 0 507 392" role="img" aria-label={alt} className="block h-auto w-full overflow-visible">
       <defs>
@@ -143,6 +143,7 @@ function Claus({ alt, puhuu, tervehtii }: { alt: string; puhuu: boolean; terveht
           <stop offset="1" stopColor="#d8431c" />
         </linearGradient>
       </defs>
+      <g className={lepo ? "hk-keinuu" : undefined} style={{ transformOrigin: "245px 380px" }}>
       <g className="hk-hengitys" style={{ transformOrigin: "245px 392px" }}>
         <Kuva n="claus-vartalo" x={10} y={10} w={462} h={372} />
         {([[225.6, 43, 1], [303.4, 43.6, -1]] as const).map(([cx, cy, s]) => (
@@ -160,9 +161,10 @@ function Claus({ alt, puhuu, tervehtii }: { alt: string; puhuu: boolean; terveht
         <g className={puhuu ? "hk-suu hk-puhuu" : "hk-suu"} style={{ transformOrigin: "272px 197px" }}>
           <Kuva n="claus-suu" x={227} y={191} w={91} h={48} />
         </g>
-        <g className={tervehtii ? "hk-vilkuttaa" : undefined} style={{ transformOrigin: "398px 244px" }}>
+        <g className={tervehtii ? "hk-vilkuttaa" : lepo ? "hk-heilauttaa" : undefined} style={{ transformOrigin: "398px 244px" }}>
           <Kuva n="claus-saksi" x={356} y={122} w={125} h={128} />
         </g>
+      </g>
       </g>
     </svg>
   );
@@ -216,14 +218,17 @@ function Matti({ alt, puhuu, sivulle, vilkuttaa }: { alt: string; puhuu: boolean
 /**
  * Etusivun keskustelu: Claus puhuttelee kävijää ja Matti vastaa. Kummallakin on oma kuplan paikkansa, ja näkyvissä
  * on yksi kupla kerrallaan. Vain puhuja liikkuu: suu käy, ja katse seuraa osoitinta, kun hahmo puhuu kävijälle.
+ * Kun viimeinen repliikki on sanottu, Claus kääntyy kävijään ja liikahtelee välillä (lepo).
  * Kuplan klikkaus vie seuraavaan repliikkiin.
  */
 export default function HeroKeskustelu({ t }: { t: Teksti }) {
   const { rivit, i, kuplaAuki, klikattu, seuraava } = useHeroTila();
   const [puhuu, setPuhuu] = useState(false);
+  const [lepo, setLepo] = useState(false);
   const clausRef = useRef<HTMLDivElement>(null);
   const mattiRef = useRef<HTMLDivElement>(null);
   const r = rivit[i];
+  const viimeinen = i === rivit.length - 1;
   const mattiSivulle = r.kuka === "matti" && r.kenelle === "toinen";
   // Matti vilkaisee Clausia, kun Claus puhuu Matista; muuten hän katsoo kävijää.
   const mattiVilkaisee = r.kuka === "claus" && i > 0 && r.teksti.includes("Matti");
@@ -233,15 +238,19 @@ export default function HeroKeskustelu({ t }: { t: Teksti }) {
     if (!kuplaAuki) return;
     const viive = i === 0 && !klikattu ? ALKUVIIVE : 250;
     const alku = setTimeout(() => setPuhuu(true), viive);
-    const loppu = setTimeout(() => setPuhuu(false), viive + 350 + r.teksti.length * 52);
+    const kesto = viive + 350 + r.teksti.length * 52;
+    const loppu = setTimeout(() => setPuhuu(false), kesto);
+    const lepoon = viimeinen ? setTimeout(() => setLepo(true), kesto + 900) : undefined;
     return () => {
       clearTimeout(alku);
       clearTimeout(loppu);
+      clearTimeout(lepoon);
       setPuhuu(false);
+      setLepo(false);
     };
     // klikattu ei saa aloittaa puhetta alusta, joten se luetaan vain repliikin vaihtuessa.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [i, kuplaAuki, r.teksti]);
+  }, [i, kuplaAuki, r.teksti, viimeinen]);
 
   // Katse: toiseen hahmoon tai kävijään. Hiirellä katse seuraa osoitinta, kosketuslaitteella se on suoraan eteenpäin.
   useEffect(() => {
@@ -249,7 +258,7 @@ export default function HeroKeskustelu({ t }: { t: Teksti }) {
       el?.style.setProperty("--lx", x.toFixed(2));
       el?.style.setProperty("--ly", y.toFixed(2));
     };
-    const clausMattiin = r.kuka === "matti";
+    const clausMattiin = r.kuka === "matti" && !lepo;
     const mattiClausiin = mattiSivulle || mattiVilkaisee;
     aseta(clausRef.current, clausMattiin ? MATTIIN : [0, 0]);
     aseta(mattiRef.current, mattiClausiin ? CLAUSIIN : [0, 0]);
@@ -276,17 +285,16 @@ export default function HeroKeskustelu({ t }: { t: Teksti }) {
       window.removeEventListener("pointermove", liike);
       cancelAnimationFrame(odottaa);
     };
-  }, [r.kuka, mattiSivulle, mattiVilkaisee]);
+  }, [r.kuka, mattiSivulle, mattiVilkaisee, lepo]);
 
-  const viimeinen = i === rivit.length - 1;
   const clausPuhuu = r.kuka === "claus";
   return (
     <div className="hk-lava absolute inset-0">
       <div ref={mattiRef} className="hk-matti hahmo-sisaan viive-6 absolute bottom-[2%] left-[3%]">
         <Matti alt={t.teacherAlt} puhuu={puhuu && !clausPuhuu} sivulle={mattiSivulle} vilkuttaa={viimeinen} />
       </div>
-      <div ref={clausRef} className={`hahmo-sisaan viive-8 absolute bottom-[4%] right-[1%] w-[50%] ${clausPuhuu ? "" : "hk-epailee"}`}>
-        <Claus alt={t.clausAlt} puhuu={puhuu && clausPuhuu} tervehtii={i === 0} />
+      <div ref={clausRef} className={`hahmo-sisaan viive-8 absolute bottom-[4%] right-[1%] w-[50%] ${clausPuhuu || lepo ? "" : "hk-epailee"}`}>
+        <Claus alt={t.clausAlt} puhuu={puhuu && clausPuhuu} tervehtii={i === 0} lepo={lepo} />
       </div>
       {/* Sama elementti vaihtaa paikkaa piilossa ollessaan, jotta näppäimistön kohdistus pysyy napissa.
           Ruudunlukijalle uusi repliikki kerrotaan vain, kun kävijä on itse pyytänyt sen. */}

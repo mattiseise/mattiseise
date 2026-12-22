@@ -161,6 +161,19 @@ a { @apply transition-colors duration-200; }
 .hk-vilkuttaa { animation: hkVilkutus 2.4s ease-in-out 1s 2; }
 @keyframes hkVilkutus { 0%, 100% { transform: rotate(0); } 15%, 48%, 80% { transform: rotate(6.5deg); } 31%, 64% { transform: rotate(-5deg); } }
 
+/* Clausin lepoliikkeet keskustelun lopussa. Yhteinen 9 s jakso: ensin saksi heilahtaa kahdesti, sitten Claus
+   astahtaa sivulle ja takaisin, muuten hän on paikallaan. Molemmat eivät liiku yhtä aikaa. */
+.hk-heilauttaa { animation: hkHeilautus 9s ease-in-out infinite; }
+@keyframes hkHeilautus { 0%, 5%, 27%, 100% { transform: rotate(0); } 9%, 18% { transform: rotate(10deg); } 13.5%, 22.5% { transform: rotate(-9deg); } }
+.hk-keinuu { animation: hkKeinunta 9s ease-in-out infinite; }
+@keyframes hkKeinunta {
+  0%, 48%, 78%, 100% { transform: none; }
+  51% { transform: translate(-9px, -9px) rotate(-2.4deg); }
+  54%, 64% { transform: translate(-20px, 0) rotate(-1deg); }
+  67% { transform: translate(-11px, -9px) rotate(2.4deg); }
+  70% { transform: translate(2px, 0) rotate(0.8deg); }
+}
+
 /* Napit: pilleri, mustereuna ja kova varjo kuten esitysten Aloita-nappi. */
 .btn-primary, .btn-primary-sm {
   @apply inline-flex items-center gap-2 rounded-full bg-syaani-400 font-display uppercase text-yo-900
