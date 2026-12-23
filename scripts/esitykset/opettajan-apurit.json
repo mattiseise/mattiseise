@@ -5,6 +5,7 @@
   "build": "python3 scripts/julkaise-video.py <sarjakuvaesitys>/studio scripts/esitykset/opettajan-apurit.json",
   "kansi": "kansi-apurit.png",
   "luvut": [
+    { "id": "apurit-intro", "nimi": "Mitä videossa on?" },
     { "id": "apurit-avaus", "nimi": "Samat pienet vaiheet", "kertoja": ["1"] },
     { "id": "apurit-es-korostin", "nimi": "ES-korostin", "puhuja": "ES-korostin", "kertoja": ["1"] },
     { "id": "apurit-sarakevalitsin", "nimi": "Sarakevalitsin", "puhuja": "Sarakevalitsin", "kertoja": ["1"] },

@@ -43,7 +43,7 @@ export const VIDEOS: readonly Video[] = [
     slug: "opettajan-apurit",
     href: "/esitykset/opettajan-apurit",
     minutes: 8,
-    chapters: 8,
+    chapters: 9,
     cast: ["es-korostin", "sarakevalitsin", "muokkaaja"],
     color: "#fbbf24",
     fi: {
@@ -62,8 +62,8 @@ export const VIDEOS: readonly Video[] = [
   {
     slug: "esteiden-raivaajat",
     href: "/esitykset/esteiden-raivaajat",
-    minutes: 8,
-    chapters: 9,
+    minutes: 9,
+    chapters: 10,
     cast: ["eriyttaja", "nopeuttaja", "viikkopolku", "nayttoprojekti"],
     color: "#a3e635",
     fi: {

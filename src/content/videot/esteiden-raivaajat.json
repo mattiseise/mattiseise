@@ -1,10 +1,21 @@
 {
-  "kesto": 503,
+  "kesto": 538,
   "luvut": [
+    {
+      "id": "raivaajat-intro",
+      "nimi": "Mitä videossa on?",
+      "alku": 0.0,
+      "puhe": [
+        {
+          "puhuja": "Claus",
+          "teksti": "Moikka! Joskus opiskelu jumittuu, koska tiellä on este. Tässä videossa neljä raivaajaa siirtää niitä syrjään. Yksi selkeyttää tehtävänannon. Toinen nostaa kattoa. Kolmas kokoaa viikon. Neljäs rakentaa näyttöprojektin. Kypärä on työmaalla pakollinen. Minulle niitä tarvittiin kaksi."
+        }
+      ]
+    },
     {
       "id": "raivaajat-avaus",
       "nimi": "Missä opiskelija jumittuu?",
-      "alku": 0.0,
+      "alku": 32.3,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -19,7 +30,7 @@
     {
       "id": "raivaajat-eriyttaja",
       "nimi": "Eriyttäjä: tehtävänanto aukeaa",
-      "alku": 47.6,
+      "alku": 79.9,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -34,7 +45,7 @@
     {
       "id": "raivaajat-nopeuttaja-1",
       "nimi": "Nopeuttaja: katto pois",
-      "alku": 115.5,
+      "alku": 147.8,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -49,7 +60,7 @@
     {
       "id": "raivaajat-nopeuttaja-2",
       "nimi": "Nopeuttaja: oikeita haasteita",
-      "alku": 172.4,
+      "alku": 204.7,
       "puhe": [
         {
           "puhuja": "Nopeuttaja",
@@ -60,7 +71,7 @@
     {
       "id": "raivaajat-viikkopolku",
       "nimi": "Viikkopolku: yksi selkeä polku",
-      "alku": 219.2,
+      "alku": 251.4,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -75,7 +86,7 @@
     {
       "id": "raivaajat-naytto-1",
       "nimi": "Näyttöprojekti: oma projektisivusto",
-      "alku": 308.4,
+      "alku": 340.6,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -90,18 +101,18 @@
     {
       "id": "raivaajat-naytto-2",
       "nimi": "Näyttöprojekti: seuranta ja arviointi",
-      "alku": 380.4,
+      "alku": 412.6,
       "puhe": [
         {
           "puhuja": "Näyttöprojekti",
-          "teksti": "Seuranta nostaa opettajalle esiin muutokset, jotka voivat vaatia huomiota. Opettaja selvittää tilanteen opiskelijan kanssa. Opettaja voi kysyä Clausilta, missä kohtaa projekti on ja miksi se näyttää pysähtyneen. Päätökset tekee opettaja. Arvioinnissa katsotaan myös ohjausta. Projekti on tiiviisti tuettu, ja arviointikriteerien mukaan tuki näkyy myös arvosanassa. Näyttöprojektit löytyvät yhteiseltä koontisivulta. Opiskelijoiden nimiä siellä ei ole. Palataan vielä alun opiskelijaan."
+          "teksti": "Seuranta nostaa opettajalle esiin muutokset, jotka voivat vaatia huomiota. Opettaja selvittää tilanteen opiskelijan kanssa. Opettaja voi kysyä Clausilta, missä kohtaa projekti on ja miksi se näyttää pysähtyneen. Päätökset tekee opettaja. Projekti on tiiviisti tuettu. Arvioinnissa katsotaan osaamista, ei tukea. Arvosanaan vaikuttaa kuitenkin se, kuinka itsenäisesti opiskelija työskentelee. Näyttöprojektit löytyvät yhteiseltä koontisivulta. Opiskelijoiden nimiä siellä ei ole. Palataan vielä alun opiskelijaan."
         }
       ]
     },
     {
       "id": "raivaajat-rakenteessa",
       "nimi": "Tuki on rakenteessa",
-      "alku": 441.1,
+      "alku": 476.1,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -116,7 +127,7 @@
     {
       "id": "raivaajat-loppu",
       "nimi": "Loppu",
-      "alku": 485.6,
+      "alku": 520.6,
       "puhe": [
         {
           "puhuja": "Claus",

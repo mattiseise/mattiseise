@@ -1,10 +1,21 @@
 {
-  "kesto": 460,
+  "kesto": 496,
   "luvut": [
+    {
+      "id": "apurit-intro",
+      "nimi": "Mitä videossa on?",
+      "alku": 0.0,
+      "puhe": [
+        {
+          "puhuja": "Claus",
+          "teksti": "Moikka! Tässä videossa tavataan neljä apuria. Ne säästävät opettajan aikaa Wilmassa ja itslearningissa. Ensin näytän, mitä apurit tekevät. Sitten katsotaan, miten sellaisen voi tehdä itse. Pyysin itsellenikin apuria. Sain nimilapun."
+        }
+      ]
+    },
     {
       "id": "apurit-avaus",
       "nimi": "Samat pienet vaiheet",
-      "alku": 0.0,
+      "alku": 31.4,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -19,7 +30,7 @@
     {
       "id": "apurit-es-korostin",
       "nimi": "ES-korostin",
-      "alku": 56.7,
+      "alku": 92.5,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -34,7 +45,7 @@
     {
       "id": "apurit-sarakevalitsin",
       "nimi": "Sarakevalitsin",
-      "alku": 114.5,
+      "alku": 150.3,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -49,7 +60,7 @@
     {
       "id": "apurit-palautuskorostin",
       "nimi": "Palautuskorostin",
-      "alku": 168.6,
+      "alku": 204.4,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -64,7 +75,7 @@
     {
       "id": "apurit-muokkaaja",
       "nimi": "Opintosuunnitelman täyttäjä",
-      "alku": 238.5,
+      "alku": 274.3,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -79,7 +90,7 @@
     {
       "id": "apurit-tee-itse",
       "nimi": "Näin teet oman apurin",
-      "alku": 301.5,
+      "alku": 337.3,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -94,7 +105,7 @@
     {
       "id": "apurit-kokeile",
       "nimi": "Kokeile itse",
-      "alku": 394.2,
+      "alku": 430.0,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -109,7 +120,7 @@
     {
       "id": "apurit-loppu",
       "nimi": "Loppu",
-      "alku": 437.4,
+      "alku": 473.2,
       "puhe": [
         {
           "puhuja": "Claus",

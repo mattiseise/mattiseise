@@ -19,7 +19,7 @@ const strings = {
     eyebrow: "Videos",
     title: "Watch how the tools work.",
     lead: "Short animated videos with voiced characters, in Finnish. Each chapter can be watched on its own, and the videos work without sound thanks to subtitles.",
-    video: "Video · in Finnish",
+    video: "In Finnish",
     chapters: "chapters",
     watch: "Watch the video",
     slidesTag: `Slides · ${SLIDES.slides} slides · in Finnish`,
@@ -28,7 +28,7 @@ const strings = {
   },
 } as const;
 
-/** Videokortti: kansikuva (public/esitykset/<slug>/kansi.jpg) sarjakuvaruudussa, kestolappu, toistonappi ja videon hahmot kulmassa. */
+/** Videokortti: kansikuva (public/esitykset/<slug>/kansi.jpg) sarjakuvaruudussa, kestolappu, toistonappi ja videon hahmot kulmissa. Kannessa on videon nimi ja hahmot, joten lappu ja nappi ovat tyhjissä kulmissa. */
 export function VideoCard({
   v,
   locale = "fi",
@@ -57,12 +57,12 @@ export function VideoCard({
           loading="lazy"
           className="block aspect-video h-auto w-full object-cover"
         />
-        <span className="absolute left-3 top-3 -rotate-1 border-[2.5px] border-muste bg-ruutu px-2 py-0.5 text-[11.5px] font-extrabold uppercase tracking-[0.1em] text-muste shadow-[3px_3px_0_0_var(--c)]">
+        <span className="absolute bottom-3 left-3 -rotate-1 border-[2.5px] border-muste bg-ruutu px-2 py-0.5 text-[11.5px] font-extrabold uppercase tracking-[0.1em] text-muste shadow-[3px_3px_0_0_var(--c)]">
           {t.video} · {v.minutes} min
         </span>
         <span
           aria-hidden
-          className="absolute left-1/2 top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[3px] border-muste bg-syaani-400 pl-1 text-[22px] text-muste shadow-[4px_4px_0_0_#f0459b] transition-transform duration-200 group-hover:scale-110"
+          className="absolute right-3 top-3 grid h-12 w-12 place-items-center rounded-full border-[3px] border-muste bg-syaani-400 pl-0.5 text-[19px] text-muste shadow-[3px_3px_0_0_#f0459b] transition-transform duration-200 group-hover:scale-110"
         >
           ▶
         </span>

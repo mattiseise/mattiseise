@@ -5,6 +5,7 @@
   "build": "python3 scripts/julkaise-video.py <sarjakuvaesitys>/studio scripts/esitykset/esteiden-raivaajat.json",
   "kansi": "kansi-raivaajat.png",
   "luvut": [
+    { "id": "raivaajat-intro", "nimi": "Mitä videossa on?" },
     { "id": "raivaajat-avaus", "nimi": "Missä opiskelija jumittuu?", "kertoja": ["1"] },
     { "id": "raivaajat-eriyttaja", "nimi": "Eriyttäjä: tehtävänanto aukeaa", "puhuja": "Eriyttäjä", "kertoja": ["1"] },
     { "id": "raivaajat-nopeuttaja-1", "nimi": "Nopeuttaja: katto pois", "puhuja": "Nopeuttaja", "kertoja": ["1"] },

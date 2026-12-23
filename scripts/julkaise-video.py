@@ -7,12 +7,12 @@ Lukee moottorin (sarjakuvaesitys-repo, studio/) valmiit tiedostot ja tekee:
   public/esitykset/<slug>/<slug>.mp4   verkkoon pakattu video (H.264 1080p). GitHub hyväksyy enintään 100 Mt:n tiedoston.
   public/esitykset/<slug>/kansi.jpg    kortin kansikuva
   public/esitykset/<slug>/juliste.jpg  videon alkukuva
-  public/esitykset/<slug>/og.jpg       jakokuva 1200×630, jossa on otsikko
+  public/esitykset/<slug>/og.jpg       jakokuva 1200×630
   src/content/videot/<slug>.json       kesto, luvut alkuaikoineen ja käsikirjoitus tekstinä
 
-Sivu on src/app/esitykset/<slug>/page.tsx. Tarvitsee ffmpegin ja Playwrightin (jakokuva).
+Sivu on src/app/esitykset/<slug>/page.tsx. Tarvitsee ffmpegin.
 """
-import base64, json, pathlib, re, subprocess, sys
+import json, pathlib, re, subprocess, sys
 
 JUURI = pathlib.Path(__file__).resolve().parent.parent
 KOKO_RAJA = 100 * 1024 * 1024
@@ -74,27 +74,13 @@ def main():
     kansi = dist / asetus.get("kansi", "kansi.png")
     aja("ffmpeg", "-v", "error", "-y", "-i", kansi, "-vf", "scale=960:-2:flags=lanczos", "-q:v", "3", ulos / "kansi.jpg")
     aja("ffmpeg", "-v", "error", "-y", "-i", kansi, "-vf", "scale=1600:-2:flags=lanczos", "-q:v", "3", ulos / "juliste.jpg")
-    jakokuva(studio, kansi, asetus, ulos / "og.jpg")
+    # Jakokuva: videon nimi on jo kuvassa, joten siitä vain rajataan 1200×630
+    aja("ffmpeg", "-v", "error", "-y", "-i", kansi, "-vf", "scale=1200:-2:flags=lanczos,crop=1200:630:0:(ih-630)*0.45", "-q:v", "3", ulos / "og.jpg")
 
     data = JUURI / "src/content/videot" / f"{slug}.json"
     data.parent.mkdir(parents=True, exist_ok=True)
     data.write_text(json.dumps({"kesto": round(kesto), "luvut": luvut}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{slug}: {len(luvut)} lukua, {kesto:.1f} s, {video.stat().st_size / 1048576:.1f} Mt")
-
-
-def jakokuva(studio, kansi, asetus, ulos):
-    from playwright.sync_api import sync_playwright
-    b64 = lambda p: base64.b64encode(p.read_bytes()).decode()
-    html = f"""<style>@font-face{{font-family:Anton;src:url(data:font/woff2;base64,{b64(studio / 'fontit/anton.woff2')})}}
-body{{margin:0;width:1200px;height:630px;overflow:hidden;position:relative;background:url(data:image/png;base64,{b64(kansi)}) center 60%/cover}}
-div{{position:absolute;left:50%;top:22px;transform:translateX(-50%);white-space:nowrap;font:400 58px/1.2 Anton;color:#1c1420;background:#ffd34e;border:5px solid #1c1420;padding:2px 24px 6px;box-shadow:6px 6px 0 #1c1420}}</style><div>{asetus['title']}</div>"""
-    with sync_playwright() as p:
-        b = p.chromium.launch()
-        s = b.new_page(viewport={"width": 1200, "height": 630})
-        s.set_content(html)
-        s.evaluate("document.fonts.ready")
-        s.screenshot(path=str(ulos), type="jpeg", quality=88)
-        b.close()
 
 
 main()

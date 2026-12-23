@@ -57,11 +57,11 @@ export default function VideoSoitin({
             type="button"
             onClick={() => toista()}
             aria-label={`Katso video: ${title}`}
-            className="group absolute inset-0 grid h-full w-full place-items-center focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-syaani-400"
+            className="group absolute inset-0 grid h-full w-full items-start justify-items-end p-3 focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-syaani-400 md:p-8"
           >
             <span
               aria-hidden
-              className="grid h-16 w-16 place-items-center rounded-full border-[3px] border-muste bg-syaani-400 pl-1 text-[26px] text-muste shadow-[5px_5px_0_0_#f0459b] transition-transform duration-200 group-hover:scale-110 md:h-24 md:w-24 md:text-[40px]"
+              className="grid h-14 w-14 place-items-center rounded-full border-[3px] border-muste bg-syaani-400 pl-1 text-[24px] text-muste shadow-[5px_5px_0_0_#f0459b] transition-transform duration-200 group-hover:scale-110 md:h-24 md:w-24 md:text-[40px]"
             >
               ▶
             </span>
