@@ -21,31 +21,33 @@ const strings = {
       {
         otsikko: "oikeita työkaluja.",
         repliikit: [
-          { kuka: "claus", kenelle: "sinä", teksti: "Hei! Olen Claus, Matin tekoälyapuri." },
-          { kuka: "claus", kenelle: "sinä", teksti: "Vahdin matkavarauksia, kun\u00a0Matti nukkuu." },
-          { kuka: "matti", kenelle: "toinen", teksti: "Kuulin kyllä." },
+          { kuka: "claus", teksti: "Hei! Olen Claus, Matin tekoälyapuri." },
+          { kuka: "claus", teksti: "Vahdin matkavarauksia, kun\u00a0Matti nukkuu." },
+          { kuka: "matti", teksti: "Kuulin kyllä." },
         ],
       },
       {
         otsikko: "parempaa opetusta.",
         repliikit: [
-          { kuka: "matti", kenelle: "sinä", teksti: "Rakennan kursseja tekoälyn avulla. Opetan itse." },
-          { kuka: "claus", kenelle: "sinä", teksti: "Matti hoitaa puheen. Minä hoidan rutiinit." },
+          { kuka: "matti", teksti: "Rakennan kursseja tekoälyn avulla. Opetan itse." },
+          { kuka: "claus", teksti: "Matti hoitaa puheen. Minä hoidan rutiinit." },
         ],
       },
       {
         otsikko: "vähemmän klikkailua.",
         repliikit: [
-          { kuka: "claus", kenelle: "sinä", teksti: "Kokoan aamulla Matin päivän asiat valmiiksi." },
-          { kuka: "claus", kenelle: "sinä", teksti: "Mikä rutiini vie sinulta eniten aikaa?" },
-          { kuka: "matti", kenelle: "sinä", teksti: "Kerro meille. Siitä\u00a0on\u00a0hyvä aloittaa.", linkki: "Kerro meille." },
+          { kuka: "claus", teksti: "Kokoan aamulla Matin päivän asiat valmiiksi." },
+          { kuka: "claus", teksti: "Mikä rutiini vie sinulta eniten aikaa?" },
+          { kuka: "matti", teksti: "Kerro meille. Siitä\u00a0on\u00a0hyvä aloittaa.", linkki: "Kerro meille." },
         ],
       },
     ] as readonly Kohtaus[],
     courseName: "Tekoälyn perusteet -kurssi",
     clausNext: "Seuraava repliikki",
-    teacherAlt: "Piirretty opettajahahmo vilkuttaa",
-    clausAlt: "Claus-rapu, Matin tekoälyavustaja",
+    kuvaus: "Animaatio: piirretty Matti ja Claus-rapu, Matin tekoälyavustaja, juttelevat pöydän ääressä.",
+    tauko: "Pysäytä animaatio",
+    jatka: "Jatka animaatiota",
+    uudelleen: "Katso animaatio uudelleen",
     stats: [
       { value: "15+ v", label: "ammatillista opetusta" },
       { value: "27", label: "avointa oppituntia tekoälystä", href: aiperusteetUrl("hero-stat") },
@@ -66,31 +68,33 @@ const strings = {
       {
         otsikko: "real tools.",
         repliikit: [
-          { kuka: "claus", kenelle: "sinä", teksti: "Hi! I'm Claus, Matti's AI assistant." },
-          { kuka: "claus", kenelle: "sinä", teksti: "I watch travel bookings while Matti sleeps." },
-          { kuka: "matti", kenelle: "toinen", teksti: "I heard that." },
+          { kuka: "claus", teksti: "Hi! I'm Claus, Matti's AI assistant." },
+          { kuka: "claus", teksti: "I watch travel bookings while Matti sleeps." },
+          { kuka: "matti", teksti: "I heard that." },
         ],
       },
       {
         otsikko: "better teaching.",
         repliikit: [
-          { kuka: "matti", kenelle: "sinä", teksti: "I build courses with AI. I\u00a0do the teaching myself." },
-          { kuka: "claus", kenelle: "sinä", teksti: "Matti does the talking. I do the routine work." },
+          { kuka: "matti", teksti: "I build courses with AI. I\u00a0do the teaching myself." },
+          { kuka: "claus", teksti: "Matti does the talking. I do the routine work." },
         ],
       },
       {
         otsikko: "less clicking.",
         repliikit: [
-          { kuka: "claus", kenelle: "sinä", teksti: "I get Matti's day sorted every morning." },
-          { kuka: "claus", kenelle: "sinä", teksti: "Which routine task takes most of your time?" },
-          { kuka: "matti", kenelle: "sinä", teksti: "Tell us. That's a good place to start.", linkki: "Tell us." },
+          { kuka: "claus", teksti: "I get Matti's day sorted every morning." },
+          { kuka: "claus", teksti: "Which routine task takes most of your time?" },
+          { kuka: "matti", teksti: "Tell us. That's a good place to start.", linkki: "Tell us." },
         ],
       },
     ] as readonly Kohtaus[],
     courseName: "AI Fundamentals course",
     clausNext: "Next line",
-    teacherAlt: "Cartoon teacher waving",
-    clausAlt: "Claus the crab, Matti's AI assistant",
+    kuvaus: "Animation: cartoon Matti and Claus the crab, Matti's AI assistant, chat at a desk.",
+    tauko: "Pause animation",
+    jatka: "Play animation",
+    uudelleen: "Watch animation again",
     stats: [
       { value: "15+ yrs", label: "of vocational teaching" },
       { value: "27", label: "open AI lessons published", href: aiperusteetUrl("hero-stat-en") },
@@ -142,26 +146,25 @@ export default function Hero({ locale = "fi" }: { locale?: Locale }) {
           </div>
 
           <div className="fade-up fade-up-3 relative min-w-0 md:col-span-5">
-            {/* Sarjakuvaruutu: opettaja (Matin karikatyyri) ja Claus-rapu samoista hahmoista kuin esityksissä. */}
+            {/* Sarjakuvaruutu: Matti ja Claus-rapu samoina hahmoina kuin sivuston videoissa. */}
             <div className="hero-ruutu ruutu relative mx-auto aspect-[4/4.3] w-full max-w-[460px] overflow-hidden bg-yo-800 md:max-w-none">
-              <div aria-hidden className="sateet absolute inset-0" />
-              <div aria-hidden className="pisteet absolute inset-0" />
-              <div aria-hidden className="absolute inset-x-0 bottom-0 h-[17%] border-t-[3px] border-muste bg-yo-700" />
-              <p className="absolute left-4 top-4 flex -rotate-1 items-center gap-[7px] border-[2.5px] border-muste bg-ruutu whitespace-nowrap px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-[0.08em] min-[375px]:text-[12px] min-[375px]:tracking-[0.1em] md:max-lg:text-[10.5px] md:max-lg:tracking-[0.08em] text-muste shadow-[3px_3px_0_0_#22d3ee]">
+              <HeroKeskustelu
+                t={{
+                  next: t.clausNext,
+                  kuvaus: t.kuvaus,
+                  tauko: t.tauko,
+                  jatka: t.jatka,
+                  uudelleen: t.uudelleen,
+                  contact: `${prefix}/#yhteys`,
+                }}
+              />
+              <p className="pointer-events-none absolute bottom-4 left-4 flex -rotate-1 items-center gap-[7px] border-[2.5px] border-muste bg-ruutu whitespace-nowrap px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-[0.08em] min-[375px]:text-[12px] min-[375px]:tracking-[0.1em] md:max-lg:text-[10.5px] md:max-lg:tracking-[0.08em] text-muste shadow-[3px_3px_0_0_#22d3ee]">
                 <span
                   aria-hidden
                   className="inline-block h-[7px] w-[7px] rounded-full bg-rapu"
                 />
                 {t.liveTitle}
               </p>
-              <HeroKeskustelu
-                t={{
-                  next: t.clausNext,
-                  teacherAlt: t.teacherAlt,
-                  clausAlt: t.clausAlt,
-                  contact: `${prefix}/#yhteys`,
-                }}
-              />
             </div>
           </div>
         </div>
