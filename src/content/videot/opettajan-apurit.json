@@ -1,5 +1,5 @@
 {
-  "kesto": 496,
+  "kesto": 515,
   "luvut": [
     {
       "id": "apurit-intro",
@@ -30,7 +30,7 @@
     {
       "id": "apurit-es-korostin",
       "nimi": "ES-korostin",
-      "alku": 92.5,
+      "alku": 92.6,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -45,7 +45,7 @@
     {
       "id": "apurit-sarakevalitsin",
       "nimi": "Sarakevalitsin",
-      "alku": 150.3,
+      "alku": 150.6,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -60,7 +60,7 @@
     {
       "id": "apurit-palautuskorostin",
       "nimi": "Palautuskorostin",
-      "alku": 204.4,
+      "alku": 204.7,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -75,7 +75,7 @@
     {
       "id": "apurit-muokkaaja",
       "nimi": "Opintosuunnitelman täyttäjä",
-      "alku": 274.3,
+      "alku": 274.6,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -90,7 +90,7 @@
     {
       "id": "apurit-tee-itse",
       "nimi": "Näin teet oman apurin",
-      "alku": 337.3,
+      "alku": 337.6,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -98,14 +98,14 @@
         },
         {
           "puhuja": "Claus",
-          "teksti": "Kuvakaappaus on usein parempi kuin pitkä selitys. Ympyröi muutettava kohta. Peitä nimet ja tunnisteet tai käytä keksittyä esimerkkiä. Tekoäly kirjoittaa ohjelman. Jos vain näkymä muuttuu, ohjelma asennetaan selaimen lisäosaan. Tiedon siirtoon tarvitaan oma ohjelma, kuten Täyttäjä. Kolme selainapuria toimi aluksi Tampermonkeyssä, selaimen lisäosassa. Nyt ne ovat oma lisäosansa. Nimestä huolimatta Tampermonkey ei ole apina. Minä olen rapu, en arvostele. Sitten kokeillaan. Jos valmiskin suoritus värittyy, virhe kerrotaan tekoälylle tarkasti. Korjattu versio kokeillaan uudestaan. Valmis apuri on tavallinen ohjelma, joka ei käytä tekoälyä. Jos se joskus hajoaa, se korjataan samalla tavalla kuin tehtiinkin. Koodia ei tarvitse osata. Pitää tuntea oma työ ja huomata, milloin apuri toimii väärin. Työkoneella lisäosan salliminen voi kuulua IT:lle."
+          "teksti": "Kuvakaappaus on usein parempi kuin pitkä selitys. Ympyröi muutettava kohta. Peitä nimet ja tunnisteet tai käytä keksittyä esimerkkiä. Tekoäly kirjoittaa ohjelman. Jos vain näkymä muuttuu, ohjelma asennetaan selaimen lisäosaan. Tiedon siirtoon tarvitaan oma ohjelma, kuten Täyttäjä. Kolme selainapuria toimi aluksi Tampermonkeyssä. Se on selaimen lisäosa, jolla apuria on helppo kokeilla itse, ennen kuin lähtee rakentamaan omaa lisäosaa. Nyt apureilla on oma lisäosansa. Nimestä huolimatta Tampermonkey ei ole apina. Minä olen rapu, en arvostele. Sitten kokeillaan. Jos valmiskin suoritus värittyy, virhe kerrotaan tekoälylle tarkasti. Korjattu versio kokeillaan uudestaan. Valmis apuri on tavallinen ohjelma, joka ei käytä tekoälyä. Jos se joskus hajoaa, se korjataan samalla tavalla kuin tehtiinkin. Sinun ei tarvitse osata koodata. Pitää tuntea oma työ ja huomata, milloin apuri toimii väärin. Työkoneella lisäosan salliminen voi kuulua IT:lle."
         }
       ]
     },
     {
       "id": "apurit-kokeile",
       "nimi": "Kokeile itse",
-      "alku": 430.0,
+      "alku": 437.3,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -113,14 +113,14 @@
         },
         {
           "puhuja": "Claus",
-          "teksti": "Valitse yksi ärsyttävä työvaihe. Kirjoita, mitä haluat nähdä. Ota kuvakaappaus ja peitä nimet. Kokeile ja kerro tarkasti, mikä meni pieleen. Minua ei päästetä Wilmaan. Ei edes kurkkaamaan. Hyvä niin: valmiit apurit toimivat ilman tekoälyä, ja päätökset tekee opettaja."
+          "teksti": "Nyt on sinun vuorosi. Näin teet oman apurin tekoälyn avulla. Valitse ensin yksi ärsyttävä työvaihe. Kirjoita tekoälylle, mitä haluat nähdä. Liitä mukaan kuvakaappaus, josta olet peittänyt nimet. Tekoäly kirjoittaa ohjelman. Kokeile sitä ja kerro tekoälylle tarkasti, mikä meni pieleen. Minua ei päästetä Wilmaan. Ei edes kurkkaamaan. Hyvä niin: valmiit apurit toimivat ilman tekoälyä, ja päätökset tekee opettaja."
         }
       ]
     },
     {
       "id": "apurit-loppu",
       "nimi": "Loppu",
-      "alku": 473.2,
+      "alku": 492.1,
       "puhe": [
         {
           "puhuja": "Claus",

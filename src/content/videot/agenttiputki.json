@@ -1,5 +1,5 @@
 {
-  "kesto": 714,
+  "kesto": 723,
   "luvut": [
     {
       "id": "intro",
@@ -15,7 +15,7 @@
     {
       "id": "avaus",
       "nimi": "Miksi yksi tekoäly ei riitä?",
-      "alku": 32.1,
+      "alku": 32.8,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -30,7 +30,7 @@
     {
       "id": "sune",
       "nimi": "Sune, suunnittelija",
-      "alku": 85.0,
+      "alku": 89.9,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -45,7 +45,7 @@
     {
       "id": "rasmus",
       "nimi": "Rasmus, materiaalinrakentaja",
-      "alku": 139.2,
+      "alku": 144.1,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -60,7 +60,7 @@
     {
       "id": "tarkastus",
       "nimi": "Tarkastushuone",
-      "alku": 180.8,
+      "alku": 189.6,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -75,7 +75,7 @@
     {
       "id": "viggo",
       "nimi": "Viggo, oikopolkujen testaaja",
-      "alku": 223.7,
+      "alku": 232.5,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -90,7 +90,7 @@
     {
       "id": "oskar",
       "nimi": "Oskar, tutkinnon perusteet",
-      "alku": 279.6,
+      "alku": 288.4,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -105,7 +105,7 @@
     {
       "id": "ingrid",
       "nimi": "Ingrid, oppimisen tuki",
-      "alku": 320.8,
+      "alku": 329.6,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -120,7 +120,7 @@
     {
       "id": "linnea",
       "nimi": "Linnea, pedagoginen portti",
-      "alku": 366.6,
+      "alku": 375.4,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -135,7 +135,7 @@
     {
       "id": "wilhelm",
       "nimi": "Wilhelm, auditoija",
-      "alku": 413.9,
+      "alku": 422.7,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -150,7 +150,7 @@
     {
       "id": "korjauskierros",
       "nimi": "Korjauskierros",
-      "alku": 457.3,
+      "alku": 466.1,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -165,7 +165,7 @@
     {
       "id": "alfred",
       "nimi": "Alfred, viimeistelijä",
-      "alku": 501.8,
+      "alku": 510.6,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -180,7 +180,7 @@
     {
       "id": "borje",
       "nimi": "Börje, kielenhuoltaja",
-      "alku": 539.0,
+      "alku": 547.9,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -195,7 +195,7 @@
     {
       "id": "esikatselu",
       "nimi": "Lopputarkistus",
-      "alku": 577.2,
+      "alku": 586.1,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -210,7 +210,7 @@
     {
       "id": "tulokset",
       "nimi": "Käyttöönotto",
-      "alku": 616.5,
+      "alku": 625.4,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -221,7 +221,7 @@
     {
       "id": "korjaus",
       "nimi": "Vanhan kurssin korjaus",
-      "alku": 629.9,
+      "alku": 638.8,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -244,7 +244,7 @@
     {
       "id": "miksi",
       "nimi": "Miksi tämä kaikki?",
-      "alku": 661.9,
+      "alku": 670.8,
       "puhe": [
         {
           "puhuja": "Claus",
@@ -255,7 +255,7 @@
     {
       "id": "loppu",
       "nimi": "Loppu",
-      "alku": 694.1,
+      "alku": 703.0,
       "puhe": [
         {
           "puhuja": "Claus",

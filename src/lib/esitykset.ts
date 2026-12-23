@@ -42,7 +42,7 @@ export const VIDEOS: readonly Video[] = [
   {
     slug: "opettajan-apurit",
     href: "/esitykset/opettajan-apurit",
-    minutes: 8,
+    minutes: 9,
     chapters: 9,
     cast: ["es-korostin", "sarakevalitsin", "muokkaaja"],
     color: "#fbbf24",

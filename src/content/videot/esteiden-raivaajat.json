@@ -1,5 +1,5 @@
 {
-  "kesto": 538,
+  "kesto": 548,
   "luvut": [
     {
       "id": "raivaajat-intro",
@@ -38,14 +38,14 @@
         },
         {
           "puhuja": "Eriyttäjä",
-          "teksti": "Osa opiskelijoista tarvitsee tehtävänannon eri sanoin: lyhyemmin, selkokielellä tai pilkottuna vaihe kerrallaan. Osa tarvitsee sen eri muodossa, esimerkiksi kuvallisena ohjeena, tarkistuslistana tai isompana ja selkeämpänä tekstinä. Samoin eriytetään ohjelmien käyttöohjeet. Tekoäly käy ohjelman käytön läpi ruudulta ja poimii ohjeeseen kuvat automaattisesti. Tällainen kuvaohje näyttää jokaisen vaiheen juuri niin kuin se näkyy opiskelijan omalla ruudulla. Tapa vaihtelee, tavoite ei. Eriyttää voi myös ylöspäin, kun esteenä on katto."
+          "teksti": "Osa opiskelijoista tarvitsee tehtävänannon eri sanoin: lyhyemmin, selkokielellä tai pilkottuna vaihe kerrallaan. Osa tarvitsee sen eri muodossa, esimerkiksi kuvallisena ohjeena, tarkistuslistana tai isompana ja selkeämpänä tekstinä. Samoin eriytetään ohjelmien käyttöohjeet. Tekoäly käy ohjelman käytön läpi ruudulta ja poimii ohjeeseen kuvat automaattisesti. Tällainen kuvaohje näyttää jokaisen vaiheen juuri niin kuin se näkyy opiskelijan omalla ruudulla. Kaksi opiskelijaa voi saada samaan tehtävään erilaiset ohjeet. Kumpikin opettelee silti samaa taitoa. Joillekin tehtävä on kuitenkin liian helppo. Heitä auttaa seuraava raivaaja."
         }
       ]
     },
     {
       "id": "raivaajat-nopeuttaja-1",
       "nimi": "Nopeuttaja: katto pois",
-      "alku": 147.8,
+      "alku": 155.0,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -60,18 +60,18 @@
     {
       "id": "raivaajat-nopeuttaja-2",
       "nimi": "Nopeuttaja: oikeita haasteita",
-      "alku": 204.7,
+      "alku": 211.9,
       "puhe": [
         {
           "puhuja": "Nopeuttaja",
-          "teksti": "Osa osallistuu hackathoneihin ja game jameihin, eli koodaus- ja pelitapahtumiin, sekä työelämäprojekteihin. Joillakin on oma yritysidea. Ideaa sparrataan yhdessä, ja jo opintojen aikana otetaan ensimmäiset askeleet yrityksen perustamiseen. Tekoälyä opitaan käyttämään järkevästi, oppimisen tukena eikä oman työn sijaisena. Arviointi ei muutu: tavoitteet ja kriteerit ovat samat kuin muillakin. Seuraavaksi kootaan opiskelijan oma viikko."
+          "teksti": "Osa opiskelijoista osallistuu hackathoneihin ja game jameihin, eli koodaus- ja pelitapahtumiin, sekä työelämäprojekteihin. Joillakin on oma yritysidea. Ideaa sparrataan yhdessä, ja jo opintojen aikana otetaan ensimmäiset askeleet yrityksen perustamiseen. Tekoälyä opitaan käyttämään järkevästi, oppimisen tukena eikä oman työn sijaisena. Arviointi ei muutu: tavoitteet ja kriteerit ovat samat kuin muillakin. Seuraavaksi kootaan opiskelijan oma viikko."
         }
       ]
     },
     {
       "id": "raivaajat-viikkopolku",
       "nimi": "Viikkopolku: yksi selkeä polku",
-      "alku": 251.4,
+      "alku": 259.7,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -86,7 +86,7 @@
     {
       "id": "raivaajat-naytto-1",
       "nimi": "Näyttöprojekti: oma projektisivusto",
-      "alku": 340.6,
+      "alku": 348.9,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -101,7 +101,7 @@
     {
       "id": "raivaajat-naytto-2",
       "nimi": "Näyttöprojekti: seuranta ja arviointi",
-      "alku": 412.6,
+      "alku": 420.9,
       "puhe": [
         {
           "puhuja": "Näyttöprojekti",
@@ -112,7 +112,7 @@
     {
       "id": "raivaajat-rakenteessa",
       "nimi": "Tuki on rakenteessa",
-      "alku": 476.1,
+      "alku": 484.6,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -127,7 +127,7 @@
     {
       "id": "raivaajat-loppu",
       "nimi": "Loppu",
-      "alku": 520.6,
+      "alku": 530.1,
       "puhe": [
         {
           "puhuja": "Claus",
