@@ -67,7 +67,7 @@ def main():
         sys.exit(f"Video on liian suuri GitHubiin: {video.stat().st_size / 1048576:.1f} Mt (raja 100 Mt)")
     kesto = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)]))
 
-    kansi = dist / "kansi.png"
+    kansi = dist / asetus.get("kansi", "kansi.png")
     aja("ffmpeg", "-v", "error", "-y", "-i", kansi, "-vf", "scale=960:-2:flags=lanczos", "-q:v", "3", ulos / "kansi.jpg")
     aja("ffmpeg", "-v", "error", "-y", "-i", kansi, "-vf", "scale=1600:-2:flags=lanczos", "-q:v", "3", ulos / "juliste.jpg")
     jakokuva(studio, kansi, asetus, ulos / "og.jpg")

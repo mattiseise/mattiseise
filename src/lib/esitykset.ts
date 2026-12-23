@@ -1,8 +1,7 @@
 /**
  * Esitykset ja videot: yksi lähde etusivun osiolle (components/Videos.tsx) ja /esitykset-sivulle.
  *
- * Agenttiputki on animaatiomoottorin video, julkaisu: scripts/julkaise-video.py, sivu app/esitykset/agenttiputki.
- * Kaksi muuta on tehty vanhemmalla sarjakuvaesitysmoottorilla, julkaisu: scripts/julkaise-sarjakuva.py.
+ * Videot tekee animaatiomoottori, julkaisu: scripts/julkaise-video.py, sivu app/esitykset/<slug> (components/VideoSivu.tsx).
  * Kaikissa on puhe, tekstitys ja luvut. Diaesitys: scripts/rakenna-esitys.py.
  * Kestot on pyöristetty minuuteiksi, jotta ne eivät vanhene pienistä repliikkimuutoksista.
  */
@@ -42,9 +41,9 @@ export const VIDEOS: readonly Video[] = [
   },
   {
     slug: "opettajan-apurit",
-    href: "/esitykset/opettajan-apurit/",
-    minutes: 6,
-    chapters: 7,
+    href: "/esitykset/opettajan-apurit",
+    minutes: 8,
+    chapters: 8,
     cast: ["es-korostin", "sarakevalitsin", "muokkaaja"],
     color: "#fbbf24",
     fi: {
@@ -62,9 +61,9 @@ export const VIDEOS: readonly Video[] = [
   },
   {
     slug: "esteiden-raivaajat",
-    href: "/esitykset/esteiden-raivaajat/",
-    minutes: 7,
-    chapters: 6,
+    href: "/esitykset/esteiden-raivaajat",
+    minutes: 8,
+    chapters: 9,
     cast: ["eriyttaja", "nopeuttaja", "viikkopolku", "nayttoprojekti"],
     color: "#a3e635",
     fi: {

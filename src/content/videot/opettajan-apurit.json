@@ -1,0 +1,121 @@
+{
+  "kesto": 450,
+  "luvut": [
+    {
+      "id": "apurit-avaus",
+      "nimi": "Samat pienet vaiheet",
+      "alku": 0.0,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Opettajan työssä toistuvat samat pienet vaiheet. Tieto on jo Wilmassa tai itslearningissa, mutta sen etsiminen vie aikaa. Joka kerta."
+        },
+        {
+          "puhuja": "Claus",
+          "teksti": "Opettaja teki tekoälyn avulla neljä apuria. Valmiina ne toimivat ilman tekoälyä. Minä olen Claus, opettajan tekoälyavustaja, ja vain esittelen ne. Valitettavasti. Kaava on joka kerta sama. Huomaa toistuva vaihe. Kuvaa tavoite tekoälylle. Kokeile ja korjaa. Ota työkalu käyttöön. Ensimmäinen versio on harvoin valmis. Siksi kokeillaan ja korjataan. Aloitetaan Wilmasta, jossa keskeneräinen suoritus osaa piiloutua."
+        }
+      ]
+    },
+    {
+      "id": "apurit-es-korostin",
+      "nimi": "ES-korostin",
+      "alku": 56.7,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Wilmassa keskeneräinen suoritus näyttää samalta kuin valmis. Sen löytäminen pitkästä taulukosta vie aikaa. Avuksi tulee ES-korostin."
+        },
+        {
+          "puhuja": "ES-korostin",
+          "teksti": "ES tarkoittaa, että suoritus on kesken. Väritän jokaisen ES-merkinnän vaaleanpunaiseksi heti, kun sivu avautuu. Tarkistettavat kohdat erottuvat yhdellä vilkaisulla. Alkuperäinen merkintä pysyy paikallaan ja luettavana. Joskus merkintä alkaa O-kirjaimella. Silloin suoritus etenee, mutta ei ole vielä valmis. Sellaisen merkinnän väritän keltaiseksi. En muuta arvosanoja enkä arvioi ketään. Väri näkyy vain opettajan omassa selaimessa. Seuraava apuri rauhoittaa leveän taulukon."
+        }
+      ]
+    },
+    {
+      "id": "apurit-sarakevalitsin",
+      "nimi": "Sarakevalitsin",
+      "alku": 114.5,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Wilman tuntimerkintätaulukko on leveä. Kun sarakkeita on paljon, silmä eksyy helposti väärälle riville. Sarakevalitsin siivoaa näkymän."
+        },
+        {
+          "puhuja": "Sarakevalitsin",
+          "teksti": "Lisään näkymään Sarakkeet-paneelin. Opettaja valitsee itse, mitkä sarakkeet ovat juuri nyt tarpeen. Turhat sarakkeet piiloon, ja taulukkoa on helpompi lukea. Näytä kaikki -painike palauttaa koko taulukon. Valinta tehdään vain kerran. Muistan sen, kun opettaja avaa taulukon uudelleen. Tieto pysyy Wilmassa, eikä muiden näkymä muutu. Piilotan sarakkeet vain opettajan selaimessa. Seuraavaksi siirrytään itslearningiin."
+        }
+      ]
+    },
+    {
+      "id": "apurit-palautuskorostin",
+      "nimi": "Palautuskorostin",
+      "alku": 168.6,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Opiskelija on palauttanut tehtävän. Silti opettajan pitää löytää se arviointikirjan taulukosta muiden solujen seasta. Tässä auttaa Palautuskorostin."
+        },
+        {
+          "puhuja": "Palautuskorostin",
+          "teksti": "Etsin solun, jossa on palautuksen tiedostokuvake mutta arvioinnin kohdalla pelkkä viiva. Yksi ehto ei riitä. Tarvitaan molemmat. Pelkkä viiva voi tarkoittaa, ettei työtä ole palautettu. Pelkkä tiedostokuvake voi tarkoittaa, että työ on jo arvioitu. Kun molemmat ehdot täyttyvät, solu muuttuu keltaiseksi. Opettaja näkee heti, mikä työ odottaa palautetta. En avaa töitä, en arvioi niitä enkä merkitse niitä käsitellyiksi. Palaute on opettajan työtä. Viimeinen apuri ei pelkästään näytä tietoa, vaan myös muokkaa sitä."
+        }
+      ]
+    },
+    {
+      "id": "apurit-muokkaaja",
+      "nimi": "Opintosuunnitelman täyttäjä",
+      "alku": 238.5,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Wilman opintosuunnitelmassa jokainen solu käsitellään erikseen. Kun rivi pitää siirtää tai korjata, se on todella työlästä. Opiskelija kerrallaan."
+        },
+        {
+          "puhuja": "Täyttäjä",
+          "teksti": "Olen Opintosuunnitelman täyttäjä, erillinen ohjelma. Haen opiskelijan nykyisen suunnitelman Wilmasta yhteen taulukkoon, jossa sitä on helppo muokata. Opettaja raahaa rivit järjestykseen ja korjaa solut. Puuttuvat rivit hän lisää Excel-pohjasta. Ennen täyttöä näytän, kenen lomake on auki. Kun opettaja vahvistaa nimen, täytän tiedot Wilman lomakkeelle. Tallenna-painiketta en paina, sen tekee opettaja. En myöskään käytä tekoälyä, joten opiskelijan tiedot eivät päädy tekoälylle. Mutta miten meidät tehtiin?"
+        }
+      ]
+    },
+    {
+      "id": "apurit-tee-itse",
+      "nimi": "Näin teet oman apurin",
+      "alku": 301.5,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Ensin opettaja kertoo tekoälylle, vaikkapa ChatGPT:lle, mitä haluaa. Kuvakaappaus auttaa. Lopuksi hän luettelee, mitä apuri ei saa tehdä."
+        },
+        {
+          "puhuja": "Claus",
+          "teksti": "Kuvakaappaus on usein parempi kuin pitkä selitys. Ympyröi muutettava kohta. Peitä nimet ja tunnisteet tai käytä keksittyä esimerkkiä. Tekoäly kirjoittaa ohjelman. Jos vain näkymä muuttuu, ohjelma asennetaan selaimen lisäosaan. Tiedon siirtoon tarvitaan oma ohjelma, kuten Täyttäjä. Kolme selainapuria toimi aluksi Tampermonkeyssä, selaimen lisäosassa. Nyt ne ovat oma lisäosansa. Nimestä huolimatta Tampermonkey ei ole apina. Minä olen rapu, en arvostele. Sitten kokeillaan. Jos valmiskin suoritus värittyy, virhe kerrotaan tekoälylle tarkasti. Korjattu versio kokeillaan uudestaan. Valmis apuri on tavallinen ohjelma, joka ei käytä tekoälyä. Jos se joskus hajoaa, se korjataan samalla tavalla kuin tehtiinkin. Koodia ei tarvitse osata. Pitää tuntea oma työ ja huomata, milloin apuri toimii väärin. Työkoneella lisäosan salliminen voi kuulua IT:lle."
+        }
+      ]
+    },
+    {
+      "id": "apurit-kokeile",
+      "nimi": "Kokeile itse",
+      "alku": 394.2,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Sama opettaja, sama Wilma. Tarkistettavat kohdat erottuvat nyt heti. Väri on kuitenkin vain vihje. Opettaja avaa merkinnän ja tarkistaa tiedon itse."
+        },
+        {
+          "puhuja": "Claus",
+          "teksti": "Valitse yksi ärsyttävä työvaihe. Kirjoita, mitä haluat nähdä. Ota kuvakaappaus ja peitä nimet. Kokeile ja kerro tarkasti, mikä meni pieleen. Minua ei päästetä Wilmaan. Ei edes kurkkaamaan. Hyvä niin: valmiit apurit toimivat ilman tekoälyä, ja päätökset tekee opettaja."
+        }
+      ]
+    },
+    {
+      "id": "apurit-loppu",
+      "nimi": "Loppu",
+      "alku": 437.4,
+      "puhe": [
+        {
+          "puhuja": "Claus",
+          "teksti": "Video on valmis. Tallenna-painiketta en paina. Sen opin Täyttäjältä. Opettaja tallentaa."
+        }
+      ]
+    }
+  ]
+}

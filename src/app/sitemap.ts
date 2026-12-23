@@ -62,13 +62,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
-      url: `${BASE}/esitykset/opettajan-apurit/`,
+      url: `${BASE}/esitykset/opettajan-apurit`,
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     },
     {
-      url: `${BASE}/esitykset/esteiden-raivaajat/`,
+      url: `${BASE}/esitykset/esteiden-raivaajat`,
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.7,

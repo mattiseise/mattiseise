@@ -1,0 +1,128 @@
+{
+  "kesto": 493,
+  "luvut": [
+    {
+      "id": "raivaajat-avaus",
+      "nimi": "Missä opiskelija jumittuu?",
+      "alku": 0.0,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Opiskelija avaa oppimisalustan. Tehtäviä on kymmeniä, ja kaikki näyttävät yhtä kiireellisiltä. Mistä pitäisi aloittaa?"
+        },
+        {
+          "puhuja": "Claus",
+          "teksti": "Claus tässä, raivaajatiimin työnjohtaja ja opettajan tekoälyavustaja. Esittelen neljä tapaa raivata oppimisen esteitä. Itse en jumitu koskaan. Vaikeus ei aina ole asian ymmärtämisessä. Se voi olla tehtävänannossa, aloittamisessa, kokonaiskuvan hahmottamisessa tai etenemisen seuraamisessa. Tavoitteita ei helpoteta, vaan esteitä raivataan. Aloitetaan tehtävänannosta, joka ei aukea."
+        }
+      ]
+    },
+    {
+      "id": "raivaajat-eriyttaja",
+      "nimi": "Eriyttäjä: tehtävänanto aukeaa",
+      "alku": 47.6,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Sama tehtävänanto ei aukea kaikille samalla tavalla. Siksi oppimissisältöjä eriytetään opiskelijan oman tarpeen mukaan."
+        },
+        {
+          "puhuja": "Eriyttäjä",
+          "teksti": "Osa opiskelijoista tarvitsee tehtävänannon eri sanoin: lyhyemmin, selkokielellä tai pilkottuna vaihe kerrallaan. Osa tarvitsee sen eri muodossa, esimerkiksi kuvallisena ohjeena, tarkistuslistana tai isompana ja selkeämpänä tekstinä. Samoin eriytetään ohjelmien käyttöohjeet. Tekoäly käy ohjelman käytön läpi ruudulta ja poimii ohjeeseen kuvat automaattisesti. Tällainen kuvaohje näyttää jokaisen vaiheen juuri niin kuin se näkyy opiskelijan omalla ruudulla. Tapa vaihtelee, tavoite ei. Eriyttää voi myös ylöspäin, kun esteenä on katto."
+        }
+      ]
+    },
+    {
+      "id": "raivaajat-nopeuttaja-1",
+      "nimi": "Nopeuttaja: katto pois",
+      "alku": 115.5,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Osalle opiskelijoista este onkin katto. He osaavat asiat jo, ja ryhmän yhteisessä tahdissa odottaminen voi turhauttaa."
+        },
+        {
+          "puhuja": "Nopeuttaja",
+          "teksti": "Aloitteen nopeuttamisesta tekee aina opiskelija itse. Opettajien kanssa arvioidaan, onko toive realistinen, ja yhteinen päätös kirjataan HOKSiin, henkilökohtaiseen suunnitelmaan. Kokonaisuuksia suoritetaan nopeammassa tahdissa. Kun osaamistaso on saavutettu, lähdetään harjoitteluun työpaikalle. Vahva osaaja pääsee sinne hyvinkin nopeasti. Haastavampi sisältö tulee aina ulkopuolelta: ammattikorkeakoulun opintoja väyläopintoina ja yliopiston verkkokursseja esimerkiksi mooc.fi-sivustolta."
+        }
+      ]
+    },
+    {
+      "id": "raivaajat-nopeuttaja-2",
+      "nimi": "Nopeuttaja: oikeita haasteita",
+      "alku": 172.4,
+      "puhe": [
+        {
+          "puhuja": "Nopeuttaja",
+          "teksti": "Osa osallistuu hackathoneihin ja game jameihin, eli koodaus- ja pelitapahtumiin, sekä työelämäprojekteihin. Joillakin on oma yritysidea. Ideaa sparrataan yhdessä, ja jo opintojen aikana otetaan ensimmäiset askeleet yrityksen perustamiseen. Tekoälyä opitaan käyttämään järkevästi, oppimisen tukena eikä oman työn sijaisena. Arviointi ei muutu: tavoitteet ja kriteerit ovat samat kuin muillakin. Seuraavaksi kootaan opiskelijan oma viikko."
+        }
+      ]
+    },
+    {
+      "id": "raivaajat-viikkopolku",
+      "nimi": "Viikkopolku: yksi selkeä polku",
+      "alku": 219.2,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Itslearningissa jokaisella oppimiskokonaisuudella on oma pitkä tehtävälistansa. Viikkopolku kokoaa niistä opiskelijalle yhden oman viikkoaikataulun."
+        },
+        {
+          "puhuja": "Viikkopolku",
+          "teksti": "Samaan viikkoon voi tulla sisältöjä monesta kokonaisuudesta, esimerkiksi ammatillisista opinnoista ja yhteisistä tutkinnon osista. Arvioin, paljonko työtä kukin tehtävä vaatii, ja jaan tehtävät viikoille, joihin ne mahtuvat. Opettaja tarkistaa polun ennen käyttöönottoa. Opiskelijan eteen nostetaan tämän viikon työ. Kun tehtävä on tehty, hän merkitsee sen, ja palkit kasvavat. Polku etenee viikko ja tehtävä kerrallaan. Opiskelija tietää aina, mitä tehdä nyt ja mitä seuraavaksi. Alempana näkyy koko polku. Osa opiskelijoista eksyy helposti kaninkoloon: he syventyvät asioihin, jotka ovat oppimisen kannalta epäolennaisia. Polku ohjaa takaisin tehtävään. Siksi jokaisella osalla on arvioitu kesto, ja päivän työmäärällä on raja. Kun päivän työ on tehty, kannustan. Kokonainen näyttö tarvitsee vielä enemmän: oman projektisivuston."
+        }
+      ]
+    },
+    {
+      "id": "raivaajat-naytto-1",
+      "nimi": "Näyttöprojekti: oma projektisivusto",
+      "alku": 308.4,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Ammatillisessa tutkinnossa osaaminen osoitetaan näytössä. Jos harjoittelu ja näyttö eivät jostain syystä onnistu työpaikalla, ne tehdään oppilaitoksessa projektina."
+        },
+        {
+          "puhuja": "Näyttöprojekti",
+          "teksti": "Olen opiskelijan oma projektisivusto. Projekti räätälöidään aina sen mukaan, mitä opiskelija itse toivoo ja mistä hän innostuu. Viikkorunko rytmittää työtä. Tehtävät on pilkottu pieniin osiin, ja uusi käsite selitetään siinä kohdassa, jossa sitä tarvitaan. Tältä näyttää yksi työvaihe. Siinä kerrotaan, miksi työ tehdään, mitä tehdään ja milloin se on valmis. Päiväkirja näyttää, miten työ eteni. Tekoälyloki kertoo, mihin tekoälyä käytettiin. Näyttötaulukko kytkee tehtävät tutkinnon vaatimuksiin. Opiskelija saa käyttää tekoälyä, mutta hän kirjaa lokiin, mihin sitä käytti. Käyttöä ei voi luotettavasti tunnistaa jälkikäteen."
+        }
+      ]
+    },
+    {
+      "id": "raivaajat-naytto-2",
+      "nimi": "Näyttöprojekti: seuranta ja arviointi",
+      "alku": 380.4,
+      "puhe": [
+        {
+          "puhuja": "Näyttöprojekti",
+          "teksti": "Seuranta nostaa opettajalle esiin muutokset, jotka voivat vaatia huomiota. Opettaja selvittää tilanteen opiskelijan kanssa. Opettaja voi kysyä Clausilta, missä kohtaa projekti on ja miksi se näyttää pysähtyneen. Päätökset tekee opettaja. Arvioinnissa katsotaan myös ohjausta. Projekti on tiiviisti tuettu, ja arviointikriteerien mukaan tuki näkyy myös arvosanassa. Näyttöprojektit löytyvät yhteiseltä koontisivulta. Opiskelijoiden nimiä siellä ei ole. Palataan vielä alun opiskelijaan."
+        }
+      ]
+    },
+    {
+      "id": "raivaajat-rakenteessa",
+      "nimi": "Tuki on rakenteessa",
+      "alku": 441.1,
+      "puhe": [
+        {
+          "puhuja": "Kertoja",
+          "teksti": "Sama opiskelija, sama oppimisalusta. Nyt näkyvissä on vain tämän viikon kolme tehtävää, ja ensimmäinen on jo aloitettu."
+        },
+        {
+          "puhuja": "Claus",
+          "teksti": "Tuki ei ole vain aloittamista. Se auttaa myös pitämään työn käynnissä ja jaksottamaan sen, juuri niin kuin tämä opiskelija tarvitsee. Tuki on osa rakennetta, joten se ei leimaa ketään. Tavoitteista ei tingitä. Opiskelijan henkilötietoja ei anneta tekoälylle. Pohjan voi muokata omalle opiskelijalle. Uusia hankintoja ei tarvita."
+        }
+      ]
+    },
+    {
+      "id": "raivaajat-loppu",
+      "nimi": "Loppu",
+      "alku": 485.6,
+      "puhe": [
+        {
+          "puhuja": "Claus",
+          "teksti": "Minullekin tehtiin lopulta viikkopolku. Kaninkolon eteen tarvittiin kaksi puomia."
+        }
+      ]
+    }
+  ]
+}

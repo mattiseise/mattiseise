@@ -7,7 +7,7 @@ import { aiperusteetUrl } from "@/lib/links";
 import { SLIDES, VIDEOS } from "@/lib/esitykset";
 import { BASE, breadcrumbLd } from "@/lib/schema";
 
-/** Videot (scripts/julkaise-video.py ja scripts/julkaise-sarjakuva.py) ja diaesitys (scripts/rakenna-esitys.py), data: lib/esitykset.ts. */
+/** Videot (scripts/julkaise-video.py) ja diaesitys (scripts/rakenna-esitys.py), data: lib/esitykset.ts. */
 const title = "Videot ja esitykset";
 const description =
   "Piirrettyjä videoita ja diaesitys tekoälyllä rakennetuista työkaluista: agenttiputki, joka tekee oppimateriaalia, opettajan apurit Wilmaan ja itslearningiin sekä erityisen tuen työkalut.";

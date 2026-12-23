@@ -1,7 +1,18 @@
 {
   "slug": "esteiden-raivaajat",
   "title": "Esteiden raivaajat",
-  "description": "Video erityisestä tuesta. Raivaajatiimi eriyttää tehtävänannot, nostaa katon osaavalta opiskelijalta, kokoaa opiskelijan oman viikkoaikataulun ja rakentaa yksilöllisen näyttöprojektin. Tavoitteista ei tingitä.",
-  "source": "sarjakuvaesitys-repo (mattiseise/sarjakuvaesitys): python3 tools/build.py --esitys esteiden-raivaajat → dist/esteiden-raivaajat/standalone.html",
-  "build": "python3 -I scripts/julkaise-sarjakuva.py ~/Projektit/web/sarjakuvaesitys/dist/esteiden-raivaajat/standalone.html scripts/esitykset/esteiden-raivaajat.json"
+  "source": "sarjakuvaesitys-repo (mattiseise/sarjakuvaesitys), kansio studio/: tyokalut/kokoa.py dist/esteiden-raivaajat.mp4 luvut-raivaajat.txt ja kansikuva kohtaukset/kansi-raivaajat.js → dist/kansi-raivaajat.png",
+  "build": "python3 scripts/julkaise-video.py <sarjakuvaesitys>/studio scripts/esitykset/esteiden-raivaajat.json",
+  "kansi": "kansi-raivaajat.png",
+  "luvut": [
+    { "id": "raivaajat-avaus", "nimi": "Missä opiskelija jumittuu?", "kertoja": ["1"] },
+    { "id": "raivaajat-eriyttaja", "nimi": "Eriyttäjä: tehtävänanto aukeaa", "puhuja": "Eriyttäjä", "kertoja": ["1"] },
+    { "id": "raivaajat-nopeuttaja-1", "nimi": "Nopeuttaja: katto pois", "puhuja": "Nopeuttaja", "kertoja": ["1"] },
+    { "id": "raivaajat-nopeuttaja-2", "nimi": "Nopeuttaja: oikeita haasteita", "puhuja": "Nopeuttaja" },
+    { "id": "raivaajat-viikkopolku", "nimi": "Viikkopolku: yksi selkeä polku", "puhuja": "Viikkopolku", "kertoja": ["1"] },
+    { "id": "raivaajat-naytto-1", "nimi": "Näyttöprojekti: oma projektisivusto", "puhuja": "Näyttöprojekti", "kertoja": ["1"] },
+    { "id": "raivaajat-naytto-2", "nimi": "Näyttöprojekti: seuranta ja arviointi", "puhuja": "Näyttöprojekti" },
+    { "id": "raivaajat-rakenteessa", "nimi": "Tuki on rakenteessa", "kertoja": ["1"] },
+    { "id": "raivaajat-loppu", "nimi": "Loppu" }
+  ]
 }
