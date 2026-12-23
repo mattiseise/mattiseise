@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Locale } from "@/lib/blog";
-import { hahmoKuva } from "@/lib/hahmot";
+import ElavaHahmo from "@/components/ElavaHahmo";
+import VideoNayte from "@/components/VideoNayte";
 import { SLIDES, VIDEOS, type Video } from "@/lib/esitykset";
 
 const strings = {
@@ -28,7 +29,7 @@ const strings = {
   },
 } as const;
 
-/** Videokortti: kansikuva (public/esitykset/<slug>/kansi.jpg) sarjakuvaruudussa, kestolappu, toistonappi ja videon hahmot kulmissa. Kannessa on videon nimi ja hahmot, joten lappu ja nappi ovat tyhjissä kulmissa. */
+/** Videokortti: kansikuva (public/esitykset/<slug>/kansi.jpg) sarjakuvaruudussa, kestolappu, toistonappi ja lyhyt liikkuva näyte. Kannessa on videon nimi ja hahmot, joten lappu ja nappi ovat tyhjissä kulmissa. */
 export function VideoCard({
   v,
   locale = "fi",
@@ -48,15 +49,7 @@ export function VideoCard({
       style={{ ["--c" as string]: v.color }}
     >
       <div className="relative border-b-[2.5px] border-ruutu/80">
-        {/* eslint-disable-next-line @next/next/no-img-element -- staattinen jakokuva public-kansiosta */}
-        <img
-          src={`/esitykset/${v.slug}/kansi.jpg`}
-          width={960}
-          height={540}
-          alt=""
-          loading="lazy"
-          className="block aspect-video h-auto w-full object-cover"
-        />
+        <VideoNayte slug={v.slug} />
         <span className="absolute bottom-3 left-3 -rotate-1 border-[2.5px] border-muste bg-ruutu px-2 py-0.5 text-[11.5px] font-extrabold uppercase tracking-[0.1em] text-muste shadow-[3px_3px_0_0_var(--c)]">
           {t.video} · {v.minutes} min
         </span>
@@ -66,23 +59,9 @@ export function VideoCard({
         >
           ▶
         </span>
-        <span aria-hidden className="absolute -bottom-6 right-3 flex">
-          {v.cast.map((id, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={id}
-              src={hahmoKuva(id)}
-              alt=""
-              width={52}
-              height={52}
-              className="h-[52px] w-[52px] rounded-full border-[2.5px] border-muste bg-yo-700 object-contain p-px"
-              style={{ marginLeft: i ? -12 : 0 }}
-            />
-          ))}
-        </span>
       </div>
       <div className="flex flex-1 flex-col p-6 pt-5">
-        <p className="eyebrow-sm max-w-[calc(100%-150px)]" style={{ color: v.color }}>
+        <p className="eyebrow-sm" style={{ color: v.color }}>
           {v.chapters} {t.chapters}
         </p>
         <Heading className="mt-3 font-display text-[28px] text-teksti-50" style={{ lineHeight: "var(--display-lh)" }}>
@@ -112,16 +91,7 @@ export default function Videos({ locale = "fi" }: { locale?: Locale }) {
             <h2 className="h2 mt-4 text-teksti-50">{t.title}</h2>
             <p className="mt-4 text-[16px] leading-[1.65] text-teksti-300">{t.lead}</p>
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/hahmot/claus.svg"
-            alt=""
-            aria-hidden
-            width={552}
-            height={394}
-            loading="lazy"
-            className="hidden h-auto w-[190px] md:block"
-          />
+          <ElavaHahmo kuva="esittely" className="hidden h-auto w-[210px] md:block" />
         </div>
 
         <div className="mt-10 grid gap-x-[22px] gap-y-8 md:grid-cols-3">

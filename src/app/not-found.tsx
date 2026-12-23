@@ -1,3 +1,4 @@
+import ElavaHahmo from "@/components/ElavaHahmo";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -33,14 +34,7 @@ export default function NotFound() {
             <p className="kupla kupla-oikea kupla-pop absolute right-[8%] top-0 max-w-[16em]">
               Etsin joka paikasta. Tätä sivua ei ole.
             </p>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/hahmot/claus-vilkutus.svg"
-              alt="Claus-rapu vilkuttaa"
-              width={507}
-              height={392}
-              className="hahmo-sisaan mx-auto mt-24 h-auto w-[min(100%,270px)]"
-            />
+            <ElavaHahmo kuva="etsii" alt="Claus-rapu etsii suurennuslasin kanssa" className="hahmo-sisaan mx-auto mt-24 h-auto w-[min(100%,320px)]" />
           </div>
         </div>
       </section>

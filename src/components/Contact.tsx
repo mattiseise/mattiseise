@@ -1,3 +1,4 @@
+import YhteysHahmot from "@/components/YhteysHahmot";
 import ContactForm from "@/components/ContactForm";
 import type { Locale } from "@/lib/blog";
 
@@ -39,15 +40,7 @@ export default function Contact({ locale = "fi" }: { locale?: Locale }) {
           </div>
         </div>
         <div className="flex flex-col gap-3.5 md:col-span-5 md:pt-[76px]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/hahmot/matti-vilkutus.svg"
-            alt=""
-            aria-hidden
-            width={383}
-            height={658}
-            className="mb-1 hidden h-auto w-[130px] self-center md:block"
-          />
+          <YhteysHahmot />
           <a
             href="mailto:seise@seise.org"
             className="card card-hover-lift flex items-center justify-between !px-6 !py-[22px]"

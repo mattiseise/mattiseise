@@ -11,8 +11,6 @@ export type Video = {
   href: string;
   minutes: number;
   chapters: number;
-  /** Hahmot kortin kulmaan (kuva: hahmoKuva, lib/hahmot.ts). */
-  cast: readonly string[];
   color: string;
   /** blurb on kortissa, lead videon omalla sivulla (oletus: blurb). */
   fi: { title: string; tagline: string; blurb: string; lead?: string };
@@ -25,7 +23,6 @@ export const VIDEOS: readonly Video[] = [
     href: "/esitykset/agenttiputki",
     minutes: 12,
     chapters: 18,
-    cast: ["sune", "rasmus", "linnea"],
     color: "#60a5fa",
     fi: {
       title: "Pedagoginen agenttiputki",
@@ -45,7 +42,6 @@ export const VIDEOS: readonly Video[] = [
     href: "/esitykset/opettajan-apurit",
     minutes: 9,
     chapters: 9,
-    cast: ["es-korostin", "sarakevalitsin", "muokkaaja"],
     color: "#fbbf24",
     fi: {
       title: "Opettajan apurit",
@@ -65,7 +61,6 @@ export const VIDEOS: readonly Video[] = [
     href: "/esitykset/esteiden-raivaajat",
     minutes: 9,
     chapters: 10,
-    cast: ["eriyttaja", "nopeuttaja", "viikkopolku", "nayttoprojekti"],
     color: "#a3e635",
     fi: {
       title: "Esteiden raivaajat",

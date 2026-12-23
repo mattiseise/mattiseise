@@ -1,7 +1,10 @@
 import Link from "next/link";
 import type { Locale } from "@/lib/blog";
+import ElavaHahmo, { type ElavaKuva } from "@/components/ElavaHahmo";
 
 type ProjectCard = {
+  /** Hahmo kortin kulmassa. */
+  hahmo: ElavaKuva;
   tag: string;
   year: string;
   title: string;
@@ -17,6 +20,7 @@ const strings = {
     lead: "Olen rakentanut nämä omaan työhön tai oikeaan käyttöön. Siksi niissä näkyy myös se tylsä osa: lokit, virheet, ylläpito ja rajat.",
     projects: [
       {
+        hahmo: "hermes",
         tag: "Henkilökohtainen AI-agentti",
         year: "2025–",
         title: "Hermes-agentti",
@@ -26,6 +30,7 @@ const strings = {
         href: "/blog",
       },
       {
+        hahmo: "linnea",
         tag: "Koulutus · 27 oppituntia",
         year: "2025–",
         title: "Tekoälyn perusteet -kurssi",
@@ -35,6 +40,7 @@ const strings = {
         href: "/caset/tekoalyn-perusteet",
       },
       {
+        hahmo: "viggo",
         tag: "Pedagoginen analyysi",
         year: "2025",
         title: "Moodle-kurssiauditointi",
@@ -44,6 +50,7 @@ const strings = {
         href: "/caset/moodle-kurssiauditointi",
       },
       {
+        hahmo: "korostin",
         tag: "Selenium · opetustyö",
         year: "2024–",
         title: "Wilma- ja itslearning-automaatiot",
@@ -60,6 +67,7 @@ const strings = {
     lead: "I built these for my own work or real use. That means the boring parts matter too: logs, errors, maintenance and limits.",
     projects: [
       {
+        hahmo: "hermes",
         tag: "Personal AI agent",
         year: "2025–",
         title: "Hermes agent",
@@ -69,6 +77,7 @@ const strings = {
         href: "/en/blog",
       },
       {
+        hahmo: "linnea",
         tag: "Training · 27 lessons",
         year: "2025–",
         title: "AI Fundamentals course",
@@ -78,6 +87,7 @@ const strings = {
         href: "/en/caset/tekoalyn-perusteet",
       },
       {
+        hahmo: "viggo",
         tag: "Pedagogical analysis",
         year: "2025",
         title: "Moodle course audit",
@@ -87,6 +97,7 @@ const strings = {
         href: "/en/caset/moodle-kurssiauditointi",
       },
       {
+        hahmo: "korostin",
         tag: "Selenium · teaching",
         year: "2024–",
         title: "Wilma & itslearning automations",
@@ -131,9 +142,12 @@ export default function Projects({ locale = "fi" }: { locale?: Locale }) {
               <p className="mt-3 flex-1 text-[15px] leading-[1.65] text-teksti-300">
                 {p.blurb}
               </p>
-              <span className="mt-[18px] text-[14.5px] font-bold text-syaani-400">
-                {p.linkLabel} <span aria-hidden>→</span>
-              </span>
+              <div className="mt-[18px] flex items-end justify-between gap-4">
+                <span className="text-[14.5px] font-bold text-syaani-400">
+                  {p.linkLabel} <span aria-hidden>→</span>
+                </span>
+                <ElavaHahmo kuva={p.hahmo} kaynnistys="kortti" className="-mb-3 -mr-2 h-[104px] w-auto" />
+              </div>
             </Link>
           ))}
         </div>

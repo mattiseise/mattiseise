@@ -4,6 +4,9 @@ import { useState } from "react";
 import { sendGAEvent } from "@next/third-parties/google";
 import type { Locale } from "@/lib/blog";
 
+/** Kertoo sivun hahmoille, että viesti lähti (YhteysHahmot.tsx). */
+export const VIESTI_LAHTI = "viesti-lahti";
+
 type Status = "idle" | "sending" | "sent" | "error";
 
 const strings = {
@@ -61,6 +64,7 @@ export default function ContactForm({ locale = "fi" }: { locale?: Locale }) {
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");
+      window.dispatchEvent(new Event(VIESTI_LAHTI));
       form.reset();
       // Konversiomittaus: lomakelähetys GA4-liidiksi. Consent Mode
       // ratkaisee, lähteekö tapahtuma eteenpäin — try/catch varalta.

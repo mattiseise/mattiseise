@@ -1,3 +1,4 @@
+import ElavaHahmo from "@/components/ElavaHahmo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Nav from "@/components/Nav";
@@ -85,16 +86,7 @@ export default function Page() {
             <p className="kupla kupla-pop viive-6 absolute -top-4 left-0 max-w-[15em]">
               Valitse video. Minä esiinnyn niissä kaikissa.
             </p>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/hahmot/claus.svg"
-              alt=""
-              aria-hidden
-              width={552}
-              height={394}
-              loading="lazy"
-              className="hahmo-sisaan viive-6 ml-auto mt-16 h-auto w-[260px]"
-            />
+            <ElavaHahmo kuva="esittely" className="hahmo-sisaan viive-6 ml-auto mt-16 h-auto w-[280px]" />
           </div>
         </div>
       </section>
