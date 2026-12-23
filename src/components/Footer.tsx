@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Locale } from "@/lib/blog";
-import { hahmoKuva } from "@/lib/hahmot";
+import ElavaHahmo from "@/components/ElavaHahmo";
 
 const labels = {
   fi: {
@@ -23,8 +23,6 @@ const labels = {
   },
 } as const;
 
-const FOOTER_CAST = ["sune", "rasmus", "claus", "linnea", "borje"];
-
 export default function Footer({ locale = "fi" }: { locale?: Locale }) {
   const t = labels[locale];
   const prefix = locale === "en" ? "/en" : "";
@@ -36,19 +34,10 @@ export default function Footer({ locale = "fi" }: { locale?: Locale }) {
     { href: `${prefix}/#yhteys`, label: t.contact },
   ];
   return (
-    <footer className="relative border-t-2 border-ruutu/15 px-5 pb-10 pt-12 md:px-10">
-      {/* Rapurivi alatunnisteen yläreunalla: Ravut heittävät palloa rivin
-          päästä päähän ja takaisin, ja jokainen hypähtää kopin kohdalla (globals.css: rapuleikki). */}
-      <div aria-hidden className="pointer-events-none absolute -top-[22px] right-5 flex gap-1 md:right-10">
-        {FOOTER_CAST.map((id, i) => (
-          <span key={id} className={`rapuleikki rapuleikki-${i}`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={hahmoKuva(id)} alt="" width={56} height={48} className="h-12 w-14 object-contain object-bottom" />
-          </span>
-        ))}
-        <span className="rapupallo">
-          <span className="rapupallo-y" />
-        </span>
+    <footer className="relative mt-8 border-t-2 border-ruutu/15 px-5 pb-10 pt-12 md:px-10">
+      {/* Sune, Rasmus, Claus, Linnea ja Börje seisovat alatunnisteen reunalla. Paperi kulkee ravulta toiselle ja valmistuu matkalla. */}
+      <div aria-hidden className="pointer-events-none absolute bottom-full right-5 w-[min(440px,calc(100%-40px))] md:right-10">
+        <ElavaHahmo kuva="rapurivi" toistuu className="block h-auto w-full" />
       </div>
       <div className="container-narrow flex flex-wrap items-center justify-between gap-5">
         <nav

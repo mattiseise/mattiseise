@@ -48,7 +48,7 @@ export default function CaseLayout({
         alternateHref={alternateHref ?? (locale === "en" ? "/" : "/en")}
       />
 
-      <article className="px-5 pb-0 pt-14 md:px-10 md:pt-[72px]">
+      <article className="px-5 pb-12 pt-14 md:px-10 md:pt-[72px]">
         <div className="container-case">
           {banner && (
             <div className="ruutu-sm mb-7 bg-yo-800 px-5 py-3.5 text-[14.5px] font-semibold text-syaani-300">
