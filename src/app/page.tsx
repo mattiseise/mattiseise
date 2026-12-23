@@ -15,9 +15,9 @@ export default function Page() {
       <Nav locale="fi" alternateHref="/en" />
       <Hero locale="fi" />
       <About locale="fi" />
+      <Videos locale="fi" />
       <Pricing locale="fi" />
       <Projects locale="fi" />
-      <Videos locale="fi" />
       <BlogTeaser locale="fi" />
       <Faq locale="fi" />
       <Contact locale="fi" />

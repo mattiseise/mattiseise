@@ -50,6 +50,7 @@ export default function VideoSivu({
 }) {
   const { v, title, url, kansio } = tiedot(slug);
   const { kesto, luvut } = video;
+  const seuraava = VIDEOS[(VIDEOS.indexOf(v) + 1) % VIDEOS.length];
   const videoLd = {
     "@context": "https://schema.org",
     "@type": "VideoObject",
@@ -87,7 +88,7 @@ export default function VideoSivu({
             Video · {luvut.length} lukua · {v.minutes} min
           </p>
           <h1 className="h1 mt-4 text-teksti-50">{title}</h1>
-          <p className="lead mb-8 mt-4 max-w-[42em]">{v.fi.blurb}</p>
+          <p className="lead mb-8 mt-4 max-w-[42em]">{v.fi.lead ?? v.fi.blurb}</p>
 
           <VideoSoitin
             src={`${kansio}/${slug}.mp4`}
@@ -113,6 +114,34 @@ export default function VideoSivu({
               ))}
             </div>
           </details>
+
+          <a
+            href={seuraava.href}
+            className="card card-hover-lift group mt-12 grid items-center gap-5 !p-5 sm:grid-cols-[260px_1fr]"
+            style={{ ["--c" as string]: seuraava.color }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element -- staattinen kansikuva public-kansiosta */}
+            <img
+              src={`/esitykset/${seuraava.slug}/kansi.jpg`}
+              width={960}
+              height={540}
+              alt=""
+              loading="lazy"
+              className="block aspect-video h-auto w-full rounded-[6px]"
+            />
+            <span className="block">
+              <span className="eyebrow-sm block" style={{ color: seuraava.color }}>
+                Seuraava video · {seuraava.minutes} min
+              </span>
+              <span className="mt-2 block font-display text-[28px] text-teksti-50" style={{ lineHeight: "var(--display-lh)" }}>
+                {seuraava.fi.title}
+              </span>
+              <span className="mt-1 block text-[15px] text-teksti-300">{seuraava.fi.tagline}</span>
+              <span className="mt-3 block text-[14.5px] font-bold text-syaani-400 group-hover:text-syaani-300">
+                Katso video <span aria-hidden>→</span>
+              </span>
+            </span>
+          </a>
 
           <p className="mt-10">
             <Link href="/esitykset" className="text-[15.5px] font-bold text-syaani-400 hover:text-syaani-300">

@@ -42,7 +42,7 @@ const strings = {
         cta: "Pyydä tarjous",
       },
       {
-        tier: "Suosituin",
+        tier: "Työpaja",
         highlight: true,
         badge: "Suosituin",
         title: "Puolen päivän työpaja",
@@ -113,7 +113,7 @@ const strings = {
         cta: "Request a quote",
       },
       {
-        tier: "Most popular",
+        tier: "Workshop",
         highlight: true,
         badge: "Popular",
         title: "Half-day workshop",

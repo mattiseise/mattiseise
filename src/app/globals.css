@@ -115,6 +115,8 @@ a { @apply transition-colors duration-200; }
 .kupla-matti { left: 34%; bottom: calc(56% + 14px); max-width: 64%; }
 .kupla-matti::after { left: 12px; }
 .hk-lava { container-type: inline-size; }
+/* Ruutu poissa näkyvistä: jatkuvat liikkeet odottavat. Sisääntulot saavat mennä loppuun. */
+.hk-tauko svg * { animation-play-state: paused !important; }
 .hk-matti { height: 62%; }
 /* Pieni ruutu: Matti on matalampi, jotta kolmen rivin kupla mahtuu lapun alle. */
 @container (max-width: 310px) {

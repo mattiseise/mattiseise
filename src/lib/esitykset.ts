@@ -14,7 +14,8 @@ export type Video = {
   /** Hahmot kortin kulmaan (kuva: hahmoKuva, lib/hahmot.ts). */
   cast: readonly string[];
   color: string;
-  fi: { title: string; tagline: string; blurb: string };
+  /** blurb on kortissa, lead videon omalla sivulla (oletus: blurb). */
+  fi: { title: string; tagline: string; blurb: string; lead?: string };
   en: { title: string; tagline: string; blurb: string };
 };
 
@@ -70,13 +71,15 @@ export const VIDEOS: readonly Video[] = [
       title: "Esteiden raivaajat",
       tagline: "Erityinen tuki ilman tavoitteista tinkimistä",
       blurb:
+        "Raivaajatiimi eriyttää tehtävänannot, nostaa katon osaavalta opiskelijalta, kokoaa viikkoaikataulun ja rakentaa yksilöllisen näyttöprojektin.",
+      lead:
         "Raivaajatiimi eriyttää tehtävänannot, nostaa katon osaavalta opiskelijalta, kokoaa opiskelijan oman viikkoaikataulun ja rakentaa yksilöllisen näyttöprojektin. Tuki auttaa opiskelijaa pääsemään alkuun, pitämään työn käynnissä ja jakamaan sen sopiviin osiin.",
     },
     en: {
       title: "Esteiden raivaajat",
       tagline: "Clearing obstacles in special needs support",
       blurb:
-        "A team of AI helpers that differentiates assignments both ways, lets advanced students move faster, builds a student's own weekly schedule and an individual skills demonstration project, without lowering the goals.",
+        "A team of AI helpers that differentiates assignments, lets advanced students move faster and builds weekly schedules and individual projects, without lowering the goals.",
     },
   },
 ];

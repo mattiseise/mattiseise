@@ -40,9 +40,9 @@ export default function EnglishHome() {
       <Nav locale="en" alternateHref="/" />
       <Hero locale="en" />
       <About locale="en" />
+      <Videos locale="en" />
       <Pricing locale="en" />
       <Projects locale="en" />
-      <Videos locale="en" />
       <BlogTeaser locale="en" />
       <Faq locale="en" />
       <Contact locale="en" />

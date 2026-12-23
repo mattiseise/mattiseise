@@ -40,6 +40,9 @@ type Tila = {
   kohtaus: number;
   kuplaAuki: boolean;
   klikattu: boolean;
+  /** Onko sarjakuvaruutu näkyvissä. Keskustelu etenee vain silloin. */
+  nakyvissa: boolean;
+  setNakyvissa: (n: boolean) => void;
   seuraava: () => void;
 };
 const HeroTila = createContext<Tila | null>(null);
@@ -57,6 +60,7 @@ export function HeroKohtaukset({ kohtaukset, children }: { kohtaukset: readonly 
   const rivit = useMemo(() => kohtaukset.flatMap((k, n) => k.repliikit.map((r) => ({ ...r, kohtaus: n }))), [kohtaukset]);
   const [{ i, kohtaus, kuplaAuki }, setTila] = useState({ i: 0, kohtaus: 0, kuplaAuki: true });
   const [klikattu, setKlikattu] = useState(false);
+  const [nakyvissa, setNakyvissa] = useState(false);
   const ajastimet = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   const siirry = useCallback(
@@ -74,17 +78,17 @@ export function HeroKohtaukset({ kohtaukset, children }: { kohtaukset: readonly 
   useEffect(() => () => ajastimet.current.forEach(clearTimeout), []);
 
   useEffect(() => {
-    if (klikattu || !kuplaAuki || i >= rivit.length - 1 || vahennettyLiike()) return;
+    if (!nakyvissa || klikattu || !kuplaAuki || i >= rivit.length - 1 || vahennettyLiike()) return;
     const a = setTimeout(() => siirry(i + 1), (i === 0 ? ALKUVIIVE : 0) + lukuaika(rivit[i].teksti));
     return () => clearTimeout(a);
-  }, [i, klikattu, kuplaAuki, rivit, siirry]);
+  }, [i, klikattu, kuplaAuki, nakyvissa, rivit, siirry]);
 
   const seuraava = () => {
     if (!kuplaAuki) return;
     setKlikattu(true);
     siirry((i + 1) % rivit.length);
   };
-  return <HeroTila.Provider value={{ kohtaukset, rivit, i, kohtaus, kuplaAuki, klikattu, seuraava }}>{children}</HeroTila.Provider>;
+  return <HeroTila.Provider value={{ kohtaukset, rivit, i, kohtaus, kuplaAuki, klikattu, nakyvissa, setNakyvissa, seuraava }}>{children}</HeroTila.Provider>;
 }
 
 /** Otsikon vaihtuva rivi. Kaikki rivit ovat päällekkäin samassa ruudussa, joten vaihto ei liikuta asettelua. */
@@ -222,9 +226,10 @@ function Matti({ alt, puhuu, sivulle, vilkuttaa }: { alt: string; puhuu: boolean
  * Kuplan klikkaus vie seuraavaan repliikkiin.
  */
 export default function HeroKeskustelu({ t }: { t: Teksti }) {
-  const { rivit, i, kuplaAuki, klikattu, seuraava } = useHeroTila();
+  const { rivit, i, kuplaAuki, klikattu, nakyvissa, setNakyvissa, seuraava } = useHeroTila();
   const [puhuu, setPuhuu] = useState(false);
   const [lepo, setLepo] = useState(false);
+  const lavaRef = useRef<HTMLDivElement>(null);
   const clausRef = useRef<HTMLDivElement>(null);
   const mattiRef = useRef<HTMLDivElement>(null);
   const r = rivit[i];
@@ -233,9 +238,18 @@ export default function HeroKeskustelu({ t }: { t: Teksti }) {
   // Matti vilkaisee Clausia, kun Claus puhuu Matista; muuten hän katsoo kävijää.
   const mattiVilkaisee = r.kuka === "claus" && i > 0 && r.teksti.includes("Matti");
 
+  // Keskustelu alkaa, kun ruudusta näkyy puolet, ja on tauolla, kun ruutu on vieritetty pois.
+  useEffect(() => {
+    const el = lavaRef.current;
+    if (!el) return;
+    const o = new IntersectionObserver(([e]) => setNakyvissa(e.isIntersecting), { threshold: 0.5 });
+    o.observe(el);
+    return () => o.disconnect();
+  }, [setNakyvissa]);
+
   // Suu liikkuu suunnilleen niin kauan kuin repliikin sanominen kestäisi.
   useEffect(() => {
-    if (!kuplaAuki) return;
+    if (!kuplaAuki || !nakyvissa) return;
     const viive = i === 0 && !klikattu ? ALKUVIIVE : 250;
     const alku = setTimeout(() => setPuhuu(true), viive);
     const kesto = viive + 350 + r.teksti.length * 52;
@@ -250,7 +264,7 @@ export default function HeroKeskustelu({ t }: { t: Teksti }) {
     };
     // klikattu ei saa aloittaa puhetta alusta, joten se luetaan vain repliikin vaihtuessa.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [i, kuplaAuki, r.teksti, viimeinen]);
+  }, [i, kuplaAuki, nakyvissa, r.teksti, viimeinen]);
 
   // Katse: toiseen hahmoon tai kävijään. Hiirellä katse seuraa osoitinta, kosketuslaitteella se on suoraan eteenpäin.
   useEffect(() => {
@@ -289,7 +303,7 @@ export default function HeroKeskustelu({ t }: { t: Teksti }) {
 
   const clausPuhuu = r.kuka === "claus";
   return (
-    <div className="hk-lava absolute inset-0">
+    <div ref={lavaRef} className={`hk-lava absolute inset-0 ${nakyvissa ? "" : "hk-tauko"}`}>
       <div ref={mattiRef} className="hk-matti hahmo-sisaan viive-6 absolute bottom-[2%] left-[3%]">
         <Matti alt={t.teacherAlt} puhuu={puhuu && !clausPuhuu} sivulle={mattiSivulle} vilkuttaa={viimeinen} />
       </div>

@@ -14,7 +14,8 @@ const strings = {
   fi: {
     eyebrow: "Blogi",
     title: "Mitä tapahtui, kun kokeilin oikeasti.",
-    desc: "Kirjoitan agenteista, automaatiosta ja opetuksesta silloin, kun on jotain konkreettista sanottavaa. Uusin sarja: oman AI-agentin rakentaminen, 6 osaa.",
+    desc: "Kirjoitan agenteista, automaatiosta ja opetuksesta silloin, kun on jotain konkreettista sanottavaa.",
+    latestSeries: (name: string, n: number) => `Uusin sarja: ${name}, ${n} osaa.`,
     seriesKicker: (part: number, total: number) => `Sarja · osa ${part}/${total}`,
     standaloneKicker: (topic: string) => `Irtokirjoitus · ${topic}`,
     cta: "Kaikki kirjoitukset",
@@ -22,7 +23,8 @@ const strings = {
   en: {
     eyebrow: "Blog",
     title: "Honest production experience — without the hype.",
-    desc: "Series and standalone posts on agents, automation and pedagogy. Latest series: Building My Own AI Agent, 6 parts.",
+    desc: "Series and standalone posts on agents, automation and pedagogy.",
+    latestSeries: (name: string, n: number) => `Latest series: ${name}, ${n} parts.`,
     seriesKicker: (part: number, total: number) => `Series · part ${part}/${total}`,
     standaloneKicker: (topic: string) => `Standalone · ${topic}`,
     cta: "All posts",
@@ -35,6 +37,8 @@ export default function BlogTeaser({ locale = "fi" }: { locale?: Locale }) {
   const published = getAllPosts(locale).filter(isPublished);
   const latest = published[published.length - 1];
   if (!latest) return null;
+  // Sarja luetaan julkaistuista kirjoituksista, jotta teksti ei vanhene uuden sarjan myötä.
+  const series = published.filter((p) => p.totalParts > 1).at(-1);
   const kicker = (p: Post) =>
     p.totalParts > 1
       ? t.seriesKicker(p.part, p.totalParts)
@@ -53,6 +57,7 @@ export default function BlogTeaser({ locale = "fi" }: { locale?: Locale }) {
           </h2>
           <p className="mt-3 text-[15px] leading-[1.65] text-teksti-300">
             {t.desc}
+            {series && ` ${t.latestSeries(series.series, series.totalParts)}`}
           </p>
         </div>
         <Link

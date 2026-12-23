@@ -7,7 +7,7 @@ const strings = {
     eyebrow: "Helsinki · opetus · tekoäly · automaatio",
     title: "Rakennan tekoälystä",
     titleKaikki: "Rakennan tekoälystä oikeita työkaluja, parempaa opetusta ja vähemmän klikkailua.",
-    lead: "Olen erityisopettaja ja koodari. Käytän tekoälyä töissä joka päivä: kurssien rakentamiseen, arvioinnin suunnitteluun, Wilma- ja itslearning-rutiineihin sekä omiin agentteihin, jotka tekevät oikeaa työtä taustalla.",
+    lead: "Olen erityisopettaja ja koodari. Käytän tekoälyä töissä joka päivä: kursseihin, arvioinnin suunnitteluun, Wilman ja itslearningin rutiineihin sekä omiin agentteihin.",
     cta1: "Kysy koulutuksesta",
     cta2: "Katso, mitä olen tehnyt",
     tags: [
@@ -16,7 +16,7 @@ const strings = {
       "Selainautomaatio",
       "Pedagoginen suunnittelu",
     ],
-    liveTitle: "Hermes-agentti · tuotannossa",
+    liveTitle: "Claus · Hermes-agentti",
     kohtaukset: [
       {
         otsikko: "oikeita työkaluja.",
@@ -42,6 +42,7 @@ const strings = {
         ],
       },
     ] as readonly Kohtaus[],
+    courseName: "Tekoälyn perusteet -kurssi",
     clausNext: "Seuraava repliikki",
     teacherAlt: "Piirretty opettajahahmo vilkuttaa",
     clausAlt: "Claus-rapu, Matin tekoälyavustaja",
@@ -56,11 +57,11 @@ const strings = {
     eyebrow: "Helsinki · teaching · AI · automation",
     title: "I turn AI into",
     titleKaikki: "I turn AI into real tools, better teaching and less clicking.",
-    lead: "I'm a special education teacher who codes. I use AI every day for course production, assessment design, Wilma and itslearning routines, and personal agents that do actual background work.",
+    lead: "I'm a special education teacher who codes. I use AI every day for courses, assessment design, Wilma and itslearning routines, and my own agents.",
     cta1: "Ask about training",
     cta2: "See what I've built",
     tags: ["AI training", "AI agents", "Browser automation", "Pedagogical design"],
-    liveTitle: "Hermes agent · in production",
+    liveTitle: "Claus · Hermes agent",
     kohtaukset: [
       {
         otsikko: "real tools.",
@@ -86,6 +87,7 @@ const strings = {
         ],
       },
     ] as readonly Kohtaus[],
+    courseName: "AI Fundamentals course",
     clausNext: "Next line",
     teacherAlt: "Cartoon teacher waving",
     clausAlt: "Claus the crab, Matti's AI assistant",
@@ -104,16 +106,16 @@ export default function Hero({ locale = "fi" }: { locale?: Locale }) {
   const t = strings[locale];
   const prefix = locale === "en" ? "/en" : "";
   return (
-    <section className="relative overflow-hidden px-5 pb-16 pt-16 md:px-10 md:pb-[72px] md:pt-24">
+    <section className="relative overflow-hidden px-5 pb-16 pt-8 md:px-10 md:pb-[72px] md:pt-24">
       <div
         aria-hidden
         className="pisteet pointer-events-none absolute inset-0 [mask-image:radial-gradient(70%_80%_at_30%_20%,#000,transparent_75%)]"
       />
       <HeroKohtaukset kohtaukset={t.kohtaukset}>
-        <div className="container-narrow relative grid items-center gap-10 md:grid-cols-11 md:gap-14">
+        <div className="container-narrow relative grid items-center gap-8 md:grid-cols-11 md:gap-14">
           <div className="min-w-0 md:col-span-6">
-            <p className="eyebrow fade-up fade-up-1">{t.eyebrow}</p>
-            <h1 className="fade-up fade-up-2 mt-[22px] font-display text-[clamp(34px,4.2vw,58px)] max-[359px]:text-[30px] leading-[1.12] tracking-[0.01em]">
+            <p className="eyebrow fade-up fade-up-1 max-md:!text-[10.5px] max-md:!tracking-[0.08em]">{t.eyebrow}</p>
+            <h1 className="fade-up fade-up-2 mt-4 md:mt-[22px] font-display text-[clamp(34px,4.2vw,58px)] max-[359px]:text-[30px] leading-[1.12] tracking-[0.01em]">
               {/* Ruudunlukija saa koko lauseen kerralla; vaihtuva rivi on vain näkeville. */}
               <span className="sr-only">{t.titleKaikki}</span>
               <span aria-hidden>
@@ -121,18 +123,18 @@ export default function Hero({ locale = "fi" }: { locale?: Locale }) {
                 <HeroOtsikko />
               </span>
             </h1>
-            <p className="fade-up fade-up-3 mt-[26px] max-w-[32em] text-lg leading-[1.7] text-teksti-200">
+            <p className="fade-up fade-up-3 mt-4 max-w-[32em] text-[16.5px] leading-[1.6] md:mt-[26px] md:text-lg md:leading-[1.7] text-teksti-200">
               {t.lead}
             </p>
-            <div className="fade-up fade-up-4 mt-9 flex flex-wrap gap-3.5">
-              <a href={`${prefix}/#koulutukset`} className="btn-primary">
+            <div className="fade-up fade-up-4 mt-6 flex flex-wrap gap-x-2.5 gap-y-3.5 md:mt-9 md:gap-3.5">
+              <a href={`${prefix}/#koulutukset`} className="btn-primary max-md:!px-3 max-md:!py-2.5 max-md:!text-[15px]">
                 {t.cta1}
               </a>
-              <a href={`${prefix}/#projektit`} className="btn-outline">
+              <a href={`${prefix}/#projektit`} className="btn-outline max-md:!px-3 max-md:!py-2.5 max-md:!text-[12.5px]">
                 {t.cta2}
               </a>
             </div>
-            <div className="fade-up fade-up-5 mt-11 flex flex-wrap gap-x-[22px] gap-y-2 text-sm text-teksti-400">
+            <div className="fade-up fade-up-5 mt-11 hidden md:flex flex-wrap gap-x-[22px] gap-y-2 text-sm text-teksti-400">
               {t.tags.map((tag) => (
                 <span key={tag}>· {tag}</span>
               ))}
@@ -187,7 +189,7 @@ export default function Hero({ locale = "fi" }: { locale?: Locale }) {
                 className="card card-hover-lift group block !p-4 md:!p-5"
                 style={{ ["--c" as string]: STAT_COLORS[i % STAT_COLORS.length] }}
               >
-                <span className="sr-only">Tekoälyn perusteet -kurssi</span>
+                <span className="sr-only">{t.courseName}</span>
                 {body}
               </a>
             ) : (

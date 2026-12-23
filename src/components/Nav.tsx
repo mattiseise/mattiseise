@@ -43,9 +43,9 @@ export default function Nav({
   const blogHref = `${prefix}/blog`;
   const items = [
     { href: `${prefix}/#osaaminen`, label: t.skills },
+    { href: `${prefix}/#videot`, label: t.videos },
     { href: `${prefix}/#koulutukset`, label: t.training },
     { href: `${prefix}/#projektit`, label: t.projects },
-    { href: `${prefix}/#videot`, label: t.videos },
     { href: blogHref, label: t.blog },
     { href: `${prefix}/#yhteys`, label: t.contact },
   ];
@@ -76,6 +76,12 @@ export default function Nav({
             {t.skills}
           </Link>
           <Link
+            href={`${prefix}/#videot`}
+            className="text-teksti-300 hover:text-syaani-400"
+          >
+            {t.videos}
+          </Link>
+          <Link
             href={`${prefix}/#koulutukset`}
             className="text-teksti-300 hover:text-syaani-400"
           >
@@ -90,12 +96,6 @@ export default function Nav({
             }
           >
             {t.projects}
-          </Link>
-          <Link
-            href={`${prefix}/#videot`}
-            className="text-teksti-300 hover:text-syaani-400"
-          >
-            {t.videos}
           </Link>
           <Link
             href={blogHref}
