@@ -12,6 +12,7 @@
     { "id": "apurit-muokkaaja", "nimi": "Opintosuunnitelman täyttäjä", "puhuja": "Täyttäjä", "kertoja": ["1"] },
     { "id": "apurit-tee-itse", "nimi": "Näin teet oman apurin", "kertoja": ["1"] },
     { "id": "apurit-kokeile", "nimi": "Kokeile itse", "kertoja": ["1"] },
-    { "id": "apurit-loppu", "nimi": "Loppu" }
+    { "id": "apurit-loppu", "nimi": "Loppu" },
+    { "id": "apurit-lopetus", "jatkaa": true }
   ]
 }

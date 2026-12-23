@@ -3,7 +3,9 @@
   "title": "Pedagoginen agenttiputki",
   "source": "sarjakuvaesitys-repo (mattiseise/sarjakuvaesitys), kansio studio/: tyokalut/kokoa.py dist/agenttiputki.mp4 ja kansikuva kohtaukset/kansi.js → dist/kansi.png",
   "build": "python3 scripts/julkaise-video.py <sarjakuvaesitys>/studio scripts/esitykset/agenttiputki.json",
+  "crf": 33,
   "luvut": [
+    { "id": "intro", "nimi": "Mitä videossa on?" },
     { "id": "avaus", "nimi": "Miksi yksi tekoäly ei riitä?", "kertoja": ["sekunneissa", "valmiilta", "ei-opeta"] },
     { "id": "sune", "nimi": "Sune, suunnittelija", "puhuja": "Sune", "kertoja": ["1"] },
     { "id": "rasmus", "nimi": "Rasmus, materiaalinrakentaja", "puhuja": "Rasmus", "kertoja": ["1"] },
@@ -20,6 +22,7 @@
     { "id": "tulokset", "nimi": "Käyttöönotto", "kertoja": ["1"] },
     { "id": "korjaus", "nimi": "Vanhan kurssin korjaus", "kertoja": ["1"], "valissa": { "1b": ["1", 2] } },
     { "id": "miksi", "nimi": "Miksi tämä kaikki?" },
-    { "id": "loppu", "nimi": "Loppu" }
+    { "id": "loppu", "nimi": "Loppu" },
+    { "id": "lopetus", "jatkaa": true }
   ]
 }

@@ -13,6 +13,7 @@
     { "id": "raivaajat-naytto-1", "nimi": "Näyttöprojekti: oma projektisivusto", "puhuja": "Näyttöprojekti", "kertoja": ["1"] },
     { "id": "raivaajat-naytto-2", "nimi": "Näyttöprojekti: seuranta ja arviointi", "puhuja": "Näyttöprojekti" },
     { "id": "raivaajat-rakenteessa", "nimi": "Tuki on rakenteessa", "kertoja": ["1"] },
-    { "id": "raivaajat-loppu", "nimi": "Loppu" }
+    { "id": "raivaajat-loppu", "nimi": "Loppu" },
+    { "id": "raivaajat-lopetus", "jatkaa": true }
   ]
 }

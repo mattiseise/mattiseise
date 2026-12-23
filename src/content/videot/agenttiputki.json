@@ -1,10 +1,21 @@
 {
-  "kesto": 672,
+  "kesto": 714,
   "luvut": [
+    {
+      "id": "intro",
+      "nimi": "Mitä videossa on?",
+      "alku": 0.0,
+      "puhe": [
+        {
+          "puhuja": "Claus",
+          "teksti": "Moikka, mä oon Claus, opettajan tekoälyapuri. Opettaja on rakentanut agenttiputken, jolla oppimateriaalin tekeminen on helpompaa. Ensin näytän, miten putki toimii. Sitten tavataan putken agentit yksi kerrallaan. Lopuksi korjataan vielä vanha kurssi. Agentit ovat rapuja. Olen kysynyt, miksi. Asia on käsittelyssä."
+        }
+      ]
+    },
     {
       "id": "avaus",
       "nimi": "Miksi yksi tekoäly ei riitä?",
-      "alku": 0.0,
+      "alku": 32.1,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -19,7 +30,7 @@
     {
       "id": "sune",
       "nimi": "Sune, suunnittelija",
-      "alku": 52.9,
+      "alku": 85.0,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -34,7 +45,7 @@
     {
       "id": "rasmus",
       "nimi": "Rasmus, materiaalinrakentaja",
-      "alku": 107.1,
+      "alku": 139.2,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -49,7 +60,7 @@
     {
       "id": "tarkastus",
       "nimi": "Tarkastushuone",
-      "alku": 148.7,
+      "alku": 180.8,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -64,7 +75,7 @@
     {
       "id": "viggo",
       "nimi": "Viggo, oikopolkujen testaaja",
-      "alku": 191.6,
+      "alku": 223.7,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -79,7 +90,7 @@
     {
       "id": "oskar",
       "nimi": "Oskar, tutkinnon perusteet",
-      "alku": 247.5,
+      "alku": 279.6,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -94,7 +105,7 @@
     {
       "id": "ingrid",
       "nimi": "Ingrid, oppimisen tuki",
-      "alku": 288.7,
+      "alku": 320.8,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -109,7 +120,7 @@
     {
       "id": "linnea",
       "nimi": "Linnea, pedagoginen portti",
-      "alku": 334.5,
+      "alku": 366.6,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -124,7 +135,7 @@
     {
       "id": "wilhelm",
       "nimi": "Wilhelm, auditoija",
-      "alku": 381.8,
+      "alku": 413.9,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -139,7 +150,7 @@
     {
       "id": "korjauskierros",
       "nimi": "Korjauskierros",
-      "alku": 425.2,
+      "alku": 457.3,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -154,7 +165,7 @@
     {
       "id": "alfred",
       "nimi": "Alfred, viimeistelijä",
-      "alku": 469.7,
+      "alku": 501.8,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -169,7 +180,7 @@
     {
       "id": "borje",
       "nimi": "Börje, kielenhuoltaja",
-      "alku": 506.9,
+      "alku": 539.0,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -184,7 +195,7 @@
     {
       "id": "esikatselu",
       "nimi": "Lopputarkistus",
-      "alku": 545.1,
+      "alku": 577.2,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -199,7 +210,7 @@
     {
       "id": "tulokset",
       "nimi": "Käyttöönotto",
-      "alku": 584.4,
+      "alku": 616.5,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -210,7 +221,7 @@
     {
       "id": "korjaus",
       "nimi": "Vanhan kurssin korjaus",
-      "alku": 597.8,
+      "alku": 629.9,
       "puhe": [
         {
           "puhuja": "Kertoja",
@@ -233,7 +244,7 @@
     {
       "id": "miksi",
       "nimi": "Miksi tämä kaikki?",
-      "alku": 629.8,
+      "alku": 661.9,
       "puhe": [
         {
           "puhuja": "Claus",
@@ -244,7 +255,7 @@
     {
       "id": "loppu",
       "nimi": "Loppu",
-      "alku": 662.0,
+      "alku": 694.1,
       "puhe": [
         {
           "puhuja": "Claus",

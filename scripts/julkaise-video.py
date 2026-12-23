@@ -36,6 +36,10 @@ def main():
         sys.exit(f"Luvut eivät täsmää: videossa {[k for k, _ in kestot]}, asetuksissa {list(nimet)}")
     luvut, alku = [], 0.0
     for tunnus, kesto in kestot:
+        # "jatkaa": true = puheeton jatko (lopetusanimaatio), joka kuuluu edelliseen lukuun eikä saa omaa riviä
+        if nimet[tunnus].get("jatkaa"):
+            alku += float(kesto)
+            continue
         puhe = json.loads((studio / "tekstit" / f"{tunnus}.fi.json").read_text(encoding="utf-8"))["puhe"]
         kertoja = set(nimet[tunnus].get("kertoja", []))
         puhuja, rivit = nimet[tunnus].get("puhuja", "Claus"), []
@@ -59,12 +63,12 @@ def main():
         aja("ffmpeg", "-v", "error", "-y", "-i", dist / f"{slug}.mp4", "-map", "0:v", "-map", "0:a",
             "-vf", "scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=tv:out_range=tv,"
                    "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709",
-            "-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-crf", "32", "-maxrate", "3500k",
+            "-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-crf", str(asetus.get("crf", 32)), "-maxrate", "3500k",
             "-bufsize", "7000k", "-g", "150", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
             "-movflags", "+faststart", "-map_metadata", "-1", ulos / f"{slug}.mp4")
     video = ulos / f"{slug}.mp4"
     if video.stat().st_size > KOKO_RAJA:
-        sys.exit(f"Video on liian suuri GitHubiin: {video.stat().st_size / 1048576:.1f} Mt (raja 100 Mt)")
+        sys.exit(f"Video on liian suuri GitHubiin: {video.stat().st_size / 1048576:.1f} Mt (raja 100 Mt). Nosta asetuksen crf-arvoa yhdellä.")
     kesto = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)]))
 
     kansi = dist / asetus.get("kansi", "kansi.png")

@@ -22,8 +22,8 @@ export const VIDEOS: readonly Video[] = [
   {
     slug: "agenttiputki",
     href: "/esitykset/agenttiputki",
-    minutes: 11,
-    chapters: 17,
+    minutes: 12,
+    chapters: 18,
     cast: ["sune", "rasmus", "linnea"],
     color: "#60a5fa",
     fi: {
