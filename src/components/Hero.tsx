@@ -21,24 +21,24 @@ const strings = {
       {
         otsikko: "oikeita työkaluja.",
         repliikit: [
-          { kuka: "claus", teksti: "Hei! Olen Claus, Matin tekoälyapuri." },
-          { kuka: "claus", teksti: "Vahdin matkavarauksia, kun\u00a0Matti nukkuu." },
-          { kuka: "matti", teksti: "Kuulin kyllä." },
+          { kuka: "claus", teksti: "Hei, olen Claus! Teimme yöllä treenisovellusta." },
+          { kuka: "claus", teksti: "Folke suunnitteli, Claude koodasi, minä testasin." },
+          { kuka: "matti", teksti: "Minä nukuin." },
         ],
       },
       {
         otsikko: "parempaa opetusta.",
         repliikit: [
-          { kuka: "matti", teksti: "Rakennan kursseja tekoälyn avulla. Opetan itse." },
-          { kuka: "claus", teksti: "Matti hoitaa puheen. Minä hoidan rutiinit." },
+          { kuka: "matti", teksti: "27 oppituntia. Agentit tekivät, minä hyväksyin." },
+          { kuka: "claus", teksti: "Tarkastimme jokaisen ennen kuin Matti näki sen." },
         ],
       },
       {
         otsikko: "vähemmän klikkailua.",
         repliikit: [
-          { kuka: "claus", teksti: "Kokoan aamulla Matin päivän asiat valmiiksi." },
-          { kuka: "claus", teksti: "Mikä rutiini vie sinulta eniten aikaa?" },
-          { kuka: "matti", teksti: "Kerro meille. Siitä\u00a0on\u00a0hyvä aloittaa.", linkki: "Kerro meille." },
+          { kuka: "claus", teksti: "Folke etsi sähköpostista kuitit ja laski kulut." },
+          { kuka: "claus", teksti: "Minkä työn sinä antaisit tiimille?" },
+          { kuka: "matti", teksti: "Kerro meille. Rakennetaan se\u00a0yhdessä.", linkki: "Kerro meille." },
         ],
       },
     ] as readonly Kohtaus[],
@@ -68,24 +68,24 @@ const strings = {
       {
         otsikko: "real tools.",
         repliikit: [
-          { kuka: "claus", teksti: "Hi! I'm Claus, Matti's AI assistant." },
-          { kuka: "claus", teksti: "I watch travel bookings while Matti sleeps." },
-          { kuka: "matti", teksti: "I heard that." },
+          { kuka: "claus", teksti: "Hi, I'm Claus! We coded a workout app overnight." },
+          { kuka: "claus", teksti: "Folke planned it, Claude coded it, I tested it." },
+          { kuka: "matti", teksti: "I slept." },
         ],
       },
       {
         otsikko: "better teaching.",
         repliikit: [
-          { kuka: "matti", teksti: "I build courses with AI. I\u00a0do the teaching myself." },
-          { kuka: "claus", teksti: "Matti does the talking. I do the routine work." },
+          { kuka: "matti", teksti: "27 lessons. Agents built them, I\u00a0approved them." },
+          { kuka: "claus", teksti: "We checked every one before Matti saw it." },
         ],
       },
       {
         otsikko: "less clicking.",
         repliikit: [
-          { kuka: "claus", teksti: "I get Matti's day sorted every morning." },
-          { kuka: "claus", teksti: "Which routine task takes most of your time?" },
-          { kuka: "matti", teksti: "Tell us. That's a good place to start.", linkki: "Tell us." },
+          { kuka: "claus", teksti: "Folke found the receipts and added up the costs." },
+          { kuka: "claus", teksti: "What job would you give the team?" },
+          { kuka: "matti", teksti: "Tell us. Let's build it together.", linkki: "Tell us." },
         ],
       },
     ] as readonly Kohtaus[],
