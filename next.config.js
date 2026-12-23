@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Blogikoodi katsoo levyltä, onko kuva olemassa, joten Next pakkaisi koko public-kansion
+  // palvelinfunktioon. Videoiden kanssa paketti ylittää 250 Mt:n rajan ja julkaisu epäonnistuu.
+  // Videot tarjoillaan staattisina tiedostoina, joten funktio ei tarvitse niitä.
+  outputFileTracingExcludes: {
+    '*': ['public/**/*.mp4'],
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
   },
