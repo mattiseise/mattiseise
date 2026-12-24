@@ -11,11 +11,11 @@ import { KuvaClaude, KuvaClaudeKortti, KuvaCodex, KuvaCodexLupa, KuvaDotJaCodex,
  * Kun paketti vaihtuu, päivitä tiedosto kansiossa public/lataukset ja alla olevat tiedot (sha256sum, koko).
  */
 const PAKETTI = {
-  tiedosto: "opetusputki-2026-12-24-3.zip",
+  tiedosto: "opetusputki-2026-12-24-4.zip",
   paiva: "24.12.2026",
-  koko: "761 kt",
+  koko: "763 kt",
   tiedostoja: 171,
-  sha256: "1ccce108954052e1262a5f4d537b9acc085bbb882f52e03ded44c00337f09b98",
+  sha256: "555d140fa8c42fb4a564fd8be57adf7971f584fccf07639efe83922b5195f852",
 };
 const LATAUS = `/lataukset/${PAKETTI.tiedosto}`;
 const title = "Kokeile opetusputkea";
@@ -63,13 +63,13 @@ const agentit = [
 const esikatselut = [
   {
     src: "/ohjekuvat/esikatselu-aloitussivu.webp",
-    alt: "Esikatselun aloitussivu: neljän vaiheen ohje, version tila Hyväksyttävissä sekä napit opiskelijan näkymään ja opettajan esikatseluun.",
-    teksti: "Aloitussivu index.html neuvoo, mitä teet seuraavaksi. Se kertoo myös, mistä tiedostosta mikäkin sivu on tehty.",
+    alt: "Esikatselun aloitussivu: version tila Hyväksyttävissä, isot linkit opiskelijan ja opettajan sivuihin sekä kolmen vaiheen ohje.",
+    teksti: "Aloitussivulta index.html avaat opiskelijan ja opettajan sivut. Se neuvoo myös, mitä teet seuraavaksi ja mitä sinun pitää tarkistaa.",
   },
   {
     src: "/ohjekuvat/esikatselu-opettaja.webp",
-    alt: "Opettajan esikatselu: vasemmalla valikko oppitunneista ja sivuista, oikealla itseopiskelusivu Hyvä tiketti.",
-    teksti: "Opettajan esikatselu. Valitset sivun vasemmalta. Opiskelijan näkymä on samanlainen, mutta siinä ei ole opettajan sivuja.",
+    alt: "Opettajan sivut: vasemmalla valikko oppitunnin sivuista, oikealla itseopiskelusivu Kalasteluviestin tunnistaminen.",
+    teksti: "Opettajan sivut. Valitset sivun vasemmalta ja vaihdat opiskelijan sivuihin ylhäältä.",
   },
 ];
 
@@ -379,7 +379,7 @@ export default function Page() {
           <h2 className={h2}>Tältä valmis esikatselu näyttää</h2>
           <p className={leipa}>
             Agentit kirjoittavat materiaalin .md-tiedostoiksi. Putki tekee niistä selaimessa luettavat sivut itse, joten sinun
-            ei tarvitse muuntaa mitään. Esikatselu on sama Claudella ja Codexilla. Kuvissa on putken testikurssi.
+            ei tarvitse muuntaa mitään. Esikatselu on sama Claudella ja Codexilla. Kuvissa on putkella tehty 30 minuutin näytetunti.
           </p>
           <div className="mt-8 grid gap-10 md:grid-cols-2">
             {esikatselut.map((k) => (
