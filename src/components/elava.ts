@@ -2,7 +2,7 @@
 
 import { useEffect, type RefObject } from "react";
 
-/** Vain yksi kuva liikkuu kerrallaan: uusi pysäyttää edellisen. */
+/** Vain yksi kuva liikkuu kerrallaan: uusi pysäyttää edellisen. Alatunnisteen rivi (rinnalla) ei pysäytä muita eikä pysähdy niiden takia. */
 let pysaytaEdellinen: (() => void) | null = null;
 
 export type Kaynnistys =
@@ -15,7 +15,7 @@ export type Kaynnistys =
  * Käynnistää ja pysäyttää kuvan liikkeen. Kortti on lähin linkki kuvan ympärillä.
  * Jos kävijä on vähentänyt liikettä, mikään ei käynnisty.
  */
-export function useElava(ref: RefObject<HTMLElement | null>, kaynnistys: Kaynnistys, aloita: () => void, lopeta: () => void) {
+export function useElava(ref: RefObject<HTMLElement | null>, kaynnistys: Kaynnistys, aloita: () => void, lopeta: () => void, rinnalla = false) {
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -28,8 +28,10 @@ export function useElava(ref: RefObject<HTMLElement | null>, kaynnistys: Kaynnis
     };
     const liiku = () => {
       if (kay) return;
-      pysaytaEdellinen?.();
-      pysaytaEdellinen = seis;
+      if (!rinnalla) {
+        pysaytaEdellinen?.();
+        pysaytaEdellinen = seis;
+      }
       kay = true;
       aloita();
     };
@@ -54,5 +56,5 @@ export function useElava(ref: RefObject<HTMLElement | null>, kaynnistys: Kaynnis
       o.disconnect();
       seis();
     };
-  }, [ref, kaynnistys, aloita, lopeta]);
+  }, [ref, kaynnistys, aloita, lopeta, rinnalla]);
 }
