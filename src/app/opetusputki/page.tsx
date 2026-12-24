@@ -60,16 +60,18 @@ const agentit = [
   { nimi: "Börje", tehtava: "Huoltaa kielen muuttamatta merkitystä.", kaytossa: true },
 ];
 
-const esikatselut = [
+const esimerkit = [
   {
-    src: "/ohjekuvat/esikatselu-aloitussivu.webp",
-    alt: "Esikatselun aloitussivu: version tila Hyväksyttävissä, isot linkit opiskelijan ja opettajan sivuihin sekä kolmen vaiheen ohje.",
-    teksti: "Aloitussivulta index.html avaat opiskelijan ja opettajan sivut. Se neuvoo myös, mitä teet seuraavaksi ja mitä sinun pitää tarkistaa.",
+    href: "/esimerkit/kalasteluviesti/opiskelija.html",
+    src: "/ohjekuvat/esimerkki-opiskelija.webp",
+    nimi: "Avaa opiskelijan sivut",
+    teksti: "Itseopiskelu, tehtävä ja sanasto niin kuin opiskelija ne näkee.",
   },
   {
-    src: "/ohjekuvat/esikatselu-opettaja.webp",
-    alt: "Opettajan sivut: vasemmalla valikko oppitunnin sivuista, oikealla itseopiskelusivu Kalasteluviestin tunnistaminen.",
-    teksti: "Opettajan sivut. Valitset sivun vasemmalta ja vaihdat opiskelijan sivuihin ylhäältä.",
+    href: "/esimerkit/kalasteluviesti/opettaja.html#lesson-01-opettajan-materiaali",
+    src: "/ohjekuvat/esimerkki-opettaja.webp",
+    nimi: "Avaa opettajan sivut",
+    teksti: "Tuntikortti, tuntisuunnitelma, mallivastaukset ja se, mitä kannattaa kokeilla ennen tuntia.",
   },
 ];
 
@@ -144,6 +146,9 @@ export default function Page() {
               Lataa opetusputki
             </a>
             <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[16px]">
+              <a href="#esimerkki" className={linkki}>
+                Katso valmis oppitunti
+              </a>
               <a href="#claude" className={linkki}>
                 Ohje Claudelle
               </a>
@@ -165,6 +170,32 @@ export default function Page() {
               Katso ensin 12 minuutin video putkesta
             </span>
           </a>
+        </div>
+      </section>
+
+      <section id="esimerkki" className="section-pad scroll-mt-28 !pt-0">
+        <div className="container-narrow">
+          <h2 className={h2}>Katso valmis oppitunti</h2>
+          <p className={leipa}>
+            Tällaista materiaalia putki tekee. Kalasteluviestin tunnistaminen on 45 minuutin oppitunti ammatillisen
+            koulutuksen ensimmäisen vuoden opiskelijoille. Voit lukea sen kokonaan selaimessa. Sinun ei tarvitse ladata eikä
+            asentaa mitään.
+          </p>
+          <div className="mt-8 grid gap-10 md:grid-cols-2">
+            {esimerkit.map((k) => (
+              <a key={k.href} href={k.href} className="group block min-w-0">
+                {/* eslint-disable-next-line @next/next/no-img-element -- staattinen kuvakaappaus public-kansiosta */}
+                <img src={k.src} width={2200} height={1516} alt="" loading="lazy" className="ruutu-sm block h-auto w-full" />
+                <span className="mt-5 block text-[18px] font-bold text-syaani-400 group-hover:text-syaani-300">{k.nimi} →</span>
+                <span className="mt-1 block text-[16px] leading-[1.6] text-teksti-200">{k.teksti}</span>
+              </a>
+            ))}
+          </div>
+          <p className="mt-8 max-w-[46em] text-[15px] leading-[1.6] text-teksti-300">
+            Tunnin suunnittelivat, kirjoittivat ja tarkastivat Sune, Rasmus, Linnea, Wilhelm ja Börje. Viggo, Oskar ja Ingrid
+            eivät ole tarkastaneet sitä, eikä sitä ole pidetty opiskelijoille. Kun teet oman oppitunnin, putki tekee siitä
+            samanlaiset sivut koneellesi, ja hyväksyt ne ennen käyttöä.
+          </p>
         </div>
       </section>
 
@@ -376,25 +407,6 @@ export default function Page() {
               <KopioitavaPyynto teksti={aloituspyynto} />
               <KuvaCodexLupa />
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-pad bg-yo-800">
-        <div className="container-narrow">
-          <h2 className={h2}>Tältä valmis esikatselu näyttää</h2>
-          <p className={leipa}>
-            Agentit kirjoittavat materiaalin .md-tiedostoiksi. Putki tekee niistä selaimessa luettavat sivut itse, joten sinun
-            ei tarvitse muuntaa mitään. Esikatselu on sama Claudella ja Codexilla. Kuvissa on putkella tehty 30 minuutin näytetunti.
-          </p>
-          <div className="mt-8 grid gap-10 md:grid-cols-2">
-            {esikatselut.map((k) => (
-              <figure key={k.src}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- staattinen kuvakaappaus public-kansiosta */}
-                <img src={k.src} width={2200} height={1516} alt={k.alt} loading="lazy" className="ruutu-sm block h-auto w-full" />
-                <figcaption className="mt-4 text-[16px] leading-[1.6] text-teksti-200">{k.teksti}</figcaption>
-              </figure>
-            ))}
           </div>
         </div>
       </section>
