@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import KopioitavaPyynto from "@/components/KopioitavaPyynto";
+import { KuvaClaude, KuvaClaudeKortti, KuvaCodex, KuvaCodexLupa, KuvaDotJaCodex, KuvaDotTietokone } from "@/components/OhjeKuvat";
 
 /**
  * Opetusputken lataussivu. Osoite jaetaan suoraan: sivu ei ole valikossa eikä sivukartassa, ja hakukoneilta se on estetty.
@@ -44,6 +45,19 @@ const vaiheet = [
   { nimi: "Päätös", kuka: "Sinä", teksti: "Avaat esikatselun selaimessa ja hyväksyt materiaalin tai pyydät muutoksen." },
 ];
 
+const esikatselut = [
+  {
+    src: "/ohjekuvat/esikatselu-aloitussivu.webp",
+    alt: "Esikatselun aloitussivu: version tila on hyväksyttävissä, ja sivulla on linkit opettajan esikatseluun ja opiskelijan näkymään.",
+    teksti: "Aloitussivu index.html. Näet version tilan ja avaat siitä opettajan esikatselun tai opiskelijan näkymän.",
+  },
+  {
+    src: "/ohjekuvat/esikatselu-opiskelija.webp",
+    alt: "Opiskelijan näkymä: oppitunnin Hyvä tiketti otsikko ja laatikko Tämän oppitunnin jälkeen osaat.",
+    teksti: "Opiskelijan näkymä. Siinä ei ole opettajan materiaaleja eikä vastauksia.",
+  },
+];
+
 const tarkistuspyynto = `Tarkista tämän kansion tietoturva ennen kuin otan sen käyttöön. Älä aja mitään kansion skriptejä.
 Lue kaikki Python-, JavaScript- ja JSON-tiedostot sekä agenttien ohjeet. Kerro:
 1. mitä komentoja skriptit ja pluginin koukut ajavat
@@ -69,6 +83,18 @@ Aihe: Excelin SUMMA-funktio ja rivisumma
 Kohderyhmä: ammatillisen perustutkinnon ensimmäisen vuoden opiskelijat, Excel ei ole tuttu
 Aika: 45 minuuttia
 Opiskelijan pitää osata: laskea sarakkeen ja rivin summa SUMMA-funktiolla ja tarkistaa tulos`;
+
+const codexinKayttoonotto = `Ota opetusputki käyttöön koneellani. Putki on purettu tähän kansioon: KIRJOITA TÄHÄN KANSION POLKU
+
+Jos olet Dot, aloita tästä Codex-tehtävä tällä tietokoneella ja anna sille koko tämä pyyntö.
+
+1. Lue kansiosta AGENTS.md ja docs/yllapitajan-kayttoonotto.md. Claude Codea ja sen pluginia koskevat kohdat voit ohittaa. Kansio on zipistä purettu kopio, joten Gitiä ei tarvita.
+2. Aja scripts/kayttoonotto.py --tarkista ja asenna puuttuvat Python-paketit. Kysy ennen asennusta.
+3. Tarkista komennot codex --version ja codex login status. Jos Codexin komentorivityökalu puuttuu, asenna se ohjeella https://github.com/openai/codex. Kysy ennen asennusta. Jos en ole kirjautunut, neuvo minut kirjautumaan komennolla codex login.
+4. Kysy minulta oppilaitokseni nimi ja mihin haluan työkansion. Tee työkansio skriptillä scripts/kayttoonotto.py ja valitsimilla --koti ja --ei-git-asetusta.
+5. Lisää työkansion AGENTS.md-tiedostoon ohje, että esikatselu rakennetaan aina valitsimella --organisaatio ja oppilaitokseni nimellä.
+6. Kokeile, että agentit käynnistyvät: aja aja_agentti.py roolilla sune ja tehtävällä "Vastaa vain sana valmis". Tee koe väliaikaisessa kansiossa. Komento käynnistää uuden Codexin ja tarvitsee verkon, joten pyydä minulta lupa ajaa se hiekkalaatikon ulkopuolella. Älä vaihda oikeuksia pysyvästi.
+7. Kerro lopuksi, mikä onnistui, mikä ei ja minkä kansion avaan Codexissa.`;
 
 const dotinSuunnitelma = `Toimi liitteen sune.md mukaan ja tee suunnitelma yhdestä oppitunnista. Muut liitteet ovat Sunen lähteitä.
 
@@ -118,7 +144,7 @@ export default function Page() {
                 Ohje Claudelle
               </a>
               <a href="#dot" className={linkki}>
-                Ohje ChatGPT Dotille
+                Ohje ChatGPT:lle
               </a>
             </p>
             <p className="mt-5 text-[15px] leading-[1.6] text-teksti-300">
@@ -217,6 +243,7 @@ export default function Page() {
                 </li>
                 <li>Liitä alla oleva pyyntö. Claude näyttää, mitä se aikoo muuttaa koneellasi.</li>
               </ol>
+              <KuvaClaude />
               <KopioitavaPyynto teksti={claudenKayttoonotto} />
             </div>
             <div className="min-w-0">
@@ -225,12 +252,14 @@ export default function Page() {
                 <li>Sulje Claude ja käynnistä se uudelleen. Avaa Code-välilehdellä työkansio, jonka Claude teki.</li>
                 <li>Aloita uusi keskustelu ja vaihda alla olevaan pyyntöön omat tietosi.</li>
                 <li>
-                  Kun näet kortin tarkastuksesta, klikkaa sitä ja valitse <strong>New session</strong>. Älä kirjoita uuteen
-                  keskusteluun mitään, vaan palaa omaasi. Kortteja voi tulla useita.
+                  Kun näet kortin tarkastuksesta, valitse <strong>Start session</strong> tai{" "}
+                  <strong>New session</strong>. Älä kirjoita uuteen keskusteluun mitään, vaan palaa omaasi. Kortteja voi
+                  tulla useita.
                 </li>
                 <li>Avaa lopuksi saamasi index.html selaimessa. Vastaa ”Hyväksyn version v1” tai kerro, mitä muutetaan.</li>
               </ol>
               <KopioitavaPyynto teksti={aloituspyynto} />
+              <KuvaClaudeKortti />
             </div>
           </div>
         </div>
@@ -238,56 +267,153 @@ export default function Page() {
 
       <section id="dot" className="section-pad scroll-mt-6">
         <div className="container-narrow">
-          <h2 className={h2}>Ohje 2: näin käytät ChatGPT Dotilla</h2>
+          <h2 className={h2}>Ohje 2: asenna Dotilla, käytä Codexilla</h2>
           <p className={leipa}>
-            Dotilla teet oppitunnin vaihe kerrallaan keskustelussa. Et tarvitse Pythonia. Tarvitset{" "}
-            <a href="https://help.openai.com/en/articles/20001530-getting-started-with-your-dot" className={linkki}>
-              Dotin
-            </a>
-            , jonka luot ChatGPT:n työpöytäsovelluksessa tai tietokoneen selaimessa.
+            Codex on ChatGPT-sovelluksen osa, joka tekee työtä koneesi kansioissa. Siinä ajat koko putken. Dot on
+            ChatGPT:n apuri, joka voi hoitaa asennuksen puolestasi. Et tarvitse aiempaa kokemusta kummastakaan.
           </p>
-          <div className="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+          <p className={leipa}>
+            Tarvitset maksullisen ChatGPT-tilauksen, ChatGPT:n työpöytäsovelluksen ja{" "}
+            <a href="https://www.python.org/downloads/" className={linkki}>
+              Pythonin
+            </a>{" "}
+            (3.9 tai uudempi). Tätä reittiä ei ole vielä kokeiltu alusta loppuun, joten varaudu siihen, että jokin kohta
+            vaatii säätöä.
+          </p>
+          <div className="max-w-[760px]">
+            <KuvaDotJaCodex />
+          </div>
+          <div className="mt-12 grid gap-x-12 gap-y-12 lg:grid-cols-2">
             <div className="min-w-0">
-              <h3 className={h3}>Ensin suunnitelma</h3>
+              <h3 className={h3}>Asennus Dotilla kerran</h3>
               <ol className={lista}>
                 <li>
-                  Pura zip ja avaa kansio <code className={koodi}>opetusputki/skills/material-pipeline</code>.
+                  Pura zip pysyvään paikkaan, esimerkiksi Tiedostot-kansioon. Kopioi kansion{" "}
+                  <code className={koodi}>opetusputki</code> polku: napsauta kansiota Windowsissa hiiren oikealla ja valitse
+                  Kopioi polkuna. Macissa pidä lisäksi Optio-näppäintä pohjassa.
                 </li>
                 <li>
-                  Liitä Dotille plusmerkistä neljä tiedostoa: <code className={koodi}>personas/sune.md</code>,{" "}
-                  <code className={koodi}>references/laaturima.md</code>,{" "}
-                  <code className={koodi}>references/tehtavasarjat.md</code> ja{" "}
-                  <code className={koodi}>references/ai-suomi-tarkistuslista.md</code>.
+                  Asenna{" "}
+                  <a href="https://learn.chatgpt.com/docs/quickstart" className={linkki}>
+                    ChatGPT:n työpöytäsovellus
+                  </a>{" "}
+                  ja kirjaudu. Jos sinulla ei ole Dotia,{" "}
+                  <a href="https://help.openai.com/en/articles/20001530-getting-started-with-your-dot" className={linkki}>
+                    luo se
+                  </a>
+                  .
                 </li>
-                <li>Lähetä niiden mukana tämä pyyntö omilla tiedoillasi.</li>
+                <li>
+                  Avaa Dotin profiili. Valitse kohdassa <strong>Computers</strong> oman koneesi vierestä{" "}
+                  <strong>Allow</strong> ja sitten <strong>Allow access</strong>. Pidä sovellus auki.
+                </li>
+                <li>Lähetä Dotille alla oleva pyyntö. Vaihda siihen puretun kansion polku.</li>
+                <li>
+                  Dot aloittaa Codex-tehtävän, joka näkyy sivupalkissa. Avaa se, vastaa kysymyksiin ja hyväksy asennukset.
+                  Kirjautuminen avautuu selaimeen.
+                </li>
               </ol>
-              <KopioitavaPyynto teksti={dotinSuunnitelma} />
+              <KuvaDotTietokone />
+              <KopioitavaPyynto teksti={codexinKayttoonotto} />
+              <h4 className="mt-8 text-[18px] font-bold text-teksti-50">Jos Dot ei löydä konettasi</h4>
+              <p className={leipa}>
+                Dotia ei tarvita asennukseen. Avaa purettu kansio <code className={koodi}>opetusputki</code> itse Codexissa
+                ja liitä sama pyyntö sinne. Kansio avataan samalla tavalla kuin
+                työkansio kohdassa ”Oppitunnin tekeminen Codexilla”.
+              </p>
             </div>
             <div className="min-w-0">
-              <h3 className={h3}>Sitten materiaali</h3>
+              <h3 className={h3}>Oppitunnin tekeminen Codexilla</h3>
               <ol className={lista}>
-                <li>Lue suunnitelma ja pyydä siihen muutokset.</li>
                 <li>
-                  Liitä <code className={koodi}>personas/rasmus.md</code> ja{" "}
-                  <code className={koodi}>references/golden-sample-teaching.md</code> ja lähetä tämä pyyntö.
+                  Avaa ChatGPT-sovellus ja valitse vasemman yläkulman valikosta <strong>Codex</strong>.
+                </li>
+                <li>
+                  Paina <strong>Projects</strong>-kohdan plusmerkkiä, valitse <strong>Use an existing folder</strong> ja avaa{" "}
+                  <strong>työkansio</strong>, jonka asennus teki. Älä avaa kansiota{" "}
+                  <code className={koodi}>opetusputki</code>.
+                </li>
+                <li>
+                  Valitse kirjoituskentän alta <strong>Ask for approval</strong>. Silloin Codex kysyy sinulta luvan.
+                </li>
+                <li>Aloita uusi keskustelu ja liitä pyyntö omilla tiedoillasi.</li>
+                <li>
+                  Codex pyytää luvan aina, kun se käynnistää uuden agentin. Hyväksy, jos komennossa lukee{" "}
+                  <code className={koodi}>aja_agentti.py</code>. Agentti tarvitsee verkkoyhteyden, joten se ei toimi ilman
+                  lupaa. Jos et tunnista komentoa, kysy Codexilta, mitä se tekee.
+                </li>
+                <li>
+                  Avaa lopuksi saamasi index.html selaimessa. Vastaa ”Hyväksyn version v1” tai kerro, mitä muutetaan.
                 </li>
               </ol>
-              <KopioitavaPyynto teksti={dotinMateriaali} />
-              <h3 className={`${h3} mt-10`}>Mitä Dotilla jää puuttumaan</h3>
-              <p className={leipa}>
-                Samassa keskustelussa Dot ei voi tarkastaa omaa työtään riippumattomasti. Erilliset tarkastajat ja selaimessa
-                avattava esikatselu jäävät pois, joten tarkasta materiaali itse.
-              </p>
-              <p className={leipa}>
-                Koko putki toimii ChatGPT-tilillä vain Codexissa. Sitä reittiä ei ole vielä kokeiltu alusta loppuun. Ohje on
-                paketin README-tiedostossa.
-              </p>
+              <KuvaCodex />
+              <KopioitavaPyynto teksti={aloituspyynto} />
+              <KuvaCodexLupa />
             </div>
+          </div>
+          <details className="card mt-14 !p-0">
+            <summary className="cursor-pointer px-6 py-5 text-[18px] font-bold text-teksti-50 hover:text-syaani-300">
+              Kokeile ilman asennusta pelkässä Dotissa
+            </summary>
+            <div className="border-t border-teksti-50/10 px-6 pb-8">
+              <p className={leipa}>Näin saat suunnitelman ja materiaalin keskusteluun. Et tarvitse Codexia etkä Pythonia.</p>
+            <div className="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+              <div className="min-w-0">
+                <h3 className={h3}>Ensin suunnitelma</h3>
+                <ol className={lista}>
+                  <li>
+                    Pura zip ja avaa kansio <code className={koodi}>opetusputki/skills/material-pipeline</code>.
+                  </li>
+                  <li>
+                    Liitä Dotille plusmerkistä neljä tiedostoa: <code className={koodi}>personas/sune.md</code>,{" "}
+                    <code className={koodi}>references/laaturima.md</code>,{" "}
+                    <code className={koodi}>references/tehtavasarjat.md</code> ja{" "}
+                    <code className={koodi}>references/ai-suomi-tarkistuslista.md</code>.
+                  </li>
+                  <li>Lähetä niiden mukana tämä pyyntö omilla tiedoillasi.</li>
+                </ol>
+                <KopioitavaPyynto teksti={dotinSuunnitelma} />
+              </div>
+              <div className="min-w-0">
+                <h3 className={h3}>Sitten materiaali</h3>
+                <ol className={lista}>
+                  <li>Lue suunnitelma ja pyydä siihen muutokset.</li>
+                  <li>
+                    Liitä <code className={koodi}>personas/rasmus.md</code> ja{" "}
+                    <code className={koodi}>references/golden-sample-teaching.md</code> ja lähetä tämä pyyntö.
+                  </li>
+                </ol>
+                <KopioitavaPyynto teksti={dotinMateriaali} />
+                <p className={leipa}>
+                  Samassa keskustelussa Dot ei voi tarkastaa omaa työtään riippumattomasti. Erilliset tarkastajat ja selaimessa
+                  avattava esikatselu jäävät pois, joten tarkasta materiaali itse.
+                </p>
+              </div>
+            </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section className="section-pad bg-yo-800">
+        <div className="container-narrow">
+          <h2 className={h2}>Tältä valmis esikatselu näyttää</h2>
+          <p className={leipa}>
+            Koko putki tekee saman esikatselun Claudella ja Codexilla. Kuvissa on putken testikurssi, ei oikea oppitunti.
+          </p>
+          <div className="mt-8 grid gap-10 md:grid-cols-2">
+            {esikatselut.map((k) => (
+              <figure key={k.src}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- staattinen kuvakaappaus public-kansiosta */}
+                <img src={k.src} width={1800} height={1240} alt={k.alt} loading="lazy" className="ruutu-sm block h-auto w-full" />
+                <figcaption className="mt-4 text-[16px] leading-[1.6] text-teksti-200">{k.teksti}</figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="px-5 pb-20 md:px-10">
+      <section className="px-5 py-20 md:px-10">
         <div className="container-narrow">
           <div className="card-glow flex flex-wrap items-center justify-between gap-7 p-8">
             <p className="max-w-[34em] text-[17px] leading-[1.65] text-teksti-200">
