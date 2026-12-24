@@ -39,8 +39,12 @@ export default function ElavaHahmo({
   const ref = useRef<HTMLSpanElement>(null);
   const kangas = useRef<HTMLCanvasElement>(null);
   const [liikkuu, setLiikkuu] = useState(false);
-  /** Kangas peittää paikallaan olevan kuvan vasta, kun videon ensimmäinen ruutu on piirretty. */
   const [piirretty, setPiirretty] = useState(false);
+  /**
+   * Kangas peittää paikallaan olevan kuvan vasta, kun videon ensimmäinen ruutu on piirretty. Kuva tulee takaisin heti,
+   * kun liike loppuu: viimeinen piirto voi osua vielä pysäytyksen jälkeen, joten pelkkä piirretty-tieto ei riitä.
+   */
+  const kangasNakyy = liikkuu && piirretty;
   const kerran = useRef(false);
   const aloita = useCallback(() => {
     if (kaynnistys === "nakyvissa" && kerran.current && !toistuu) return;
@@ -50,7 +54,6 @@ export default function ElavaHahmo({
   const lopeta = useCallback(() => {
     if (kuva === "kirje") return; // Kirje nousee kerran ja jää näkyviin.
     setLiikkuu(false);
-    setPiirretty(false);
   }, [kuva]);
   useElava(ref, kaynnistys, aloita, lopeta, toistuu);
 
@@ -77,9 +80,17 @@ export default function ElavaHahmo({
     };
     ruutu = requestAnimationFrame(piirra);
     video.addEventListener("ended", lopeta);
+    // Jos näytönohjain katkeaa kesken liikkeen, kangas tyhjenee. Silloin näytetään taas paikallaan oleva kuva.
+    const katkesi = () => {
+      cancelAnimationFrame(ruutu);
+      setPiirretty(false);
+    };
+    k.addEventListener("webglcontextlost", katkesi);
     video.play().catch(() => {}); // Jos selain estää toiston, hahmo pysyy paikallaan.
     return () => {
       cancelAnimationFrame(ruutu);
+      setPiirretty(false);
+      k.removeEventListener("webglcontextlost", katkesi);
       video.removeEventListener("ended", lopeta);
       video.pause();
       video.removeAttribute("src");
@@ -97,9 +108,9 @@ export default function ElavaHahmo({
         width={w}
         height={h}
         loading="lazy"
-        className={`h-full w-full ${piirretty ? "opacity-0" : ""}`}
+        className={`h-full w-full ${kangasNakyy ? "opacity-0" : ""}`}
       />
-      {liikkuu && <canvas ref={kangas} aria-hidden width={w} height={h} className={`absolute inset-0 h-full w-full ${piirretty ? "" : "opacity-0"}`} />}
+      {liikkuu && <canvas ref={kangas} aria-hidden width={w} height={h} className={`absolute inset-0 h-full w-full ${kangasNakyy ? "" : "opacity-0"}`} />}
     </span>
   );
 }
