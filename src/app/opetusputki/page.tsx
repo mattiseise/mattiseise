@@ -194,6 +194,12 @@ export default function Page() {
           </ul>
           <h3 className={`${h3} mt-12`}>Mitä kannattaa tietää ennen kokeilua</h3>
           <ul className="mt-3 flex max-w-[46em] list-disc flex-col gap-2.5 pl-6 text-[17px] leading-[1.65] text-teksti-200 marker:text-syaani-400">
+            <li>
+              <strong className="text-teksti-50">Varmin tapa aloittaa on Claude Macilla.</strong> Putkella on tehty oikea
+              oppitunti sillä.
+            </li>
+            <li>Windowsia ei ole vielä kokeiltu alusta loppuun.</li>
+            <li>ChatGPT-reittiä (ohje 2) ei ole vielä kokeiltu alusta loppuun.</li>
             <li>Putki on luonnos. Lue materiaali itse, ennen kuin annat sen opiskelijoille.</li>
             <li>Koko putkelta yksi oppitunti vie noin puolitoista tuntia, ja se kysyy sinulta välillä jotain.</li>
             <li>Agentit toimivat omalla Claude- tai ChatGPT-tililläsi ja kuluttavat sen käyttörajaa.</li>
