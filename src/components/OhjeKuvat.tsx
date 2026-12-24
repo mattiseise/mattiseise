@@ -132,7 +132,7 @@ export function KuvaCodex() {
                 Tee opetusmateriaali.
               </span>
               <span className="mt-2 block">
-                Aihe: …<br />
+                Kurssi ja aihe: …<br />
                 Kohderyhmä: …
               </span>
             </div>
@@ -211,7 +211,7 @@ export function KuvaClaudeKortti() {
         <div className={kentta}>
           <p className="text-[15px] font-extrabold">Kierroksen 1 tarkastus</p>
           <div className={`${rivi} mt-3`}>
-            <Nro n={3} />
+            <Nro n={4} />
             <Nappi vahva>Start session</Nappi>
             <Nappi>Do it here</Nappi>
           </div>

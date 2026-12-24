@@ -9,11 +9,11 @@ import { KuvaClaude, KuvaClaudeKortti, KuvaCodex, KuvaCodexLupa, KuvaDotJaCodex,
  * Kun paketti vaihtuu, päivitä tiedosto kansiossa public/lataukset ja alla olevat tiedot (sha256sum, koko).
  */
 const PAKETTI = {
-  tiedosto: "opetusputki-2026-12-24-2.zip",
+  tiedosto: "opetusputki-2026-12-24-3.zip",
   paiva: "24.12.2026",
-  koko: "731 kt",
-  tiedostoja: 168,
-  sha256: "92c935af0182799f60b60d2e9aac9d503a4ee050389a54db2268090a9f7b254e",
+  koko: "761 kt",
+  tiedostoja: 171,
+  sha256: "1ccce108954052e1262a5f4d537b9acc085bbb882f52e03ded44c00337f09b98",
 };
 const LATAUS = `/lataukset/${PAKETTI.tiedosto}`;
 const title = "Kokeile opetusputkea";
@@ -40,12 +40,12 @@ export const metadata: Metadata = {
 const vaiheet = [
   { nimi: "Suunnittelu", kuka: "Sune", teksti: "Kerrot aiheen, kohderyhmän, ajan ja mitä opiskelijan pitää osata. Sune tekee niistä suunnitelman." },
   { nimi: "Kirjoitus", kuka: "Rasmus", teksti: "Rasmus kirjoittaa itseopiskelun, tehtävät, sanaston ja opettajan aineiston." },
-  { nimi: "Tarkastus", kuka: "Viggo, Linnea ja Wilhelm", teksti: "Viggo yrittää ratkaista tehtävät pelkällä kielimallilla. Linnea ja Wilhelm hyväksyvät työn tai palauttavat sen korjattavaksi." },
+  { nimi: "Tarkastus", kuka: "Viggo, Oskar, Ingrid, Linnea ja Wilhelm", teksti: "Viggo, Oskar ja Ingrid etsivät puutteita. Linnea ja Wilhelm hyväksyvät työn tai palauttavat sen korjattavaksi." },
   { nimi: "Viimeistely", kuka: "Alfred ja Börje", teksti: "Alfred kokoaa paketit opiskelijalle ja opettajalle. Börje huoltaa kielen." },
   { nimi: "Päätös", kuka: "Sinä", teksti: "Avaat esikatselun selaimessa ja hyväksyt materiaalin tai pyydät muutoksen." },
 ];
 
-/** Kun agentti otetaan käyttöön paketissa, vaihda sen kaytossa-arvo. */
+/** kaytossa: false tarkoittaa kokeilua, joka toimii vain Claudella. */
 const agentit = [
   { nimi: "Sune", tehtava: "Suunnittelee tavoitteet, laajuuden ja oppitunnin kulun.", kaytossa: true },
   { nimi: "Rasmus", tehtava: "Kirjoittaa opiskelijan ja opettajan materiaalin. Tekee myös korjaukset.", kaytossa: true },
@@ -81,7 +81,7 @@ Anna jokaisesta löydöksestä tiedosto ja rivi.`;
 
 const claudenKayttoonotto = `Ota tämän kansion opetusputki käyttöön koneellani. Noudata ohjetta docs/yllapitajan-kayttoonotto.md. Tämä kansio on zipistä purettu kopio, joten Gitiä ei tarvita.
 
-1. Aja scripts/kayttoonotto.py --tarkista ja asenna puuttuvat Python-paketit. Kysy ennen asennusta.
+1. Aja scripts/kayttoonotto.py --tarkista ja asenna puuttuvat Python-paketit, myös jsonschema 4.18 tai uudempi. Kysy ennen asennusta.
 2. Kysy minulta oppilaitokseni nimi ja mihin haluan työkansion. Tee työkansio skriptillä.
 3. Lisää työkansion CLAUDE.md-tiedostoon ohje, että esikatselu rakennetaan aina valitsimella --organisaatio ja oppilaitokseni nimellä.
 4. Lisää samalla kertaa käyttäjäasetuksiini (~/.claude/settings.json) kaksi kohtaa ja säilytä muu sisältö:
@@ -92,7 +92,7 @@ const claudenKayttoonotto = `Ota tämän kansion opetusputki käyttöön koneell
 
 const aloituspyynto = `Tee opetusmateriaali.
 
-Aihe: Excelin SUMMA-funktio ja rivisumma
+Kurssi ja aihe: Excelin SUMMA-funktio ja rivisumma
 Kohderyhmä: ammatillisen perustutkinnon ensimmäisen vuoden opiskelijat, Excel ei ole tuttu
 Aika: 45 minuuttia
 Opiskelijan pitää osata: laskea sarakkeen ja rivin summa SUMMA-funktiolla ja tarkistaa tulos`;
@@ -180,18 +180,20 @@ export default function Page() {
           </ol>
           <h3 className={`${h3} mt-12`}>Paketin yhdeksän agenttia</h3>
           <p className={leipa}>
-            Kaikki yhdeksän ovat zipissä, ja asennus vie ne sekä Claudeen että Codexiin. Et liitä niitä yksitellen.
+            Kaikki yhdeksän ovat zipissä, eikä niitä tarvitse liittää yksitellen. Oskar ja Ingrid toimivat vain
+            Claude-sovelluksen Code-välilehdellä. He ovat tarkastaneet yhden oikean oppitunnin Macilla, mutta Windowsia ei ole
+            vielä kokeiltu. Jos he eivät ole mukana, näet sen esikatselussa avoimena kohtana.
           </p>
           <ul className="mt-5 max-w-[860px] border-t border-teksti-50/20">
             {agentit.map((a) => (
               <li
                 key={a.nimi}
-                className="grid gap-x-6 border-b border-teksti-50/20 py-3 text-[16px] leading-[1.6] text-teksti-200 sm:grid-cols-[110px_minmax(0,1fr)_150px]"
+                className="grid gap-x-6 border-b border-teksti-50/20 py-3 text-[16px] leading-[1.6] text-teksti-200 sm:grid-cols-[110px_minmax(0,1fr)_210px]"
               >
                 <strong className="text-teksti-50">{a.nimi}</strong>
                 <span>{a.tehtava}</span>
                 <span className={a.kaytossa ? "font-bold text-lime" : "font-bold text-keltainen"}>
-                  {a.kaytossa ? "Käytössä" : "Ei vielä käytössä"}
+                  {a.kaytossa ? "Käytössä" : "Kokeilussa, vain Claudella"}
                 </span>
               </li>
             ))}
@@ -270,6 +272,10 @@ export default function Page() {
               <ol className={lista}>
                 <li>Sulje Claude ja käynnistä se uudelleen. Avaa Code-välilehdellä työkansio, jonka Claude teki.</li>
                 <li>Aloita uusi keskustelu ja vaihda alla olevaan pyyntöön omat tietosi.</li>
+                <li>
+                  Vastaa aloituskysymyksiin: ryhmän tuen tarve, opintosuunnitelma, tutkinnon osa ja henkilötiedot. Älä kirjoita
+                  opiskelijoiden nimiä.
+                </li>
                 <li>
                   Kun näet kortin tarkastuksesta, valitse <strong>Start session</strong> tai{" "}
                   <strong>New session</strong>. Älä kirjoita uuteen keskusteluun mitään, vaan palaa omaasi. Kortteja voi
@@ -355,7 +361,7 @@ export default function Page() {
                 <li>
                   Valitse kirjoituskentän alta <strong>Ask for approval</strong>. Silloin Codex kysyy sinulta luvan.
                 </li>
-                <li>Aloita uusi keskustelu ja liitä pyyntö omilla tiedoillasi.</li>
+                <li>Aloita uusi keskustelu ja liitä pyyntö omilla tiedoillasi. Vastaa kysymyksiin tuen tarpeesta ja opintosuunnitelmasta.</li>
                 <li>
                   Codex pyytää luvan aina, kun se käynnistää uuden agentin. Hyväksy, jos komennossa lukee{" "}
                   <code className={koodi}>aja_agentti.py</code>. Agentti tarvitsee verkkoyhteyden, joten se ei toimi ilman
