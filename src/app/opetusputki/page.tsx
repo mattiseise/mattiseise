@@ -9,11 +9,11 @@ import { KuvaClaude, KuvaClaudeKortti, KuvaCodex, KuvaCodexLupa, KuvaDotJaCodex,
  * Kun paketti vaihtuu, päivitä tiedosto kansiossa public/lataukset ja alla olevat tiedot (sha256sum, koko).
  */
 const PAKETTI = {
-  tiedosto: "opetusputki-2026-12-24.zip",
+  tiedosto: "opetusputki-2026-12-24-2.zip",
   paiva: "24.12.2026",
-  koko: "706 kt",
-  tiedostoja: 164,
-  sha256: "b4c95d6b6a4422bfba675979d301f11a094765d65c0ab7d748cc2444ccd5c31f",
+  koko: "731 kt",
+  tiedostoja: 168,
+  sha256: "92c935af0182799f60b60d2e9aac9d503a4ee050389a54db2268090a9f7b254e",
 };
 const LATAUS = `/lataukset/${PAKETTI.tiedosto}`;
 const title = "Kokeile opetusputkea";
@@ -45,16 +45,29 @@ const vaiheet = [
   { nimi: "Päätös", kuka: "Sinä", teksti: "Avaat esikatselun selaimessa ja hyväksyt materiaalin tai pyydät muutoksen." },
 ];
 
+/** Kun agentti otetaan käyttöön paketissa, vaihda sen kaytossa-arvo. */
+const agentit = [
+  { nimi: "Sune", tehtava: "Suunnittelee tavoitteet, laajuuden ja oppitunnin kulun.", kaytossa: true },
+  { nimi: "Rasmus", tehtava: "Kirjoittaa opiskelijan ja opettajan materiaalin. Tekee myös korjaukset.", kaytossa: true },
+  { nimi: "Viggo", tehtava: "Kokeilee, voiko tehtävän ohittaa pelkällä tekoälyllä.", kaytossa: true },
+  { nimi: "Oskar", tehtava: "Vertaa materiaalia tutkinnon perusteisiin.", kaytossa: false },
+  { nimi: "Ingrid", tehtava: "Etsii oppimisen esteitä, joita tavoite ei vaadi.", kaytossa: false },
+  { nimi: "Linnea", tehtava: "Päättää, opettaako materiaali sen, mitä lupaa.", kaytossa: true },
+  { nimi: "Wilhelm", tehtava: "Tekee viimeisen auditoinnin ennen paketointia.", kaytossa: true },
+  { nimi: "Alfred", tehtava: "Kokoaa opiskelijan ja opettajan paketit.", kaytossa: true },
+  { nimi: "Börje", tehtava: "Huoltaa kielen muuttamatta merkitystä.", kaytossa: true },
+];
+
 const esikatselut = [
   {
     src: "/ohjekuvat/esikatselu-aloitussivu.webp",
-    alt: "Esikatselun aloitussivu: version tila on hyväksyttävissä, ja sivulla on linkit opettajan esikatseluun ja opiskelijan näkymään.",
-    teksti: "Aloitussivu index.html. Näet version tilan ja avaat siitä opettajan esikatselun tai opiskelijan näkymän.",
+    alt: "Esikatselun aloitussivu: neljän vaiheen ohje, version tila Hyväksyttävissä sekä napit opiskelijan näkymään ja opettajan esikatseluun.",
+    teksti: "Aloitussivu index.html neuvoo, mitä teet seuraavaksi. Se kertoo myös, mistä tiedostosta mikäkin sivu on tehty.",
   },
   {
-    src: "/ohjekuvat/esikatselu-opiskelija.webp",
-    alt: "Opiskelijan näkymä: oppitunnin Hyvä tiketti otsikko ja laatikko Tämän oppitunnin jälkeen osaat.",
-    teksti: "Opiskelijan näkymä. Siinä ei ole opettajan materiaaleja eikä vastauksia.",
+    src: "/ohjekuvat/esikatselu-opettaja.webp",
+    alt: "Opettajan esikatselu: vasemmalla valikko oppitunneista ja sivuista, oikealla itseopiskelusivu Hyvä tiketti.",
+    teksti: "Opettajan esikatselu. Valitset sivun vasemmalta. Opiskelijan näkymä on samanlainen, mutta siinä ei ole opettajan sivuja.",
   },
 ];
 
@@ -95,17 +108,6 @@ Jos olet Dot, aloita tästä Codex-tehtävä tällä tietokoneella ja anna sille
 5. Lisää työkansion AGENTS.md-tiedostoon ohje, että esikatselu rakennetaan aina valitsimella --organisaatio ja oppilaitokseni nimellä.
 6. Kokeile, että agentit käynnistyvät: aja aja_agentti.py roolilla sune ja tehtävällä "Vastaa vain sana valmis". Tee koe väliaikaisessa kansiossa. Komento käynnistää uuden Codexin ja tarvitsee verkon, joten pyydä minulta lupa ajaa se hiekkalaatikon ulkopuolella. Älä vaihda oikeuksia pysyvästi.
 7. Kerro lopuksi, mikä onnistui, mikä ei ja minkä kansion avaan Codexissa.`;
-
-const dotinSuunnitelma = `Toimi liitteen sune.md mukaan ja tee suunnitelma yhdestä oppitunnista. Muut liitteet ovat Sunen lähteitä.
-
-Aihe: Excelin SUMMA-funktio ja rivisumma
-Kohderyhmä: ammatillisen perustutkinnon ensimmäisen vuoden opiskelijat, Excel ei ole tuttu
-Aika: 45 minuuttia
-Opiskelijan pitää osata: laskea sarakkeen ja rivin summa SUMMA-funktiolla ja tarkistaa tulos
-
-Tee vain suunnitelma, älä vielä materiaalia. Vastaa tässä keskustelussa. Ohita kohdat, jotka vaativat putken skriptejä tai muita tiedostoja, ja kerro lopuksi, mitä ohitit. Kysy, jos jokin olennainen tieto puuttuu. Odota sitten hyväksyntääni. Älä lähetä tai julkaise mitään.`;
-
-const dotinMateriaali = `Hyväksyn suunnitelman. Toimi nyt liitteen rasmus.md mukaan ja kirjoita siitä opiskelijan materiaali, tehtävät, sanasto ja opettajan materiaali. Noudata muita liitteitä. Kerro lopuksi, mitä ohjeen kohtia et voinut tehdä.`;
 
 function Koodi({ children }: { children: string }) {
   return (
@@ -166,7 +168,7 @@ export default function Page() {
 
       <section className="section-pad bg-yo-800">
         <div className="container-narrow">
-          <h2 className={h2}>Neljästä tiedosta oppitunniksi</h2>
+          <h2 className={h2}>Näin oppitunti syntyy</h2>
           <ol className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-5">
             {vaiheet.map((v) => (
               <li key={v.nimi} className="border-t-[3px] border-ruutu pt-4">
@@ -176,11 +178,28 @@ export default function Page() {
               </li>
             ))}
           </ol>
+          <h3 className={`${h3} mt-12`}>Paketin yhdeksän agenttia</h3>
+          <p className={leipa}>
+            Kaikki yhdeksän ovat zipissä, ja asennus vie ne sekä Claudeen että Codexiin. Et liitä niitä yksitellen.
+          </p>
+          <ul className="mt-5 max-w-[860px] border-t border-teksti-50/20">
+            {agentit.map((a) => (
+              <li
+                key={a.nimi}
+                className="grid gap-x-6 border-b border-teksti-50/20 py-3 text-[16px] leading-[1.6] text-teksti-200 sm:grid-cols-[110px_minmax(0,1fr)_150px]"
+              >
+                <strong className="text-teksti-50">{a.nimi}</strong>
+                <span>{a.tehtava}</span>
+                <span className={a.kaytossa ? "font-bold text-lime" : "font-bold text-keltainen"}>
+                  {a.kaytossa ? "Käytössä" : "Ei vielä käytössä"}
+                </span>
+              </li>
+            ))}
+          </ul>
           <h3 className={`${h3} mt-12`}>Mitä kannattaa tietää ennen kokeilua</h3>
           <ul className="mt-3 flex max-w-[46em] list-disc flex-col gap-2.5 pl-6 text-[17px] leading-[1.65] text-teksti-200 marker:text-syaani-400">
             <li>Putki on luonnos. Lue materiaali itse, ennen kuin annat sen opiskelijoille.</li>
             <li>Koko putkelta yksi oppitunti vie noin puolitoista tuntia, ja se kysyy sinulta välillä jotain.</li>
-            <li>Videolla näkyvät tarkastajat Oskar ja Ingrid eivät ole vielä käytössä tässä versiossa.</li>
             <li>Agentit toimivat omalla Claude- tai ChatGPT-tililläsi ja kuluttavat sen käyttörajaa.</li>
           </ul>
         </div>
@@ -191,8 +210,8 @@ export default function Page() {
           <div className="min-w-0">
             <h2 className={h2}>Tarkista paketti ennen käyttöä</h2>
             <p className={leipa}>
-              Paketissa on {PAKETTI.tiedostoja} tiedostoa: ohjeita, Python-skriptejä, malleja ja testejä. Kaikki on luettavaa
-              tekstiä, eikä mukana ole valmiiksi käännettyjä ohjelmia. Mikään ei käynnisty, kun lataat tai purat zipin.
+              Paketissa on {PAKETTI.tiedostoja} tiedostoa: ohjeita, Python-skriptejä, malleja ja testejä. Yhtä fonttia
+              lukuun ottamatta kaikki on luettavaa tekstiä, eikä mukana ole valmiiksi käännettyjä ohjelmia. Mikään ei käynnisty, kun lataat tai purat zipin.
             </p>
             <h3 className={`${h3} mt-8`}>Mitä skriptit tekevät</h3>
             <ul className="mt-3 flex list-disc flex-col gap-2.5 pl-6 text-[17px] leading-[1.65] text-teksti-200 marker:text-syaani-400">
@@ -351,47 +370,6 @@ export default function Page() {
               <KuvaCodexLupa />
             </div>
           </div>
-          <details className="card mt-14 !p-0">
-            <summary className="cursor-pointer px-6 py-5 text-[18px] font-bold text-teksti-50 hover:text-syaani-300">
-              Kokeile ilman asennusta pelkässä Dotissa
-            </summary>
-            <div className="border-t border-teksti-50/10 px-6 pb-8">
-              <p className={leipa}>Näin saat suunnitelman ja materiaalin keskusteluun. Et tarvitse Codexia etkä Pythonia.</p>
-            <div className="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-2">
-              <div className="min-w-0">
-                <h3 className={h3}>Ensin suunnitelma</h3>
-                <ol className={lista}>
-                  <li>
-                    Pura zip ja avaa kansio <code className={koodi}>opetusputki/skills/material-pipeline</code>.
-                  </li>
-                  <li>
-                    Liitä Dotille plusmerkistä neljä tiedostoa: <code className={koodi}>personas/sune.md</code>,{" "}
-                    <code className={koodi}>references/laaturima.md</code>,{" "}
-                    <code className={koodi}>references/tehtavasarjat.md</code> ja{" "}
-                    <code className={koodi}>references/ai-suomi-tarkistuslista.md</code>.
-                  </li>
-                  <li>Lähetä niiden mukana tämä pyyntö omilla tiedoillasi.</li>
-                </ol>
-                <KopioitavaPyynto teksti={dotinSuunnitelma} />
-              </div>
-              <div className="min-w-0">
-                <h3 className={h3}>Sitten materiaali</h3>
-                <ol className={lista}>
-                  <li>Lue suunnitelma ja pyydä siihen muutokset.</li>
-                  <li>
-                    Liitä <code className={koodi}>personas/rasmus.md</code> ja{" "}
-                    <code className={koodi}>references/golden-sample-teaching.md</code> ja lähetä tämä pyyntö.
-                  </li>
-                </ol>
-                <KopioitavaPyynto teksti={dotinMateriaali} />
-                <p className={leipa}>
-                  Samassa keskustelussa Dot ei voi tarkastaa omaa työtään riippumattomasti. Erilliset tarkastajat ja selaimessa
-                  avattava esikatselu jäävät pois, joten tarkasta materiaali itse.
-                </p>
-              </div>
-            </div>
-            </div>
-          </details>
         </div>
       </section>
 
@@ -399,13 +377,14 @@ export default function Page() {
         <div className="container-narrow">
           <h2 className={h2}>Tältä valmis esikatselu näyttää</h2>
           <p className={leipa}>
-            Koko putki tekee saman esikatselun Claudella ja Codexilla. Kuvissa on putken testikurssi, ei oikea oppitunti.
+            Agentit kirjoittavat materiaalin .md-tiedostoiksi. Putki tekee niistä selaimessa luettavat sivut itse, joten sinun
+            ei tarvitse muuntaa mitään. Esikatselu on sama Claudella ja Codexilla. Kuvissa on putken testikurssi.
           </p>
           <div className="mt-8 grid gap-10 md:grid-cols-2">
             {esikatselut.map((k) => (
               <figure key={k.src}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- staattinen kuvakaappaus public-kansiosta */}
-                <img src={k.src} width={1800} height={1240} alt={k.alt} loading="lazy" className="ruutu-sm block h-auto w-full" />
+                <img src={k.src} width={2200} height={1516} alt={k.alt} loading="lazy" className="ruutu-sm block h-auto w-full" />
                 <figcaption className="mt-4 text-[16px] leading-[1.6] text-teksti-200">{k.teksti}</figcaption>
               </figure>
             ))}
