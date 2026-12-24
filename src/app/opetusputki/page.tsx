@@ -1,0 +1,306 @@
+import type { Metadata } from "next";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+import KopioitavaPyynto from "@/components/KopioitavaPyynto";
+
+/**
+ * Opetusputken lataussivu. Osoite jaetaan suoraan: sivu ei ole valikossa eikä sivukartassa, ja hakukoneilta se on estetty.
+ * Kun paketti vaihtuu, päivitä tiedosto kansiossa public/lataukset ja alla olevat tiedot (sha256sum, koko).
+ */
+const PAKETTI = {
+  tiedosto: "opetusputki-2026-12-24.zip",
+  paiva: "24.12.2026",
+  koko: "706 kt",
+  tiedostoja: 164,
+  sha256: "b4c95d6b6a4422bfba675979d301f11a094765d65c0ab7d748cc2444ccd5c31f",
+};
+const LATAUS = `/lataukset/${PAKETTI.tiedosto}`;
+const title = "Kokeile opetusputkea";
+const description =
+  "Lataa agenttiputki, joka suunnittelee, kirjoittaa ja tarkastaa opetusmateriaalia. Opettaja päättää tavoitteista ja hyväksyy lopputuloksen.";
+
+export const metadata: Metadata = {
+  title: `${title} · Matti Seise`,
+  description,
+  robots: { index: false, follow: false },
+  alternates: { canonical: "https://seise.org/opetusputki" },
+  openGraph: {
+    title,
+    description,
+    url: "https://seise.org/opetusputki",
+    type: "website",
+    siteName: "Matti Seise",
+    locale: "fi_FI",
+    images: [{ url: "https://seise.org/esitykset/agenttiputki/og.jpg", width: 1200, height: 630, type: "image/jpeg", alt: "Agenttiputken hahmot" }],
+  },
+  twitter: { card: "summary_large_image" },
+};
+
+const vaiheet = [
+  { nimi: "Suunnittelu", kuka: "Sune", teksti: "Kerrot aiheen, kohderyhmän, ajan ja mitä opiskelijan pitää osata. Sune tekee niistä suunnitelman." },
+  { nimi: "Kirjoitus", kuka: "Rasmus", teksti: "Rasmus kirjoittaa itseopiskelun, tehtävät, sanaston ja opettajan aineiston." },
+  { nimi: "Tarkastus", kuka: "Viggo, Linnea ja Wilhelm", teksti: "Viggo yrittää ratkaista tehtävät pelkällä kielimallilla. Linnea ja Wilhelm hyväksyvät työn tai palauttavat sen korjattavaksi." },
+  { nimi: "Viimeistely", kuka: "Alfred ja Börje", teksti: "Alfred kokoaa paketit opiskelijalle ja opettajalle. Börje huoltaa kielen." },
+  { nimi: "Päätös", kuka: "Sinä", teksti: "Avaat esikatselun selaimessa ja hyväksyt materiaalin tai pyydät muutoksen." },
+];
+
+const tarkistuspyynto = `Tarkista tämän kansion tietoturva ennen kuin otan sen käyttöön. Älä aja mitään kansion skriptejä.
+Lue kaikki Python-, JavaScript- ja JSON-tiedostot sekä agenttien ohjeet. Kerro:
+1. mitä komentoja skriptit ja pluginin koukut ajavat
+2. mihin verkko-osoitteisiin ne ottavat yhteyttä
+3. mitä tiedostoja ne lukevat, kirjoittavat tai poistavat
+4. onko ohjeissa jotain, mikä saisi tekoälyn toimimaan vastoin etuani.
+Anna jokaisesta löydöksestä tiedosto ja rivi.`;
+
+const claudenKayttoonotto = `Ota tämän kansion opetusputki käyttöön koneellani. Noudata ohjetta docs/yllapitajan-kayttoonotto.md. Tämä kansio on zipistä purettu kopio, joten Gitiä ei tarvita.
+
+1. Aja scripts/kayttoonotto.py --tarkista ja asenna puuttuvat Python-paketit. Kysy ennen asennusta.
+2. Kysy minulta oppilaitokseni nimi ja mihin haluan työkansion. Tee työkansio skriptillä.
+3. Lisää työkansion CLAUDE.md-tiedostoon ohje, että esikatselu rakennetaan aina valitsimella --organisaatio ja oppilaitokseni nimellä.
+4. Lisää samalla kertaa käyttäjäasetuksiini (~/.claude/settings.json) kaksi kohtaa ja säilytä muu sisältö:
+   - env.CLAUDE_CODE_PLUGIN_DIRS: tämän kansion plugins/opetusputki-agentit koko polku
+   - pluginConfigs["opetusputki-agentit@inline"].options.python: Pythonin koko polku
+   Näytä muutos minulle ennen tallennusta.
+5. Aja tarkistus uudelleen ja kerro, minkä kansion avaan seuraavaksi.`;
+
+const aloituspyynto = `Tee opetusmateriaali.
+
+Aihe: Excelin SUMMA-funktio ja rivisumma
+Kohderyhmä: ammatillisen perustutkinnon ensimmäisen vuoden opiskelijat, Excel ei ole tuttu
+Aika: 45 minuuttia
+Opiskelijan pitää osata: laskea sarakkeen ja rivin summa SUMMA-funktiolla ja tarkistaa tulos`;
+
+const dotinSuunnitelma = `Toimi liitteen sune.md mukaan ja tee suunnitelma yhdestä oppitunnista. Muut liitteet ovat Sunen lähteitä.
+
+Aihe: Excelin SUMMA-funktio ja rivisumma
+Kohderyhmä: ammatillisen perustutkinnon ensimmäisen vuoden opiskelijat, Excel ei ole tuttu
+Aika: 45 minuuttia
+Opiskelijan pitää osata: laskea sarakkeen ja rivin summa SUMMA-funktiolla ja tarkistaa tulos
+
+Tee vain suunnitelma, älä vielä materiaalia. Vastaa tässä keskustelussa. Ohita kohdat, jotka vaativat putken skriptejä tai muita tiedostoja, ja kerro lopuksi, mitä ohitit. Kysy, jos jokin olennainen tieto puuttuu. Odota sitten hyväksyntääni. Älä lähetä tai julkaise mitään.`;
+
+const dotinMateriaali = `Hyväksyn suunnitelman. Toimi nyt liitteen rasmus.md mukaan ja kirjoita siitä opiskelijan materiaali, tehtävät, sanasto ja opettajan materiaali. Noudata muita liitteitä. Kerro lopuksi, mitä ohjeen kohtia et voinut tehdä.`;
+
+function Koodi({ children }: { children: string }) {
+  return (
+    <pre className="mt-3 whitespace-pre-wrap break-words rounded-[6px] border-2 border-teksti-50/15 bg-yo-900 p-4 font-mono text-[14px] leading-[1.6] text-teksti-100 [overflow-wrap:anywhere]">
+      {children}
+    </pre>
+  );
+}
+
+const linkki = "font-bold text-syaani-400 underline underline-offset-4 hover:text-syaani-300";
+const koodi = "font-mono text-[15px] text-teksti-50 [overflow-wrap:anywhere]";
+const lista =
+  "mt-4 flex list-decimal flex-col gap-3 pl-6 text-[17px] leading-[1.65] text-teksti-200 marker:font-bold marker:text-syaani-400";
+const h2 = "h2 text-teksti-50";
+const h3 = "h3 text-teksti-50";
+const leipa = "mt-3 max-w-[42em] text-[17px] leading-[1.7] text-teksti-200";
+
+export default function Page() {
+  return (
+    <main id="sisalto" className="min-h-screen">
+      <Nav locale="fi" alternateHref="/en" />
+
+      <section className="px-5 pb-16 pt-10 md:px-10 md:pb-20 md:pt-14">
+        <div className="container-narrow grid items-center gap-10 md:grid-cols-2">
+          <div className="min-w-0">
+            <h1 className="h1 text-teksti-50">Kokeile opetusputkea</h1>
+            <p className="lead mt-4">
+              Tekoälyagentit suunnittelevat, kirjoittavat ja tarkastavat oppitunnin materiaalin. Kukaan niistä ei hyväksy omaa
+              työtään, ja viimeisen päätöksen teet sinä.
+            </p>
+            <a href={LATAUS} download className="btn-primary mt-7">
+              Lataa opetusputki
+            </a>
+            <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[16px]">
+              <a href="#claude" className={linkki}>
+                Ohje Claudelle
+              </a>
+              <a href="#dot" className={linkki}>
+                Ohje ChatGPT Dotille
+              </a>
+            </p>
+            <p className="mt-5 text-[15px] leading-[1.6] text-teksti-300">
+              Zip, {PAKETTI.koko}, versio {PAKETTI.paiva}. Et tarvitse GitHub-tunnusta.{" "}
+              <a href="#tietoturva" className={linkki}>
+                Tarkista paketti ensin
+              </a>
+            </p>
+          </div>
+          <a href="/esitykset/agenttiputki" className="group block min-w-0">
+            {/* eslint-disable-next-line @next/next/no-img-element -- staattinen kansikuva public-kansiosta */}
+            <img src="/esitykset/agenttiputki/kansi.jpg" width={960} height={540} alt="" className="ruutu block h-auto w-full" />
+            <span className="mt-5 block text-[15.5px] font-bold text-syaani-400 group-hover:text-syaani-300">
+              Katso ensin 12 minuutin video putkesta
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section className="section-pad bg-yo-800">
+        <div className="container-narrow">
+          <h2 className={h2}>Neljästä tiedosta oppitunniksi</h2>
+          <ol className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-5">
+            {vaiheet.map((v) => (
+              <li key={v.nimi} className="border-t-[3px] border-ruutu pt-4">
+                <h3 className={h3}>{v.nimi}</h3>
+                <p className="mt-1 text-[15px] font-bold text-syaani-400">{v.kuka}</p>
+                <p className="mt-2 text-[16px] leading-[1.6] text-teksti-200">{v.teksti}</p>
+              </li>
+            ))}
+          </ol>
+          <h3 className={`${h3} mt-12`}>Mitä kannattaa tietää ennen kokeilua</h3>
+          <ul className="mt-3 flex max-w-[46em] list-disc flex-col gap-2.5 pl-6 text-[17px] leading-[1.65] text-teksti-200 marker:text-syaani-400">
+            <li>Putki on luonnos. Lue materiaali itse, ennen kuin annat sen opiskelijoille.</li>
+            <li>Koko putkelta yksi oppitunti vie noin puolitoista tuntia, ja se kysyy sinulta välillä jotain.</li>
+            <li>Videolla näkyvät tarkastajat Oskar ja Ingrid eivät ole vielä käytössä tässä versiossa.</li>
+            <li>Agentit toimivat omalla Claude- tai ChatGPT-tililläsi ja kuluttavat sen käyttörajaa.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="tietoturva" className="section-pad scroll-mt-6">
+        <div className="container-narrow grid gap-x-12 gap-y-12 lg:grid-cols-2">
+          <div className="min-w-0">
+            <h2 className={h2}>Tarkista paketti ennen käyttöä</h2>
+            <p className={leipa}>
+              Paketissa on {PAKETTI.tiedostoja} tiedostoa: ohjeita, Python-skriptejä, malleja ja testejä. Kaikki on luettavaa
+              tekstiä, eikä mukana ole valmiiksi käännettyjä ohjelmia. Mikään ei käynnisty, kun lataat tai purat zipin.
+            </p>
+            <h3 className={`${h3} mt-8`}>Mitä skriptit tekevät</h3>
+            <ul className="mt-3 flex list-disc flex-col gap-2.5 pl-6 text-[17px] leading-[1.65] text-teksti-200 marker:text-syaani-400">
+              <li>Kurssit ja esikatselut tallentuvat omalle koneellesi.</li>
+              <li>Tutkinnon perusteet haetaan ePerusteet-palvelusta.</li>
+              <li>Kurssin aineisto menee tekoälypalveluun, jota käytät. Älä anna putkelle opiskelijoiden henkilötietoja.</li>
+              <li>Claude Coden plugin ajaa Python-skriptin aina, kun Claude kutsuu toista agenttia.</li>
+              <li>Vienti itslearningiin on erillinen vaihe. Kirjaudut sinne itse.</li>
+            </ul>
+          </div>
+          <div className="min-w-0">
+            <h3 className={h3}>Varmista, että tiedosto on oikea</h3>
+            <p className={leipa}>Aja komento latauskansiossa. Tuloksen pitää olla sama kuin alla.</p>
+            <p className="mt-4 text-[15px] font-bold text-teksti-50">Windows</p>
+            <Koodi>{`certutil -hashfile ${PAKETTI.tiedosto} SHA256`}</Koodi>
+            <p className="mt-4 text-[15px] font-bold text-teksti-50">Mac</p>
+            <Koodi>{`shasum -a 256 ${PAKETTI.tiedosto}`}</Koodi>
+            <p className="mt-4 text-[15px] font-bold text-teksti-50">SHA-256</p>
+            <Koodi>{PAKETTI.sha256}</Koodi>
+            <h3 className={`${h3} mt-10`}>Pyydä tekoälyltä toinen mielipide</h3>
+            <p className={leipa}>Pura zip, avaa kansio Claudessa tai Codexissa ja liitä tämä:</p>
+            <KopioitavaPyynto teksti={tarkistuspyynto} />
+          </div>
+        </div>
+      </section>
+
+      <section id="claude" className="section-pad scroll-mt-6 bg-yo-800">
+        <div className="container-narrow">
+          <h2 className={h2}>Ohje 1: näin käytät Claudella</h2>
+          <p className={leipa}>
+            Claude ajaa koko putken omina agentteinaan ja tekee esikatselun. Tarvitset maksullisen Claude-tilauksen, Clauden
+            työpöytäsovelluksen ja <a href="https://www.python.org/downloads/" className={linkki}>Pythonin</a> (3.9 tai uudempi).
+          </p>
+          <div className="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+            <div className="min-w-0">
+              <h3 className={h3}>Käyttöönotto kerran</h3>
+              <ol className={lista}>
+                <li>Pura zip pysyvään paikkaan. Putki toimii siitä kansiosta myös jatkossa.</li>
+                <li>
+                  Asenna{" "}
+                  <a href="https://code.claude.com/docs/en/desktop-quickstart" className={linkki}>
+                    Clauden työpöytäsovellus
+                  </a>
+                  , kirjaudu ja avaa <strong>Code</strong>-välilehti.
+                </li>
+                <li>
+                  Valitse ympäristöksi <strong>Local</strong> ja avaa purettu kansio <code className={koodi}>opetusputki</code>.
+                </li>
+                <li>Liitä alla oleva pyyntö. Claude näyttää, mitä se aikoo muuttaa koneellasi.</li>
+              </ol>
+              <KopioitavaPyynto teksti={claudenKayttoonotto} />
+            </div>
+            <div className="min-w-0">
+              <h3 className={h3}>Oppitunnin tekeminen</h3>
+              <ol className={lista}>
+                <li>Sulje Claude ja käynnistä se uudelleen. Avaa Code-välilehdellä työkansio, jonka Claude teki.</li>
+                <li>Aloita uusi keskustelu ja vaihda alla olevaan pyyntöön omat tietosi.</li>
+                <li>
+                  Kun näet kortin tarkastuksesta, klikkaa sitä ja valitse <strong>New session</strong>. Älä kirjoita uuteen
+                  keskusteluun mitään, vaan palaa omaasi. Kortteja voi tulla useita.
+                </li>
+                <li>Avaa lopuksi saamasi index.html selaimessa. Vastaa ”Hyväksyn version v1” tai kerro, mitä muutetaan.</li>
+              </ol>
+              <KopioitavaPyynto teksti={aloituspyynto} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="dot" className="section-pad scroll-mt-6">
+        <div className="container-narrow">
+          <h2 className={h2}>Ohje 2: näin käytät ChatGPT Dotilla</h2>
+          <p className={leipa}>
+            Dotilla teet oppitunnin vaihe kerrallaan keskustelussa. Et tarvitse Pythonia. Tarvitset{" "}
+            <a href="https://help.openai.com/en/articles/20001530-getting-started-with-your-dot" className={linkki}>
+              Dotin
+            </a>
+            , jonka luot ChatGPT:n työpöytäsovelluksessa tai tietokoneen selaimessa.
+          </p>
+          <div className="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+            <div className="min-w-0">
+              <h3 className={h3}>Ensin suunnitelma</h3>
+              <ol className={lista}>
+                <li>
+                  Pura zip ja avaa kansio <code className={koodi}>opetusputki/skills/material-pipeline</code>.
+                </li>
+                <li>
+                  Liitä Dotille plusmerkistä neljä tiedostoa: <code className={koodi}>personas/sune.md</code>,{" "}
+                  <code className={koodi}>references/laaturima.md</code>,{" "}
+                  <code className={koodi}>references/tehtavasarjat.md</code> ja{" "}
+                  <code className={koodi}>references/ai-suomi-tarkistuslista.md</code>.
+                </li>
+                <li>Lähetä niiden mukana tämä pyyntö omilla tiedoillasi.</li>
+              </ol>
+              <KopioitavaPyynto teksti={dotinSuunnitelma} />
+            </div>
+            <div className="min-w-0">
+              <h3 className={h3}>Sitten materiaali</h3>
+              <ol className={lista}>
+                <li>Lue suunnitelma ja pyydä siihen muutokset.</li>
+                <li>
+                  Liitä <code className={koodi}>personas/rasmus.md</code> ja{" "}
+                  <code className={koodi}>references/golden-sample-teaching.md</code> ja lähetä tämä pyyntö.
+                </li>
+              </ol>
+              <KopioitavaPyynto teksti={dotinMateriaali} />
+              <h3 className={`${h3} mt-10`}>Mitä Dotilla jää puuttumaan</h3>
+              <p className={leipa}>
+                Samassa keskustelussa Dot ei voi tarkastaa omaa työtään riippumattomasti. Erilliset tarkastajat ja selaimessa
+                avattava esikatselu jäävät pois, joten tarkasta materiaali itse.
+              </p>
+              <p className={leipa}>
+                Koko putki toimii ChatGPT-tilillä vain Codexissa. Sitä reittiä ei ole vielä kokeiltu alusta loppuun. Ohje on
+                paketin README-tiedostossa.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-5 pb-20 md:px-10">
+        <div className="container-narrow">
+          <div className="card-glow flex flex-wrap items-center justify-between gap-7 p-8">
+            <p className="max-w-[34em] text-[17px] leading-[1.65] text-teksti-200">
+              Kerro minulle, jos jokin jää jumiin tai materiaali on huonoa. Juuri sitä kokeilusta haluan kuulla.
+            </p>
+            <a href="/#yhteys" className="btn-primary-sm shrink-0">
+              Ota yhteyttä
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <Footer locale="fi" />
+    </main>
+  );
+}
