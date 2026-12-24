@@ -9,7 +9,9 @@ export type Kaynnistys =
   /** Kerran, kun kuva tulee näkyviin. */
   | "nakyvissa"
   /** Kun osoitin tai kohdistus on kortissa. Kosketusnäytöllä, kun kortti on ruudun keskellä. */
-  | "kortti";
+  | "kortti"
+  /** Ympärillä oleva komponentti päättää, milloin kuva liikkuu. */
+  | "ohjattu";
 
 /**
  * Käynnistää ja pysäyttää kuvan liikkeen. Kortti on lähin linkki kuvan ympärillä.
@@ -18,7 +20,7 @@ export type Kaynnistys =
 export function useElava(ref: RefObject<HTMLElement | null>, kaynnistys: Kaynnistys, aloita: () => void, lopeta: () => void, rinnalla = false) {
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (kaynnistys === "ohjattu" || !el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let kay = false;
     const seis = () => {
       if (!kay) return;

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import ElavaHahmo from "@/components/ElavaHahmo";
+import PutkenVaiheet, { type Vaihe } from "@/components/PutkenVaiheet";
 import KopioitavaPyynto from "@/components/KopioitavaPyynto";
 import { KuvaClaude, KuvaClaudeKortti, KuvaCodex, KuvaCodexLupa, KuvaDotJaCodex, KuvaDotTietokone } from "@/components/OhjeKuvat";
 
@@ -37,12 +39,12 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-const vaiheet = [
-  { nimi: "Suunnittelu", kuka: "Sune", teksti: "Kerrot aiheen, kohderyhmän, ajan ja mitä opiskelijan pitää osata. Sune tekee niistä suunnitelman." },
-  { nimi: "Kirjoitus", kuka: "Rasmus", teksti: "Rasmus kirjoittaa itseopiskelun, tehtävät, sanaston ja opettajan aineiston." },
-  { nimi: "Tarkastus", kuka: "Viggo, Oskar, Ingrid, Linnea ja Wilhelm", teksti: "Viggo, Oskar ja Ingrid etsivät puutteita. Linnea ja Wilhelm hyväksyvät työn tai palauttavat sen korjattavaksi." },
-  { nimi: "Viimeistely", kuka: "Alfred ja Börje", teksti: "Alfred kokoaa paketit opiskelijalle ja opettajalle. Börje huoltaa kielen." },
-  { nimi: "Päätös", kuka: "Sinä", teksti: "Avaat esikatselun selaimessa ja hyväksyt materiaalin tai pyydät muutoksen." },
+const vaiheet: Vaihe[] = [
+  { kuva: "suunnittelu", nimi: "Suunnittelu", kuka: "Sune", teksti: "Kerrot aiheen, kohderyhmän, ajan ja mitä opiskelijan pitää osata. Sune tekee niistä suunnitelman." },
+  { kuva: "kirjoitus", nimi: "Kirjoitus", kuka: "Rasmus", teksti: "Rasmus kirjoittaa itseopiskelun, tehtävät, sanaston ja opettajan aineiston." },
+  { kuva: "tarkastus", nimi: "Tarkastus", kuka: "Viggo, Oskar, Ingrid, Linnea ja Wilhelm", teksti: "Viggo, Oskar ja Ingrid etsivät puutteita. Linnea ja Wilhelm hyväksyvät työn tai palauttavat sen korjattavaksi." },
+  { kuva: "viimeistely", nimi: "Viimeistely", kuka: "Alfred ja Börje", teksti: "Alfred kokoaa paketit opiskelijalle ja opettajalle. Börje huoltaa kielen." },
+  { kuva: "paatos", nimi: "Päätös", kuka: "Sinä", teksti: "Avaat esikatselun selaimessa ja hyväksyt materiaalin tai pyydät muutoksen." },
 ];
 
 /** kaytossa: false tarkoittaa kokeilua, joka toimii vain Claudella. */
@@ -169,15 +171,7 @@ export default function Page() {
       <section className="section-pad bg-yo-800">
         <div className="container-narrow">
           <h2 className={h2}>Näin oppitunti syntyy</h2>
-          <ol className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-5">
-            {vaiheet.map((v) => (
-              <li key={v.nimi} className="border-t-[3px] border-ruutu pt-4">
-                <h3 className={h3}>{v.nimi}</h3>
-                <p className="mt-1 text-[15px] font-bold text-syaani-400">{v.kuka}</p>
-                <p className="mt-2 text-[16px] leading-[1.6] text-teksti-200">{v.teksti}</p>
-              </li>
-            ))}
-          </ol>
+          <PutkenVaiheet vaiheet={vaiheet} />
           <h3 className={`${h3} mt-12`}>Paketin yhdeksän agenttia</h3>
           <p className={leipa}>
             Kaikki yhdeksän ovat zipissä, eikä niitä tarvitse liittää yksitellen. Oskar ja Ingrid toimivat vain
@@ -210,6 +204,7 @@ export default function Page() {
       <section id="tietoturva" className="section-pad scroll-mt-6">
         <div className="container-narrow grid gap-x-12 gap-y-12 lg:grid-cols-2">
           <div className="min-w-0">
+            <ElavaHahmo kuva="etsii" className="mb-5 h-auto w-[170px] md:w-[200px]" />
             <h2 className={h2}>Tarkista paketti ennen käyttöä</h2>
             <p className={leipa}>
               Paketissa on {PAKETTI.tiedostoja} tiedostoa: ohjeita, Python-skriptejä, malleja ja testejä. Yhtä fonttia
@@ -400,6 +395,8 @@ export default function Page() {
 
       <section className="px-5 py-20 md:px-10">
         <div className="container-narrow">
+          {/* Kuvan alareuna on suora ja asettuu kortin yläreunaan, joten kortti toimii pöytänä. */}
+          <ElavaHahmo kuva="yhteys" className="-mb-px ml-auto mr-6 h-auto w-[240px] md:mr-10 md:w-[280px]" />
           <div className="card-glow flex flex-wrap items-center justify-between gap-7 p-8">
             <p className="max-w-[34em] text-[17px] leading-[1.65] text-teksti-200">
               Kerro minulle, jos jokin jää jumiin tai materiaali on huonoa. Juuri sitä kokeilusta haluan kuulla.

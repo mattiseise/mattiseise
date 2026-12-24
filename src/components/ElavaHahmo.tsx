@@ -15,6 +15,11 @@ const KUVAT = {
   yhteys: [440, 262],
   kirje: [440, 262],
   rapurivi: [840, 190],
+  suunnittelu: [468, 296],
+  kirjoitus: [466, 296],
+  tarkastus: [1072, 320],
+  viimeistely: [764, 296],
+  paatos: [590, 378],
 } as const;
 export type ElavaKuva = keyof typeof KUVAT;
 
@@ -28,6 +33,8 @@ export default function ElavaHahmo({
   toistuu = false,
   alt = "",
   className = "",
+  kay,
+  onLoppu,
 }: {
   kuva: ElavaKuva;
   kaynnistys?: Kaynnistys;
@@ -35,6 +42,10 @@ export default function ElavaHahmo({
   toistuu?: boolean;
   alt?: string;
   className?: string;
+  /** Vain kaynnistys="ohjattu": liike alkaa, kun kay on tosi, ja loppuu, kun se on epätosi. */
+  kay?: boolean;
+  /** Vain kaynnistys="ohjattu": kutsutaan, kun liike on mennyt loppuun tai sitä ei voi toistaa. */
+  onLoppu?: () => void;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const kangas = useRef<HTMLCanvasElement>(null);
@@ -54,8 +65,12 @@ export default function ElavaHahmo({
   const lopeta = useCallback(() => {
     if (kuva === "kirje") return; // Kirje nousee kerran ja jää näkyviin.
     setLiikkuu(false);
-  }, [kuva]);
+    onLoppu?.();
+  }, [kuva, onLoppu]);
   useElava(ref, kaynnistys, aloita, lopeta, toistuu);
+  useEffect(() => {
+    if (kaynnistys === "ohjattu") setLiikkuu(!!kay);
+  }, [kaynnistys, kay]);
 
   const [w, h] = KUVAT[kuva];
   useEffect(() => {
@@ -80,18 +95,24 @@ export default function ElavaHahmo({
     };
     ruutu = requestAnimationFrame(piirra);
     video.addEventListener("ended", lopeta);
+    if (kaynnistys === "ohjattu") video.addEventListener("error", lopeta); // Seuraava saa vuoron, vaikka tiedosto ei latautuisi.
     // Jos näytönohjain katkeaa kesken liikkeen, kangas tyhjenee. Silloin näytetään taas paikallaan oleva kuva.
     const katkesi = () => {
       cancelAnimationFrame(ruutu);
       setPiirretty(false);
     };
     k.addEventListener("webglcontextlost", katkesi);
-    video.play().catch(() => {}); // Jos selain estää toiston, hahmo pysyy paikallaan.
+    let purettu = false;
+    video.play().catch(() => {
+      if (!purettu && kaynnistys === "ohjattu") lopeta();
+    }); // Jos selain estää toiston, hahmo pysyy paikallaan.
     return () => {
+      purettu = true;
       cancelAnimationFrame(ruutu);
       setPiirretty(false);
       k.removeEventListener("webglcontextlost", katkesi);
       video.removeEventListener("ended", lopeta);
+      video.removeEventListener("error", lopeta);
       video.pause();
       video.removeAttribute("src");
       video.load();
