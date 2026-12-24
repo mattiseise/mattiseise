@@ -11,11 +11,11 @@ import { KuvaClaude, KuvaClaudeKortti, KuvaCodex, KuvaCodexLupa, KuvaDotJaCodex,
  * Kun paketti vaihtuu, päivitä tiedosto kansiossa public/lataukset ja alla olevat tiedot (sha256sum, koko).
  */
 const PAKETTI = {
-  tiedosto: "opetusputki-2026-12-24-5.zip",
+  tiedosto: "opetusputki-2026-12-24-6.zip",
   paiva: "24.12.2026",
-  koko: "767 kt",
-  tiedostoja: 171,
-  sha256: "8d93a0267b979d488e521e12dec7e31ddd42b0c63b1739a38e5deffa2f13d46f",
+  koko: "781 kt",
+  tiedostoja: 173,
+  sha256: "baf132114d4870c7db4cf4b1981a861c0013d311f84c5806be1701b896b8af84",
 };
 const LATAUS = `/lataukset/${PAKETTI.tiedosto}`;
 const title = "Kokeile opetusputkea";
