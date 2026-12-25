@@ -11,11 +11,11 @@ import { KuvaClaude, KuvaClaudeKortti, KuvaCodex, KuvaCodexLupa, KuvaDotJaCodex,
  * Kun paketti vaihtuu, päivitä tiedosto kansiossa public/lataukset ja alla olevat tiedot (sha256sum, koko).
  */
 const PAKETTI = {
-  tiedosto: "opetusputki-2026-12-25-7.zip",
+  tiedosto: "opetusputki-2026-12-25-8.zip",
   paiva: "25.12.2026",
-  koko: "792 kt",
+  koko: "794 kt",
   tiedostoja: 174,
-  sha256: "51628da824c4ebcf3b5e8bee5cde24a46a0aaad6c571fded1bd9bbbc9cd87f2e",
+  sha256: "c50b4e59ec041d534aeaa94cf451be23d8dd663eb58961f0b6a654c212d9bb60",
 };
 const LATAUS = `/lataukset/${PAKETTI.tiedosto}`;
 const title = "Kokeile opetusputkea";
@@ -228,8 +228,8 @@ export default function Page() {
             </li>
             <li>Windowsia ei ole vielä kokeiltu alusta loppuun.</li>
             <li>
-              ChatGPT-reittiä (ohje 2) ei ole vielä kokeiltu alusta loppuun. Oskaria ja Ingridiä ei ole saatu vielä ajettua
-              Codexilla.
+              ChatGPT-reittiä (ohje 2) ei ole vielä kokeiltu alusta loppuun. Oskar ja Ingrid on ajettu Codexilla vain
+              keksityllä oppitunnilla Macissa.
             </li>
             <li>Putki on luonnos. Lue materiaali itse, ennen kuin annat sen opiskelijoille.</li>
             <li>Koko putkelta yksi oppitunti vie noin puolitoista tuntia, ja se kysyy sinulta välillä jotain.</li>
