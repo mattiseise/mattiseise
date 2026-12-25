@@ -192,8 +192,8 @@ export default function Page() {
             ))}
           </div>
           <p className="mt-8 max-w-[46em] text-[15px] leading-[1.6] text-teksti-300">
-            Tunnin suunnittelivat, kirjoittivat ja tarkastivat Sune, Rasmus, Linnea, Wilhelm ja Börje. Viggo, Oskar ja Ingrid
-            eivät ole tarkastaneet sitä, eikä sitä ole pidetty opiskelijoille. Kun teet oman oppitunnin, putki tekee siitä
+            Tunnin suunnitteli Sune, kirjoitti Rasmus ja tarkastivat Ingrid, Oskar, Linnea ja Wilhelm. Börje huolsi kielen.
+            Viggoa ei tarvittu, koska tehtävää ei arvioida. Tuntia ei ole pidetty opiskelijoille. Kun teet oman oppitunnin, putki tekee siitä
             samanlaiset sivut koneellesi, ja hyväksyt ne ennen käyttöä.
           </p>
         </div>
