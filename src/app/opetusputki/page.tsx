@@ -11,11 +11,11 @@ import { KuvaClaude, KuvaClaudeKortti, KuvaCodex, KuvaCodexLupa, KuvaDotJaCodex,
  * Kun paketti vaihtuu, päivitä tiedosto kansiossa public/lataukset ja alla olevat tiedot (sha256sum, koko).
  */
 const PAKETTI = {
-  tiedosto: "opetusputki-2026-12-24-6.zip",
-  paiva: "24.12.2026",
-  koko: "781 kt",
-  tiedostoja: 173,
-  sha256: "baf132114d4870c7db4cf4b1981a861c0013d311f84c5806be1701b896b8af84",
+  tiedosto: "opetusputki-2026-12-25-7.zip",
+  paiva: "25.12.2026",
+  koko: "792 kt",
+  tiedostoja: 174,
+  sha256: "51628da824c4ebcf3b5e8bee5cde24a46a0aaad6c571fded1bd9bbbc9cd87f2e",
 };
 const LATAUS = `/lataukset/${PAKETTI.tiedosto}`;
 const title = "Kokeile opetusputkea";
@@ -47,17 +47,16 @@ const vaiheet: Vaihe[] = [
   { kuva: "paatos", nimi: "Päätös", kuka: "Sinä", teksti: "Avaat esikatselun selaimessa ja hyväksyt materiaalin tai pyydät muutoksen." },
 ];
 
-/** kaytossa: false tarkoittaa kokeilua, joka toimii vain Claudella. */
 const agentit = [
-  { nimi: "Sune", tehtava: "Suunnittelee tavoitteet, laajuuden ja oppitunnin kulun.", kaytossa: true },
-  { nimi: "Rasmus", tehtava: "Kirjoittaa opiskelijan ja opettajan materiaalin. Tekee myös korjaukset.", kaytossa: true },
-  { nimi: "Viggo", tehtava: "Kokeilee, voiko tehtävän ohittaa pelkällä tekoälyllä.", kaytossa: true },
-  { nimi: "Oskar", tehtava: "Vertaa materiaalia tutkinnon perusteisiin.", kaytossa: false },
-  { nimi: "Ingrid", tehtava: "Etsii oppimisen esteitä, joita tavoite ei vaadi.", kaytossa: false },
-  { nimi: "Linnea", tehtava: "Päättää, opettaako materiaali sen, mitä lupaa.", kaytossa: true },
-  { nimi: "Wilhelm", tehtava: "Tekee viimeisen auditoinnin ennen paketointia.", kaytossa: true },
-  { nimi: "Alfred", tehtava: "Kokoaa opiskelijan ja opettajan paketit.", kaytossa: true },
-  { nimi: "Börje", tehtava: "Huoltaa kielen muuttamatta merkitystä.", kaytossa: true },
+  { nimi: "Sune", tehtava: "Suunnittelee tavoitteet, laajuuden ja oppitunnin kulun." },
+  { nimi: "Rasmus", tehtava: "Kirjoittaa opiskelijan ja opettajan materiaalin. Tekee myös korjaukset." },
+  { nimi: "Viggo", tehtava: "Kokeilee, voiko tehtävän ohittaa pelkällä tekoälyllä." },
+  { nimi: "Oskar", tehtava: "Vertaa materiaalia tutkinnon perusteisiin." },
+  { nimi: "Ingrid", tehtava: "Etsii oppimisen esteitä, joita tavoite ei vaadi." },
+  { nimi: "Linnea", tehtava: "Päättää, opettaako materiaali sen, mitä lupaa." },
+  { nimi: "Wilhelm", tehtava: "Tekee viimeisen auditoinnin ennen paketointia." },
+  { nimi: "Alfred", tehtava: "Kokoaa opiskelijan ja opettajan paketit." },
+  { nimi: "Börje", tehtava: "Huoltaa kielen muuttamatta merkitystä." },
 ];
 
 const esimerkit = [
@@ -85,14 +84,15 @@ Anna jokaisesta löydöksestä tiedosto ja rivi.`;
 
 const claudenKayttoonotto = `Ota tämän kansion opetusputki käyttöön koneellani. Noudata ohjetta docs/yllapitajan-kayttoonotto.md. Tämä kansio on zipistä purettu kopio, joten Gitiä ei tarvita.
 
-1. Aja scripts/kayttoonotto.py --tarkista ja asenna puuttuvat Python-paketit, myös jsonschema 4.18 tai uudempi. Kysy ennen asennusta.
-2. Kysy minulta oppilaitokseni nimi ja mihin haluan työkansion. Tee työkansio skriptillä.
-3. Lisää työkansion CLAUDE.md-tiedostoon ohje, että esikatselu rakennetaan aina valitsimella --organisaatio ja oppilaitokseni nimellä.
-4. Lisää samalla kertaa käyttäjäasetuksiini (~/.claude/settings.json) kaksi kohtaa ja säilytä muu sisältö:
+1. Aja scripts/kayttoonotto.py --tarkista ja asenna puuttuvat Python-paketit, myös jsonschema 4.18 tai uudempi. Ingrid ja Oskar tarvitsevat sen. Kysy ennen asennusta.
+2. Tarkista, toimiiko komento claude ja olenko kirjautunut siihen. Se on Ingridin ja Oskarin varareitti. Jos komento puuttuu, asenna se ohjeella https://code.claude.com/docs/en/setup ja neuvo minut kirjautumaan. Kysy ennen asennusta.
+3. Kysy minulta oppilaitokseni nimi ja mihin haluan työkansion. Tee työkansio skriptillä.
+4. Lisää työkansion CLAUDE.md-tiedostoon ohje, että esikatselu rakennetaan aina valitsimella --organisaatio ja oppilaitokseni nimellä.
+5. Lisää samalla kertaa käyttäjäasetuksiini (~/.claude/settings.json) kaksi kohtaa ja säilytä muu sisältö:
    - env.CLAUDE_CODE_PLUGIN_DIRS: tämän kansion plugins/opetusputki-agentit koko polku
    - pluginConfigs["opetusputki-agentit@inline"].options.python: Pythonin koko polku
    Näytä muutos minulle ennen tallennusta.
-5. Aja tarkistus uudelleen ja kerro, minkä kansion avaan seuraavaksi.`;
+6. Aja tarkistus uudelleen ja kerro, minkä kansion avaan seuraavaksi.`;
 
 const aloituspyynto = `Tee opetusmateriaali.
 
@@ -106,8 +106,8 @@ const codexinKayttoonotto = `Ota opetusputki käyttöön koneellani. Putki on pu
 Jos olet Dot, aloita tästä Codex-tehtävä tällä tietokoneella ja anna sille koko tämä pyyntö.
 
 1. Lue kansiosta AGENTS.md ja docs/yllapitajan-kayttoonotto.md. Claude Codea ja sen pluginia koskevat kohdat voit ohittaa. Kansio on zipistä purettu kopio, joten Gitiä ei tarvita.
-2. Aja scripts/kayttoonotto.py --tarkista ja asenna puuttuvat Python-paketit. Kysy ennen asennusta.
-3. Tarkista komennot codex --version ja codex login status. Jos Codexin komentorivityökalu puuttuu, asenna se ohjeella https://github.com/openai/codex. Kysy ennen asennusta. Jos en ole kirjautunut, neuvo minut kirjautumaan komennolla codex login.
+2. Aja scripts/kayttoonotto.py --tarkista ja asenna puuttuvat Python-paketit, myös jsonschema 4.18 tai uudempi. Ingrid ja Oskar tarvitsevat sen. Kysy ennen asennusta.
+3. Tarkista komennot codex --version ja codex login status. Jos Codexin komentorivityökalu puuttuu tai ei ole uusin versio, asenna tai päivitä se ohjeella https://github.com/openai/codex. Kysy ennen asennusta. Jos en ole kirjautunut, neuvo minut kirjautumaan komennolla codex login.
 4. Kysy minulta oppilaitokseni nimi ja mihin haluan työkansion. Tee työkansio skriptillä scripts/kayttoonotto.py ja valitsimilla --koti ja --ei-git-asetusta.
 5. Lisää työkansion AGENTS.md-tiedostoon ohje, että esikatselu rakennetaan aina valitsimella --organisaatio ja oppilaitokseni nimellä.
 6. Kokeile, että agentit käynnistyvät: aja aja_agentti.py roolilla sune ja tehtävällä "Vastaa vain sana valmis". Tee koe väliaikaisessa kansiossa. Komento käynnistää uuden Codexin ja tarvitsee verkon, joten pyydä minulta lupa ajaa se hiekkalaatikon ulkopuolella. Älä vaihda oikeuksia pysyvästi.
@@ -205,21 +205,18 @@ export default function Page() {
           <PutkenVaiheet vaiheet={vaiheet} />
           <h3 className={`${h3} mt-12`}>Paketin yhdeksän agenttia</h3>
           <p className={leipa}>
-            Kaikki yhdeksän ovat zipissä, eikä niitä tarvitse liittää yksitellen. Oskar ja Ingrid toimivat vain
-            Claude-sovelluksen Code-välilehdellä. He ovat tarkastaneet yhden oikean oppitunnin Macilla, mutta Windowsia ei ole
-            vielä kokeiltu. Jos he eivät ole mukana, näet sen esikatselussa avoimena kohtana.
+            Kaikki yhdeksän ovat zipissä, eikä niitä tarvitse liittää yksitellen. Oskar ja Ingrid kuuluvat jokaiseen ajoon.
+            Ingrid tarkastaa jokaisen oppitunnin ja Oskar ne, joille on valittu tutkinnon osa. Ilman heidän tarkastustaan
+            oppitunti jää luonnokseksi.
           </p>
           <ul className="mt-5 max-w-[860px] border-t border-teksti-50/20">
             {agentit.map((a) => (
               <li
                 key={a.nimi}
-                className="grid gap-x-6 border-b border-teksti-50/20 py-3 text-[16px] leading-[1.6] text-teksti-200 sm:grid-cols-[110px_minmax(0,1fr)_210px]"
+                className="grid gap-x-6 border-b border-teksti-50/20 py-3 text-[16px] leading-[1.6] text-teksti-200 sm:grid-cols-[110px_minmax(0,1fr)]"
               >
                 <strong className="text-teksti-50">{a.nimi}</strong>
                 <span>{a.tehtava}</span>
-                <span className={a.kaytossa ? "font-bold text-lime" : "font-bold text-keltainen"}>
-                  {a.kaytossa ? "Käytössä" : "Kokeilussa, vain Claudella"}
-                </span>
               </li>
             ))}
           </ul>
@@ -230,7 +227,10 @@ export default function Page() {
               oppitunti sillä.
             </li>
             <li>Windowsia ei ole vielä kokeiltu alusta loppuun.</li>
-            <li>ChatGPT-reittiä (ohje 2) ei ole vielä kokeiltu alusta loppuun.</li>
+            <li>
+              ChatGPT-reittiä (ohje 2) ei ole vielä kokeiltu alusta loppuun. Oskaria ja Ingridiä ei ole saatu vielä ajettua
+              Codexilla.
+            </li>
             <li>Putki on luonnos. Lue materiaali itse, ennen kuin annat sen opiskelijoille.</li>
             <li>Koko putkelta yksi oppitunti vie noin puolitoista tuntia, ja se kysyy sinulta välillä jotain.</li>
             <li>Agentit toimivat omalla Claude- tai ChatGPT-tililläsi ja kuluttavat sen käyttörajaa.</li>
@@ -396,7 +396,8 @@ export default function Page() {
                 <li>Aloita uusi keskustelu ja liitä pyyntö omilla tiedoillasi. Vastaa kysymyksiin tuen tarpeesta ja opintosuunnitelmasta.</li>
                 <li>
                   Codex pyytää luvan aina, kun se käynnistää uuden agentin. Hyväksy, jos komennossa lukee{" "}
-                  <code className={koodi}>aja_agentti.py</code>. Agentti tarvitsee verkkoyhteyden, joten se ei toimi ilman
+                  <code className={koodi}>aja_agentti.py</code> tai <code className={koodi}>lmr_putki.py</code>. Jälkimmäinen
+                  käynnistää Ingridin ja Oskarin. Agentti tarvitsee verkkoyhteyden, joten se ei toimi ilman
                   lupaa. Jos et tunnista komentoa, kysy Codexilta, mitä se tekee.
                 </li>
                 <li>
